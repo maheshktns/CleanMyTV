@@ -1,0 +1,8 @@
+ro.product.model = SW-22AE NF
+ro.product.device = SW6H
+ro.build.version.release = 11
+ro.build.version.sdk = 30
+ro.build.display.id = RTT2.220103.001
+ro.product.manufacturer = skyworth
+ro.adb.secure = 1
+service.adb.tcp.port = 5555

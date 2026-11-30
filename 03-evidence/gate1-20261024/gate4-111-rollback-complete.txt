@@ -1,0 +1,27 @@
+ACCESSIBILITY_ENABLED
+0
+ENABLED_SERVICES
+null
+ACCESSIBILITY_DUMP
+     Bound services:{}
+     Enabled services:{}
+     Binding services:{}
+     Crashed services:{}]
+APP_CONTROLS
+        1123156 com.gathin.tvhome/.HomeKeyService filter e4b65d7 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+        b180ce2 com.gathin.tvhome/.InputKeyService filter 5f68873 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+Preferred Activities User 0:
+    User 0: ceDataInode=8714 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+    User 10: ceDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false
+    User 0:
+HOME_RESOLVED
+priority=2 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+com.google.android.apps.tv.launcherx/.home.HomeActivity
+FOREGROUND
+    mResumedActivity: ActivityRecord{96884b6 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t3}
+  mFocusedApp=ActivityRecord{96884b6 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t3}
+POWER
+  mWakefulness=Awake
+Display Power: state=ON
+UPTIME
+50498.11 39194.02

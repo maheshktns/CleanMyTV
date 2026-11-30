@@ -1,0 +1,5 @@
+  mWakefulness=Asleep
+Display Power: state=OFF
+  mGlobalDisplayState=OFF
+  mScreenState=OFF
+49607.08 38436.74

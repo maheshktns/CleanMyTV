@@ -1,0 +1,3 @@
+dumpsys package com.google.android.tungsten.setupwraith
+dumpsys package com.smartdevice.setupwraith
+dumpsys package com.gathin.tvhome

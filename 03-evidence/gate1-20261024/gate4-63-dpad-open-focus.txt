@@ -1,0 +1,2 @@
+    mResumedActivity: ActivityRecord{e80fc07 u0 com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.MainActivity t11832}
+  mFocusedApp=ActivityRecord{e80fc07 u0 com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.MainActivity t11832}

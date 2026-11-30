@@ -1,0 +1,4 @@
+package:in.startv.hotstar
+package:com.github.damontecres.wholphin
+package:com.netflix.ninja
+package:org.jellyfin.androidtv

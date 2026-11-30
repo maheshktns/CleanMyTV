@@ -1,0 +1,16 @@
+date
+dumpsys package com.gathin.tvhome
+pm path com.gathin.tvhome
+settings get secure enabled_accessibility_services
+settings get secure accessibility_enabled
+dumpsys accessibility
+pm list packages -e
+dumpsys package com.google.android.apps.tv.launcherx
+dumpsys package com.google.android.tungsten.setupwraith
+dumpsys package com.smartdevice.setupwraith
+appops get com.gathin.tvhome GET_USAGE_STATS
+dumpsys power
+dumpsys display
+dumpsys activity activities
+dumpsys window
+logcat -d -t 2500

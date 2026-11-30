@@ -1,0 +1,5 @@
+49569.72 38316.49
+  mWakefulness=Awake
+Display Power: state=ON
+  mGlobalDisplayState=ON
+  mScreenState=ON

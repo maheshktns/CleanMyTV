@@ -1,0 +1,19 @@
+SERVICE
+null
+0
+ACCESSIBILITY
+     Bound services:{}
+     Enabled services:{}
+     Crashed services:{}]
+USAGE
+GET_USAGE_STATS: allow
+POWER
+  mWakefulness=Awake
+  mScreenOffTimeoutSetting=600000
+  mStayOnWhilePluggedInSetting=7
+Display Power: state=ON
+UPTIME
+50388.70 38939.28
+HOME
+priority=2 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+com.google.android.apps.tv.launcherx/.home.HomeActivity

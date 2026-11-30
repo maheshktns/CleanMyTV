@@ -1,0 +1,4 @@
+  mWakefulness=Asleep
+Display Power: state=OFF
+    mState=OFF
+  mScreenState=OFF

@@ -1,0 +1,2 @@
+    mResumedActivity: ActivityRecord{12d69f2 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t11812}
+  mFocusedApp=ActivityRecord{12d69f2 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t11812}

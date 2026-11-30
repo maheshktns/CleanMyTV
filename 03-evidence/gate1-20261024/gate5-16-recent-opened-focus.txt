@@ -1,0 +1,2 @@
+    mResumedActivity: ActivityRecord{f38e4aa u0 com.smartdevice.dailyshortcut/com.smartdevice.tv.art.ui.ArtTimeHomeActivity t11838}
+  mFocusedApp=ActivityRecord{f38e4aa u0 com.smartdevice.dailyshortcut/com.smartdevice.tv.art.ui.ArtTimeHomeActivity t11838}

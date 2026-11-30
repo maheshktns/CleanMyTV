@@ -1,0 +1,13 @@
+STAYON
+0
+POWER
+  mWakefulness=Awake
+Display Power: state=ON
+DISPLAY
+  mGlobalDisplayState=ON
+  mScreenState=ON
+TOP
+    mResumedActivity: ActivityRecord{96884b6 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t3}
+  mFocusedApp=ActivityRecord{96884b6 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t3}
+UPTIME
+50569.88 39342.77

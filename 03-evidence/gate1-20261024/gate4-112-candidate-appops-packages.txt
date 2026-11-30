@@ -1,0 +1,16 @@
+CANDIDATE
+    versionCode=7 minSdk=26 targetSdk=34
+    versionName=2.6
+    firstInstallTime=2026-10-23 15:28:35
+    lastUpdateTime=2026-10-24 11:44:58
+USAGE_READ_ONLY
+GET_USAGE_STATS: allow
+LAUNCHERX
+    User 0: ceDataInode=560873 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=1 instant=false virtual=false
+Failed to write while dumping service package: Broken pipe
+TUNGSTEN
+    User 0: ceDataInode=560906 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+Failed to write while dumping service package: Broken pipe
+SMARTDEVICE
+    User 0: ceDataInode=561173 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+Failed to write while dumping service package: Broken pipe

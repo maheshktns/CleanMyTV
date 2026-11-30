@@ -1,0 +1,120 @@
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	... 8 more
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: FATAL EXCEPTION: main
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 26419
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@dd3e372
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	... 8 more
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: FATAL EXCEPTION: main
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 30075
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@dd3e372
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	... 8 more
+10-24 12:23:46.868  3190  3245 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 3245 (bt_hci_thread), pid 3190 (droid.bluetooth)
+10-24 12:23:46.993  3283  3283 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+10-24 12:23:46.993  3283  3283 F DEBUG   : Build fingerprint: 'SW/SW6H_TG_NF/SW6H:11/RTT2.220103.001/20250208:user/release-keys'
+10-24 12:23:46.993  3283  3283 F DEBUG   : Revision: '1234'
+10-24 12:23:46.993  3283  3283 F DEBUG   : ABI: 'arm'
+10-24 12:23:46.998  3283  3283 F DEBUG   : Timestamp: 2026-10-24 12:23:46+0530
+10-24 12:23:46.998  3283  3283 F DEBUG   : pid: 3190, tid: 3245, name: bt_hci_thread  >>> com.android.bluetooth <<<
+10-24 12:23:46.998  3283  3283 F DEBUG   : uid: 1002
+10-24 12:23:46.998  3283  3283 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+10-24 12:23:46.998  3283  3283 F DEBUG   :     r0  00000000  r1  00000cad  r2  00000006  r3  c38e9d70
+10-24 12:23:46.998  3283  3283 F DEBUG   :     r4  c38e9d84  r5  c38e9d68  r6  00000c76  r7  0000016b
+10-24 12:23:46.998  3283  3283 F DEBUG   :     r8  c38e9d70  r9  c38e9d80  r10 c38e9da0  r11 c38e9d90
+10-24 12:23:46.998  3283  3283 F DEBUG   :     ip  00000cad  sp  c38e9d40  lr  f008fb0d  pc  f008fb20
+10-24 12:23:47.117  3283  3283 F DEBUG   : backtrace:
+10-24 12:23:47.117  3283  3283 F DEBUG   :       #00 pc 00062b20  /apex/com.android.runtime/lib/bionic/libc.so (abort+172) (BuildId: 7a0a1e245fdb7f89407479802fda3a16)
+10-24 12:23:47.117  3283  3283 F DEBUG   :       #01 pc 001a24df  /system/lib/libbluetooth.so (hci_timeout_abort()+30) (BuildId: 77aa183d05a9517c4744fd5ac7588f4e)
+10-24 12:23:47.117  3283  3283 F DEBUG   :       #02 pc 0011cf35  /system/lib/libbluetooth.so (bluetooth::common::OnceTimer::RunTask()+220) (BuildId: 77aa183d05a9517c4744fd5ac7588f4e)
+10-24 12:23:47.117  3283  3283 F DEBUG   :       #03 pc 0011d1f9  /system/lib/libbluetooth.so (void base::internal::CancelableCallbackImpl<base::OnceCallback<void ()> >::ForwardOnce<>()+32) (BuildId: 77aa183d05a9517c4744fd5ac7588f4e)
+10-24 12:23:47.117  3283  3283 F DEBUG   :       #04 pc 00072213  /system/lib/libchrome.so (base::debug::TaskAnnotator::RunTask(char const*, base::PendingTask*)+134) (BuildId: 7e14c1d1d9c59a99aae99b1f938012f5)
+10-24 12:23:47.118  3283  3283 F DEBUG   :       #05 pc 0008887d  /system/lib/libchrome.so (base::MessageLoop::RunTask(base::PendingTask*)+140) (BuildId: 7e14c1d1d9c59a99aae99b1f938012f5)
+10-24 12:23:47.118  3283  3283 F DEBUG   :       #06 pc 00088de1  /system/lib/libchrome.so (base::MessageLoop::DoDelayedWork(base::TimeTicks*)+452) (BuildId: 7e14c1d1d9c59a99aae99b1f938012f5)
+10-24 12:23:47.118  3283  3283 F DEBUG   :       #07 pc 00089c8d  /system/lib/libchrome.so (base::MessagePumpDefault::Run(base::MessagePump::Delegate*)+72) (BuildId: 7e14c1d1d9c59a99aae99b1f938012f5)
+10-24 12:23:47.118  3283  3283 F DEBUG   :       #08 pc 000a0de9  /system/lib/libchrome.so (base::RunLoop::Run()+42) (BuildId: 7e14c1d1d9c59a99aae99b1f938012f5)
+10-24 12:23:47.118  3283  3283 F DEBUG   :       #09 pc 00117f05  /system/lib/libbluetooth.so (bluetooth::common::MessageLoopThread::Run(std::__1::promise<void>)+176) (BuildId: 77aa183d05a9517c4744fd5ac7588f4e)
+10-24 12:23:47.118  3283  3283 F DEBUG   :       #10 pc 00117bff  /system/lib/libbluetooth.so (bluetooth::common::MessageLoopThread::RunThread(bluetooth::common::MessageLoopThread*, std::__1::promise<void>)+26) (BuildId: 77aa183d05a9517c4744fd5ac7588f4e)
+10-24 12:23:47.118  3283  3283 F DEBUG   :       #11 pc 0011827b  /system/lib/libbluetooth.so (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, void (*)(bluetooth::common::MessageLoopThread*, std::__1::promise<void>), bluetooth::common::MessageLoopThread*, std::__1::promise<void> > >(void*)+58) (BuildId: 77aa183d05a9517c4744fd5ac7588f4e)
+10-24 12:23:47.119  3283  3283 F DEBUG   :       #12 pc 000aabb3  /apex/com.android.runtime/lib/bionic/libc.so (__pthread_start(void*)+40) (BuildId: 7a0a1e245fdb7f89407479802fda3a16)
+10-24 12:23:47.119  3283  3283 F DEBUG   :       #13 pc 00064023  /apex/com.android.runtime/lib/bionic/libc.so (__start_thread+30) (BuildId: 7a0a1e245fdb7f89407479802fda3a16)
+10-24 12:25:59.045   794   890 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: android.ui
+10-24 12:25:59.045   794   890 E AndroidRuntime: java.lang.SecurityException: Unable to find app for caller android.app.ActivityThread$ApplicationThread@26070fe (pid=794) when binding service Intent { cmp=com.mediatek.OledFuctionService/.OledService }
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.am.ActiveServices.bindServiceLocked(ActiveServices.java:2065)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.am.ActivityManagerService.bindIsolatedService(ActivityManagerService.java:15828)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at android.app.ContextImpl.bindServiceCommon(ContextImpl.java:1833)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at android.app.ContextImpl.bindService(ContextImpl.java:1749)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.policy.OledFunction.startOledService(OledFunction.java:63)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.policy.PhoneWindowManager.finishScreenTurningOn(PhoneWindowManager.java:6311)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.policy.PhoneWindowManager.finishWindowsDrawn(PhoneWindowManager.java:6279)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.policy.PhoneWindowManager.access$500(PhoneWindowManager.java:257)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.policy.PhoneWindowManager$PolicyHandler.handleMessage(PhoneWindowManager.java:938)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.ServiceThread.run(ServiceThread.java:44)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.UiThread.run(UiThread.java:45)
+10-24 12:25:59.378 29916 29916 E AndroidRuntime: FATAL EXCEPTION: main
+10-24 12:25:59.378 29916 29916 E AndroidRuntime: Process: com.gathin.tvhome, PID: 29916
+10-24 12:25:59.378 29916 29916 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+10-24 12:25:59.666  1275  1275 E AndroidRuntime: FATAL EXCEPTION: main
+10-24 12:25:59.666  1275  1275 E AndroidRuntime: Process: com.mediatek.tv.service, PID: 1275
+10-24 12:25:59.666  1275  1275 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+10-24 12:25:59.673  1811  1811 E AndroidRuntime: FATAL EXCEPTION: main
+10-24 12:25:59.673  1811  1811 E AndroidRuntime: Process: com.smartdevice.livetv, PID: 1811
+10-24 12:25:59.673  1811  1811 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+10-24 12:25:59.693  1762  2034 E AndroidRuntime: FATAL EXCEPTION: Lite Thread #0
+10-24 12:25:59.693  1762  2034 E AndroidRuntime: Process: com.google.android.katniss:interactor, PID: 1762
+10-24 12:25:59.693  1762  2034 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: FATAL EXCEPTION: main
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 4615
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@9810f65
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+10-24 12:34:18.110  4615  4615 E AndroidRuntime: 	... 8 more

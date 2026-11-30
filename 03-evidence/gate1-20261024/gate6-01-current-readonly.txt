@@ -1,0 +1,93 @@
+HOME_RESOLVE
+priority=2 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+com.google.android.apps.tv.launcherx/.home.HomeActivity
+HOME_QUERY
+4 activities found:
+  Activity #0:
+    priority=2 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    com.google.android.apps.tv.launcherx/.home.HomeActivity
+  Activity #1:
+    priority=1 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    com.google.android.tungsten.setupwraith/.RecoveryActivity
+  Activity #2:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    com.gathin.tvhome/.MainActivity
+  Activity #3:
+    priority=-1000 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    com.android.tv.settings/.system.FallbackHome
+PREFERRED
+        dfb90e4 com.jio.media.stb.ondemand/com.v18.voot.ui.JVHomeActivity
+      vlclauncher:
+        c0f0ec3 org.videolan.vlc/.StartActivity
+      jiovootviacom18:
+        dfb90e4 com.jio.media.stb.ondemand/com.v18.voot.ui.JVHomeActivity
+      intent:
+        5150058 com.google.android.gms/.auth.uiflows.common.UnpackingRedirectActivity
+      printjob:
+        b4e25e2 com.android.printspooler/.ui.PrintActivity
+      mailto:
+        9f1e656 com.google.android.tv.frameworkpackagestubs/.Stubs$EmailStub
+        332c02a com.google.android.tv.frameworkpackagestubs/.Stubs$ContactsStub
+      market:
+        ea5b6a7 com.android.vending/com.google.android.finsky.tvmainactivity.TvMainActivity
+        ea5b6a7 com.android.vending/com.google.android.finsky.tvmainactivity.TvMainActivity
+        2e86450 com.android.vending/com.google.android.finsky.inlinedetails.activities.tv.TvMarketDeepLinkHandlerActivity
+        4618fb4 com.android.vending/com.google.android.finsky.instantlaunchapi.InstantLauncherActivity
+        c255b4e com.android.vending/com.google.android.finsky.instantappsquickinstall.InstantAppsInstallEntryActivity
+      mxplay:
+        d6a7574 com.mxtech.videoplayer.television/com.mxtech.videoplayer.tv.core.DeepLinkActivity
+      voicemail:
+        332c02a com.google.android.tv.frameworkpackagestubs/.Stubs$ContactsStub
+        332c02a com.google.android.tv.frameworkpackagestubs/.Stubs$ContactsStub
+      tubitv:
+        abf674f com.tubitv/.activities.MainActivity
+--
+        85f432d com.google.android.apps.tv.dreamx/com.google.android.libraries.tv.smarthome.core.shortcutselection.ShortcutSelectionActivity
+        6a0e9b8 com.google.android.apps.tv.launcherx/.kids.installer.AppInstallerActivity
+        ad78527 com.google.android.gms/.appinvite.AppInviteAcceptInvitationActivity
+        e0f9591 com.google.android.videos/com.google.android.apps.play.movies.common.presenter.activity.TrailerLauncherActivity
+        7134534 com.google.android.videos/.activity.LauncherActivity
+        6b7dd93 com.google.android.videos/com.google.android.apps.play.movies.common.presenter.activity.ApiActivity
+        f683d19 com.google.android.gms/.dynamiclinks.appinvite.AppInviteAcceptInvitationActivity
+        2e68978 in.startv.hotstar/com.hotstar.MainActivityJv
+        db93c53 com.netflix.ninja/.MainActivity
+        f90bb79 com.google.android.youtube.tvmusic/com.google.android.apps.youtube.tvmusic.activity.MainActivity
+        cb95b94 com.hulu.livingroomplus/.WKFactivity
+        fa0ccd7 com.google.android.apps.tv.launcherx/com.google.android.libraries.tv.stream.page.deeplink.PageDeepLink
+        e0f9591 com.google.android.videos/com.google.android.apps.play.movies.common.presenter.activity.TrailerLauncherActivity
+        abf674f com.tubitv/.activities.MainActivity
+ROLE
+Unknown command: get-role-holders
+LAUNCHERX
+        2fdcccc com.google.android.apps.tv.launcherx/.home.HomeActivity filter c3e8b15
+        c3fce2a com.google.android.apps.tv.launcherx/.home.VanillaModeHomeActivity filter 677c41b
+    User 0: ceDataInode=560873 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=1 instant=false virtual=false
+        com.google.android.apps.tv.launcherx.home.VanillaModeHomeActivity
+        com.google.android.apps.tv.launcherx.home.HomeActivity
+    User 10: ceDataInode=414571 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=0 instant=false virtual=false
+        com.google.android.apps.tv.launcherx.home.VanillaModeHomeActivity
+        com.google.android.apps.tv.launcherx.home.HomeActivity
+    User 0: ceDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+    User 10: ceDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+    User 0:
+SETUPWRAITH
+        175b07a com.google.android.tungsten.setupwraith/.RecoveryActivity filter 33d802b
+    User 0: ceDataInode=560906 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+        com.google.android.tungsten.setupwraith.RecoveryActivity
+    User 10: ceDataInode=0 installed=false hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+    User 0: ceDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+    User 10: ceDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+    User 0:
+TVHOME
+        65e19df com.gathin.tvhome/.MainActivity filter 36d262c
+        65e19df com.gathin.tvhome/.MainActivity filter 922d8f5
+Preferred Activities User 0:
+        4743fac com.gathin.tvhome/.MainActivity
+            com.gathin.tvhome/.MainActivity
+    User 0: ceDataInode=8714 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+    User 10: ceDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false
+    User 0:
+SETTINGS
+0
+null
+0

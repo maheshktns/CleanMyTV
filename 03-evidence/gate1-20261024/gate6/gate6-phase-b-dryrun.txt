@@ -1,0 +1,20 @@
+gate6 PHASE B DRY RUN: only launcherx would be disabled.
+No Phase A state file found; Phase B cannot apply without one.
+Current HOME: com.google.android.apps.tv.launcherx/.home.HomeActivity
+Current launcherx state: 1
+Current setupwraith state: 0
+Current gathin state: 0
+Current mFocusedApp:   mFocusedApp=ActivityRecord{6b4f50e u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity t11848}
+WARNING: the TV is not Awake; wake it before applying.
+WARNING: the screensaver is active; wake the TV before applying.
+Apply order:
+  1. require setupwraith=3 and launcherx still at its original state
+  2. require HOME still resolves to launcherx
+  3. start gathin and require Status: ok
+  4. pm disable-user --user 0 com.google.android.apps.tv.launcherx; require state 3
+  5. set HOME to com.gathin.tvhome/.MainActivity; verify resolver, mFocusedApp, mHomeProcess, PID
+  6. wait 3 seconds and verify again
+Apply aborts if the TV is not Awake or its screensaver is active.
+To apply:
+  APPLY=1 CONFIRM_GATE6_PHASE_B=YES TV_HOST=192.168.1.6 STATE_FILE=<phase-a-state.env> bash gate6-two-phase.sh phase-b
+Rollback: TV_HOST=192.168.1.6 STATE_FILE=<phase-a-state.env> bash /Users/maheshkotnis/Documents/Projects/CleanYourTV-baselines/gate1-20261024/gate6/gate6-recover-home.sh

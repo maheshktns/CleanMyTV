@@ -1,0 +1,3 @@
+  mCurrentFocus=Window{c130b31 u0 com.gathin.tvhome/com.gathin.tvhome.MainActivity}
+  mFocusedApp=ActivityRecord{cb63660 u0 com.gathin.tvhome/.MainActivity t11830}
+    mResumedActivity: ActivityRecord{cb63660 u0 com.gathin.tvhome/.MainActivity t11830}

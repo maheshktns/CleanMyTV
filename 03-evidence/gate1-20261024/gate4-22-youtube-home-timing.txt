@@ -1,0 +1,9 @@
+T0_25
+    mResumedActivity: ActivityRecord{cb63660 u0 com.gathin.tvhome/.MainActivity t11830}
+  mFocusedApp=ActivityRecord{cb63660 u0 com.gathin.tvhome/.MainActivity t11830}
+T1_75
+    mResumedActivity: ActivityRecord{cb63660 u0 com.gathin.tvhome/.MainActivity t11830}
+  mFocusedApp=ActivityRecord{cb63660 u0 com.gathin.tvhome/.MainActivity t11830}
+T3_75
+    mResumedActivity: ActivityRecord{cb63660 u0 com.gathin.tvhome/.MainActivity t11830}
+  mFocusedApp=ActivityRecord{cb63660 u0 com.gathin.tvhome/.MainActivity t11830}

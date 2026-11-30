@@ -1,0 +1,2 @@
+    mResumedActivity: ActivityRecord{50b3780 u0 in.startv.hotstar/com.hotstar.MainActivity t11833}
+  mFocusedApp=ActivityRecord{50b3780 u0 in.startv.hotstar/com.hotstar.MainActivity t11833}

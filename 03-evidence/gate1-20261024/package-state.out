@@ -1,0 +1,1275 @@
+$ dumpsys package com.google.android.tungsten.setupwraith
+Activity Resolver Table:
+  Schemes:
+      comgooglecast:
+        fea220c com.google.android.tungsten.setupwraith/com.google.android.libraries.accountlinking.activity.AccountLinkingActivity filter e585755
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "comgooglecast"
+          Authority: "galredirect": -1
+      https:
+        fea220c com.google.android.tungsten.setupwraith/com.google.android.libraries.accountlinking.activity.AccountLinkingActivity filter 6f7456a
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "https"
+          Authority: "oauth-redirect.googleusercontent.com": -1
+          Path: "PatternMatcher{PREFIX: /a/com.google.android.apps.chromecast.app}"
+          AutoVerify=true
+
+  Non-Data Actions:
+      com.google.android.tvsetup.app.OFFLINE_MODE_EXIT:
+        48289dc com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.vanilla.VanillaModeExitActivity filter dbdeae5
+          Action: "com.google.android.tvsetup.app.OFFLINE_MODE_EXIT"
+          Category: "android.intent.category.DEFAULT"
+      com.google.android.setupwraith.RESET_DEVICE:
+        f00f786 com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.resetdevice.ResetDeviceActivity filter 6786847
+          Action: "com.google.android.setupwraith.RESET_DEVICE"
+          Category: "android.intent.category.DEFAULT"
+      com.android.tv.settings.VIEW_LICENSES:
+        75667e0 com.google.android.tungsten.setupwraith/com.google.android.libraries.social.licenses.LicenseMenuActivity filter ab0aa99
+          Action: "com.android.tv.settings.VIEW_LICENSES"
+      android.intent.action.MAIN:
+        d54b644 com.google.android.tungsten.setupwraith/.MainActivity filter 932832d
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.HOME"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.SETUP_WIZARD"
+          mPriority=4, mOrder=0, mHasStaticPartialTypes=false, mHasDynamicPartialTypes=false
+        47c062 com.google.android.tungsten.setupwraith/.RecoveryActivity filter 8f6f5f3
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.HOME"
+          Category: "android.intent.category.DEFAULT"
+          mPriority=1, mOrder=0, mHasStaticPartialTypes=false, mHasDynamicPartialTypes=false
+        d08f2b0 com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.deferred.DeferredActivity filter ae12529
+          Action: "android.intent.action.MAIN"
+          Category: "com.android.settings.suggested.category.DEFERRED_SETUP"
+      com.google.android.tvsetup.action.GUEST_RESET:
+        c89715e com.google.android.tungsten.setupwraith/com.google.android.apps.tv.setupwraith.b2b.GuestResetActivity filter 3c4193f
+          Action: "com.google.android.tvsetup.action.GUEST_RESET"
+          Category: "android.intent.category.DEFAULT"
+      com.google.android.settings.USAGE_AND_DIAGNOSTICS_SETTING:
+        89c67c8 com.google.android.tungsten.setupwraith/com.google.android.settings.usage.UsageDiagnosticsSettingActivity filter ee75061
+          Action: "com.google.android.settings.USAGE_AND_DIAGNOSTICS_SETTING"
+          Category: "android.intent.category.DEFAULT"
+      com.google.android.setupwraith.restrictedprofile:
+        1650612 com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.RestrictedProfileActivity filter 3c941e3
+          Action: "com.google.android.setupwraith.restrictedprofile"
+          Category: "android.intent.category.DEFAULT"
+      com.google.android.gms.auth.addaccount.PRE_ADD_ACCOUNT:
+        98cf9ba com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.AddAccountActivity filter 4f9306b
+          Action: "com.google.android.gms.auth.addaccount.PRE_ADD_ACCOUNT"
+          Category: "android.intent.category.DEFAULT"
+      com.google.android.tvsetup.app.REPAIR_REMOTE:
+        1e580ae com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.RemotePairingActivity filter 80fe4f
+          Action: "com.google.android.tvsetup.app.REPAIR_REMOTE"
+          Category: "android.intent.category.DEFAULT"
+      com.google.android.setupwraith.PAI_WORKER:
+        ef43874 com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.debugging.PaiWorkerVerificationActivity filter 4e7919d
+          Action: "com.google.android.setupwraith.PAI_WORKER"
+          Category: "android.intent.category.DEFAULT"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      android.accounts.action.ACCOUNT_REMOVED:
+        7c5f137 com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.AccountsRemovedReceiver filter 650a6a4
+          Action: "android.accounts.action.ACCOUNT_REMOVED"
+        6e46c09 com.google.android.tungsten.setupwraith/com.google.android.libraries.phenotype.client.stable.AccountRemovedBroadcastReceiver filter 22ee0e
+          Action: "android.accounts.action.ACCOUNT_REMOVED"
+      com.google.android.tvsetup.action.DISABLE_GTV:
+        9f51c0d com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.DisableConsumerReceiver filter af717c2
+          Action: "com.google.android.tvsetup.action.DISABLE_GTV"
+      android.intent.action.LOCKED_BOOT_COMPLETED:
+        f9413d1 com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.BootCompletedReceiver filter 4bc4e36
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.LOCKED_BOOT_COMPLETED"
+      com.google.android.libraries.appdoctor.ACTION_TELE_DOCTOR_FIX:
+        67e69d3 com.google.android.tungsten.setupwraith/com.google.android.libraries.appdoctor.AppDoctorReceiver filter 4438910
+          Action: "com.google.android.libraries.appdoctor.ACTION_TELE_DOCTOR_FIX"
+      android.intent.action.LOCALE_CHANGED:
+        86b0a5b com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.deferred.DeferredLocaleChangedReceiver filter 1d52f8
+          Action: "android.intent.action.LOCALE_CHANGED"
+      com.google.android.c2dm.intent.RECEIVE:
+        35ebfc5 com.google.android.tungsten.setupwraith/com.google.firebase.iid.FirebaseInstanceIdReceiver filter 523dd1a
+          Action: "com.google.android.c2dm.intent.RECEIVE"
+      android.intent.action.BOOT_COMPLETED:
+        f9413d1 com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.BootCompletedReceiver filter 4bc4e36
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.LOCKED_BOOT_COMPLETED"
+        9bf404b com.google.android.tungsten.setupwraith/androidx.work.impl.background.systemalarm.RescheduleReceiver filter 1076a28
+          Action: "android.intent.action.BOOT_COMPLETED"
+      androidx.work.diagnostics.REQUEST_DIAGNOSTICS:
+        5709341 com.google.android.tungsten.setupwraith/androidx.work.impl.diagnostics.DiagnosticsReceiver filter 312b0e6
+          Action: "androidx.work.diagnostics.REQUEST_DIAGNOSTICS"
+      com.google.android.gms.phenotype.UPDATE:
+        3bd02f com.google.android.tungsten.setupwraith/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver filter 640263c
+          Action: "com.google.android.gms.phenotype.UPDATE"
+
+Service Resolver Table:
+  Non-Data Actions:
+      com.android.systemupdateservice.SystemUpdateService:
+        dc82435 com.google.android.tungsten.setupwraith/com.android.systemupdateservice.SystemUpdateService filter f3dc0ca permission com.android.systemupdateservice.permission.GET_STATUS
+          Action: "com.android.systemupdateservice.SystemUpdateService"
+      android.app.appfunctions.AppFunctionService:
+        9e3ceb1 com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.widgets.settingsappfunctions.TvSettingsAppFunctionService filter cdf1f96 permission android.permission.BIND_APP_FUNCTION_SERVICE
+          Action: "android.app.appfunctions.AppFunctionService"
+        aa45717 com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.widgets.settingsappfunctions.ExtensionTvSettingsAppFunctionService filter d4c4704 permission android.permission.BIND_APP_FUNCTION_SERVICE
+          Action: "android.app.appfunctions.AppFunctionService"
+      com.google.android.build.data.Properties:
+        f0d4db3 com.google.android.tungsten.setupwraith/com.google.android.build.data.PropertiesServiceHolder filter 1c8cf70
+          Action: "com.google.android.build.data.Properties"
+      com.google.firebase.MESSAGING_EVENT:
+        a47231f com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.machine.services.castsetup.fcm.FcmListenerService filter 5f7966c
+          Action: "com.google.firebase.MESSAGING_EVENT"
+        835a4ed com.google.android.tungsten.setupwraith/com.google.firebase.messaging.FirebaseMessagingService filter 3659f22
+          Action: "com.google.firebase.MESSAGING_EVENT"
+          mPriority=-500, mOrder=0, mHasStaticPartialTypes=false, mHasDynamicPartialTypes=false
+      com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService:
+        444d23b com.google.android.tungsten.setupwraith/com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService filter dfdad58
+          Action: "com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService"
+
+Provider Resolver Table:
+  Non-Data Actions:
+      com.android.settings.action.SUGGESTION_STATE_PROVIDER:
+        8bf9627 com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.deferred.DeferredContentProvider filter 27d00d4
+          Action: "com.android.settings.action.SUGGESTION_STATE_PROVIDER"
+      android.intent.action.VIEW:
+        d72227d com.google.android.tungsten.setupwraith/com.google.android.settings.usage.UsageDiagnosticsPreferenceProvider filter 9c8f572
+          Action: "android.intent.action.VIEW"
+          Category: "android.app.slice.category.SLICE"
+        f036979 com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.widgets.updatablesettings.UpdatableSettingsSliceProvider filter b2cf6be
+          Action: "android.intent.action.VIEW"
+          Category: "android.app.slice.category.SLICE"
+      com.google.android.tv.settings.action.SETTINGS_APPFUNCTIONS_PROVIDER:
+        d856dc3 com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.widgets.settingsappfunctions.TvSettingsContentProvider filter 1135640
+          Action: "com.google.android.tv.settings.action.SETTINGS_APPFUNCTIONS_PROVIDER"
+
+Permissions:
+  Permission [com.android.setupwizard.permission.SETUP] (4511a6f):
+    sourcePackage=com.google.android.tungsten.setupwraith
+    uid=10043 gids=null type=0 prot=signature|privileged
+    perm=Permission{d70437c com.android.setupwizard.permission.SETUP}
+
+Permissions:
+  Permission [com.android.systemupdateservice.permission.GET_STATUS] (b44b405):
+    sourcePackage=com.google.android.tungsten.setupwraith
+    uid=10043 gids=null type=0 prot=signature|privileged
+    perm=Permission{bf85c5a com.android.systemupdateservice.permission.GET_STATUS}
+
+Permissions:
+  Permission [com.google.android.tungsten.setupwraith.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (c7eee8b):
+    sourcePackage=com.google.android.tungsten.setupwraith
+    uid=10043 gids=null type=0 prot=signature
+    perm=Permission{93c1b68 com.google.android.tungsten.setupwraith.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+
+Registered ContentProviders:
+  com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.widgets.updatablesettings.UpdatableSettingsSliceProvider:
+    Provider{f036979 com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.widgets.updatablesettings.UpdatableSettingsSliceProvider}
+  com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.setupwraith.libs.provider.SetupProvider:
+    Provider{9618b81 com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.setupwraith.libs.provider.SetupProvider}
+  com.google.android.tungsten.setupwraith/androidx.lifecycle.ProcessLifecycleOwnerInitializer:
+    Provider{dcfe426 com.google.android.tungsten.setupwraith/androidx.lifecycle.ProcessLifecycleOwnerInitializer}
+  com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.deferred.DeferredContentProvider:
+    Provider{8bf9627 com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.deferred.DeferredContentProvider}
+  com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.machine.goals.welcome.LocaleContentProvider:
+    Provider{46be867 com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.machine.goals.welcome.LocaleContentProvider}
+  com.google.android.tungsten.setupwraith/com.google.firebase.provider.FirebaseInitProvider:
+    Provider{96b8614 com.google.android.tungsten.setupwraith/com.google.firebase.provider.FirebaseInitProvider}
+  com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.widgets.settingsappfunctions.TvSettingsContentProvider:
+    Provider{d856dc3 com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.widgets.settingsappfunctions.TvSettingsContentProvider}
+  com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.setupwraith.libs.castinfo.CastInfoProvider:
+    Provider{d1a5ebd com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.setupwraith.libs.castinfo.CastInfoProvider}
+  com.google.android.tungsten.setupwraith/com.google.android.settings.usage.UsageDiagnosticsPreferenceProvider:
+    Provider{d72227d com.google.android.tungsten.setupwraith/com.google.android.settings.usage.UsageDiagnosticsPreferenceProvider}
+
+ContentProvider Authorities:
+  [com.google.android.libraries.tv.widgets.updatablesettings.sliceprovider]:
+    Provider{f036979 com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.widgets.updatablesettings.UpdatableSettingsSliceProvider}
+      applicationInfo=ApplicationInfo{5bdd96c com.google.android.tungsten.setupwraith}
+  [com.google.android.tvsetup.app.machine.services.castsetup.castsetupinfo.CastInfoProvider]:
+    Provider{d1a5ebd com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.setupwraith.libs.castinfo.CastInfoProvider}
+      applicationInfo=ApplicationInfo{f9cab35 com.google.android.tungsten.setupwraith}
+  [com.google.android.tungsten.setupwraith]:
+    Provider{9618b81 com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.setupwraith.libs.provider.SetupProvider}
+      applicationInfo=ApplicationInfo{1dd3bca com.google.android.tungsten.setupwraith}
+  [com.google.android.tungsten.setupwraith.appfunctions]:
+    Provider{d856dc3 com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.widgets.settingsappfunctions.TvSettingsContentProvider}
+      applicationInfo=ApplicationInfo{ba6313b com.google.android.tungsten.setupwraith}
+  [com.google.android.tungsten.setupwraith.firebaseinitprovider]:
+    Provider{96b8614 com.google.android.tungsten.setupwraith/com.google.firebase.provider.FirebaseInitProvider}
+      applicationInfo=ApplicationInfo{7652058 com.google.android.tungsten.setupwraith}
+  [com.google.android.tungsten.setupwraith.lifecycle-process]:
+    Provider{dcfe426 com.google.android.tungsten.setupwraith/androidx.lifecycle.ProcessLifecycleOwnerInitializer}
+      applicationInfo=ApplicationInfo{1f9c5b1 com.google.android.tungsten.setupwraith}
+  [com.google.android.settings.usage]:
+    Provider{d72227d com.google.android.tungsten.setupwraith/com.google.android.settings.usage.UsageDiagnosticsPreferenceProvider}
+      applicationInfo=ApplicationInfo{97b4a96 com.google.android.tungsten.setupwraith}
+  [com.google.android.tungsten.setupwraith.locales]:
+    Provider{46be867 com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.machine.goals.welcome.LocaleContentProvider}
+      applicationInfo=ApplicationInfo{3ca617 com.google.android.tungsten.setupwraith}
+  [com.google.android.tvsetup.app.deferred]:
+    Provider{8bf9627 com.google.android.tungsten.setupwraith/com.google.android.tvsetup.app.deferred.DeferredContentProvider}
+      applicationInfo=ApplicationInfo{137ea04 com.google.android.tungsten.setupwraith}
+
+Key Set Manager:
+  [com.google.android.tungsten.setupwraith]
+      Signing KeySets: 9
+
+Packages:
+  Package [com.google.android.tungsten.setupwraith] (26c907b):
+    userId=10043
+    pkg=Package{6612e98 com.google.android.tungsten.setupwraith}
+    codePath=/data/app/~~xhoTX8ygCBzpUAQs9WSfgw==/com.google.android.tungsten.setupwraith-npslLpzQEDQ0XcOxopHB7A==
+    resourcePath=/data/app/~~xhoTX8ygCBzpUAQs9WSfgw==/com.google.android.tungsten.setupwraith-npslLpzQEDQ0XcOxopHB7A==
+    legacyNativeLibraryDir=/data/app/~~xhoTX8ygCBzpUAQs9WSfgw==/com.google.android.tungsten.setupwraith-npslLpzQEDQ0XcOxopHB7A==/lib
+    primaryCpuAbi=armeabi-v7a
+    secondaryCpuAbi=null
+    versionCode=2018124228 minSdk=28 targetSdk=36
+    versionName=1.0.993403918
+    splits=[base]
+    apkSigningVersion=3
+    applicationInfo=ApplicationInfo{6612e98 com.google.android.tungsten.setupwraith}
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE HAS_DOMAIN_URLS PARTIALLY_DIRECT_BOOT_AWARE PRIVILEGED PRODUCT PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=true
+    queriesPackages=[]
+    queriesIntents=[Intent { act=android.intent.action.TTS_SERVICE }, Intent { act=com.google.android.tv.settings.action.SETTINGS_APPFUNCTIONS_PROVIDER }, Intent { act=androidx.window.extensions.layout.EngagementModeService }, Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://www.example.com/... }, Intent { act=android.support.customtabs.action.CustomTabsService }, Intent { act=com.android.setupwizard.action.PARTNER_CUSTOMIZATION }, Intent { act=com.google.android.setupcompat.restore.restoreprogress.RESTORE_PROGRESS_SERVICE_ACTION }]
+    dataDir=/data/user/0/com.google.android.tungsten.setupwraith
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      org.apache.http.legacy
+      com.android.libraries.tv.tvsystem
+      com.android.extensions.appfunctions
+      android.ext.adservices
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesLibraryFiles:
+      /system/framework/org.apache.http.legacy.jar
+      /system/framework/com.android.libraries.tv.tvsystem.jar
+    timeStamp=2026-10-21 17:22:34
+    firstInstallTime=2009-01-01 05:30:00
+    lastUpdateTime=2026-10-21 17:22:36
+    installerPackageName=com.android.vending
+    signatures=PackageSignatures{52356f1 version:3, signatures:[e3ca78d8], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ]
+    declared permissions:
+      com.android.setupwizard.permission.SETUP: prot=signature|privileged, INSTALLED
+      com.android.systemupdateservice.permission.GET_STATUS: prot=signature|privileged, INSTALLED
+      com.google.android.tungsten.setupwraith.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature, INSTALLED
+    requested permissions:
+      com.android.setupwizard.permission.SETUP
+      android.permission.ACCESS_DRM_CERTIFICATES
+      android.permission.ACCESS_FINE_LOCATION
+      android.permission.TETHER_PRIVILEGED
+      android.permission.NETWORK_SETTINGS
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.AUTHENTICATE_ACCOUNTS
+      android.permission.BACKUP
+      android.permission.BIND_TV_REMOTE_SERVICE
+      android.permission.BIND_WALLPAPER
+      android.permission.BLUETOOTH_ADMIN
+      android.permission.BLUETOOTH_PRIVILEGED
+      android.permission.BLUETOOTH
+      android.permission.BLUETOOTH_ADVERTISE
+      android.permission.BLUETOOTH_CONNECT
+      android.permission.BLUETOOTH_SCAN
+      android.permission.CHANGE_COMPONENT_ENABLED_STATE
+      android.permission.CHANGE_CONFIGURATION
+      android.permission.CHANGE_WIFI_STATE
+      android.permission.CHANGE_WIFI_MULTICAST_STATE
+      android.permission.CONNECTIVITY_INTERNAL
+      android.permission.MANAGE_PROFILE_AND_DEVICE_OWNERS
+      android.permission.DISPATCH_PROVISIONING_MESSAGE
+      android.permission.GET_ACCOUNTS_PRIVILEGED
+      android.permission.HDMI_CEC
+      android.permission.INTERNET
+      android.permission.INTERACT_ACROSS_USERS
+      android.permission.LOCAL_MAC_ADDRESS
+      android.permission.MANAGE_ACCESSIBILITY
+      android.permission.MANAGE_ACCOUNTS
+      android.permission.MANAGE_LOW_POWER_STANDBY
+      android.permission.MANAGE_USERS
+      android.permission.NETWORK_SETUP_WIZARD
+      android.permission.PEERS_MAC_ADDRESS
+      android.permission.QUERY_ALL_PACKAGES
+      android.permission.READ_DREAM_STATE
+      android.permission.READ_EXTERNAL_STORAGE: restricted=true
+      android.permission.READ_PRIVILEGED_PHONE_STATE
+      android.permission.RECEIVE_BOOT_COMPLETED
+      android.permission.REQUEST_NETWORK_SCORES
+      android.permission.SET_TIME
+      android.permission.SET_TIME_ZONE
+      android.permission.SET_WALLPAPER
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.USE_CREDENTIALS
+      android.permission.WAKE_LOCK
+      android.permission.FOREGROUND_SERVICE
+      android.permission.FOREGROUND_SERVICE_SPECIAL_USE
+      android.permission.WRITE_DREAM_STATE
+      android.permission.WRITE_EXTERNAL_STORAGE: restricted=true
+      android.permission.WRITE_SECURE_SETTINGS
+      android.permission.WRITE_SETTINGS
+      com.android.vending.setup.PLAY_SETUP_SERVICE
+      com.google.android.providers.gsf.permission.READ_GSERVICES
+      com.google.android.providers.gsf.permission.WRITE_GSERVICES
+      com.google.android.providers.settings.permission.READ_GSETTINGS
+      com.google.android.providers.settings.permission.WRITE_GSETTINGS
+      com.google.android.googleapps.permission.GOOGLE_AUTH
+      com.google.android.katniss.permission.ENABLE_ASSISTANT
+      android.permission.KILL_BACKGROUND_PROCESSES
+      android.permission.GET_TASKS
+      com.google.android.gms.permission.AD_ID
+      android.permission.ACCESS_COARSE_LOCATION
+      android.permission.READ_PHONE_STATE
+    install permissions:
+      android.permission.WRITE_SETTINGS: granted=true
+      android.permission.USE_CREDENTIALS: granted=true
+      com.google.android.providers.gsf.permission.READ_GSERVICES: granted=true
+      android.permission.MANAGE_ACCOUNTS: granted=true
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+      android.permission.CHANGE_COMPONENT_ENABLED_STATE: granted=true
+      android.permission.BIND_WALLPAPER: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      com.google.android.providers.gsf.permission.WRITE_GSERVICES: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      com.google.android.googleapps.permission.GOOGLE_AUTH: granted=true
+      android.permission.PEERS_MAC_ADDRESS: granted=true
+      com.google.android.providers.settings.permission.READ_GSETTINGS: granted=true
+      android.permission.SET_TIME_ZONE: granted=true
+      android.permission.BLUETOOTH: granted=true
+      android.permission.CHANGE_WIFI_MULTICAST_STATE: granted=true
+      com.android.setupwizard.permission.SETUP: granted=true
+      com.android.vending.setup.PLAY_SETUP_SERVICE: granted=true
+      android.permission.GET_TASKS: granted=true
+      android.permission.AUTHENTICATE_ACCOUNTS: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.BLUETOOTH_ADMIN: granted=true
+      android.permission.MANAGE_ACCESSIBILITY: granted=true
+      android.permission.GET_ACCOUNTS_PRIVILEGED: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.READ_PRIVILEGED_PHONE_STATE: granted=true
+      android.permission.BLUETOOTH_PRIVILEGED: granted=true
+      android.permission.SET_TIME: granted=true
+      com.google.android.providers.settings.permission.WRITE_GSETTINGS: granted=true
+      android.permission.CHANGE_WIFI_STATE: granted=true
+      android.permission.NETWORK_SETUP_WIZARD: granted=true
+      android.permission.MANAGE_USERS: granted=true
+      android.permission.BIND_TV_REMOTE_SERVICE: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.BACKUP: granted=true
+      android.permission.CHANGE_CONFIGURATION: granted=true
+      android.permission.LOCAL_MAC_ADDRESS: granted=true
+      com.google.android.katniss.permission.ENABLE_ASSISTANT: granted=true
+      android.permission.INTERACT_ACROSS_USERS: granted=true
+      android.permission.SET_WALLPAPER: granted=true
+      android.permission.READ_DREAM_STATE: granted=true
+      android.permission.ACCESS_DRM_CERTIFICATES: granted=true
+      android.permission.KILL_BACKGROUND_PROCESSES: granted=true
+      android.permission.REQUEST_NETWORK_SCORES: granted=true
+      android.permission.WRITE_DREAM_STATE: granted=true
+      android.permission.HDMI_CEC: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      android.permission.QUERY_ALL_PACKAGES: granted=true
+      com.google.android.gms.permission.AD_ID: granted=true
+      android.permission.WAKE_LOCK: granted=true
+    User 0: ceDataInode=560906 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      gids=[3002, 3003, 3001]
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ GRANTED_BY_DEFAULT]
+        android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ GRANTED_BY_DEFAULT|REVOKE_WHEN_REQUESTED]
+        android.permission.READ_PHONE_STATE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|REVOKE_WHEN_REQUESTED]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+      disabledComponents:
+        com.google.android.tungsten.setupwraith.MainActivity
+        androidx.work.impl.background.systemalarm.RescheduleReceiver
+      enabledComponents:
+        com.google.android.tvsetup.app.deferred.DeferredActivity
+        com.google.android.tungsten.setupwraith.RecoveryActivity
+        androidx.work.impl.background.systemjob.SystemJobService
+    User 10: ceDataInode=0 installed=false hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      gids=[3002, 3003, 3001]
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ GRANTED_BY_DEFAULT]
+        android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ GRANTED_BY_DEFAULT]
+        android.permission.READ_PHONE_STATE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ RESTRICTION_UPGRADE_EXEMPT]
+
+Hidden system packages:
+  Package [com.google.android.tungsten.setupwraith] (3efa2d6):
+    userId=10043
+    pkg=Package{829b957 com.google.android.tungsten.setupwraith}
+    codePath=/product/priv-app/SetupWraithXPrebuilt
+    resourcePath=/product/priv-app/SetupWraithXPrebuilt
+    legacyNativeLibraryDir=/product/priv-app/SetupWraithXPrebuilt/lib
+    primaryCpuAbi=armeabi-v7a
+    secondaryCpuAbi=null
+    versionCode=2018112890 minSdk=28 targetSdk=33
+    versionName=1.0.626156925
+    splits=[base]
+    apkSigningVersion=0
+    applicationInfo=ApplicationInfo{829b957 com.google.android.tungsten.setupwraith}
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE HAS_DOMAIN_URLS PARTIALLY_DIRECT_BOOT_AWARE PRIVILEGED PRODUCT PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=true
+    queriesPackages=[]
+    queriesIntents=[Intent { act=android.intent.action.TTS_SERVICE }, Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=http://www.example.com/... }, Intent { act=android.support.customtabs.action.CustomTabsService }]
+    dataDir=/data/user/0/com.google.android.tungsten.setupwraith
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      org.apache.http.legacy
+      com.android.libraries.tv.tvsystem
+      android.ext.adservices
+      androidx.window.extensions
+      androidx.window.sidecar
+    timeStamp=2009-01-01 05:30:00
+    firstInstallTime=2009-01-01 05:30:00
+    lastUpdateTime=2009-01-01 05:30:00
+    signatures=PackageSignatures{869c44 version:0, signatures:[], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    declared permissions:
+      com.android.setupwizard.permission.SETUP: prot=signature|privileged
+      com.android.systemupdateservice.permission.GET_STATUS: prot=signature|privileged
+      com.google.android.tungsten.setupwraith.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      com.android.setupwizard.permission.SETUP
+      android.permission.ACCESS_DRM_CERTIFICATES
+      android.permission.ACCESS_FINE_LOCATION
+      android.permission.TETHER_PRIVILEGED
+      android.permission.NETWORK_SETTINGS
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.AUTHENTICATE_ACCOUNTS
+      android.permission.BACKUP
+      android.permission.BIND_TV_REMOTE_SERVICE
+      android.permission.BIND_WALLPAPER
+      android.permission.BLUETOOTH_ADMIN
+      android.permission.BLUETOOTH_PRIVILEGED
+      android.permission.BLUETOOTH
+      android.permission.BLUETOOTH_ADVERTISE
+      android.permission.BLUETOOTH_CONNECT
+      android.permission.BLUETOOTH_SCAN
+      android.permission.CHANGE_COMPONENT_ENABLED_STATE
+      android.permission.CHANGE_CONFIGURATION
+      android.permission.CHANGE_WIFI_STATE
+      android.permission.CHANGE_WIFI_MULTICAST_STATE
+      android.permission.CONNECTIVITY_INTERNAL
+      android.permission.MANAGE_PROFILE_AND_DEVICE_OWNERS
+      android.permission.DISPATCH_PROVISIONING_MESSAGE
+      android.permission.GET_ACCOUNTS_PRIVILEGED
+      android.permission.HDMI_CEC
+      android.permission.INTERNET
+      android.permission.INTERACT_ACROSS_USERS
+      android.permission.LOCAL_MAC_ADDRESS
+      android.permission.MANAGE_ACCESSIBILITY
+      android.permission.MANAGE_ACCOUNTS
+      android.permission.MANAGE_LOW_POWER_STANDBY
+      android.permission.MANAGE_USERS
+      android.permission.NETWORK_SETUP_WIZARD
+      android.permission.PEERS_MAC_ADDRESS
+      android.permission.QUERY_ALL_PACKAGES
+      android.permission.READ_DREAM_STATE
+      android.permission.READ_EXTERNAL_STORAGE: restricted=true
+      android.permission.READ_PRIVILEGED_PHONE_STATE
+      android.permission.RECEIVE_BOOT_COMPLETED
+      android.permission.REQUEST_NETWORK_SCORES
+      android.permission.SET_TIME
+      android.permission.SET_TIME_ZONE
+      android.permission.SET_WALLPAPER
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.USE_CREDENTIALS
+      android.permission.WAKE_LOCK
+      android.permission.FOREGROUND_SERVICE
+      android.permission.WRITE_DREAM_STATE
+      android.permission.WRITE_EXTERNAL_STORAGE: restricted=true
+      android.permission.WRITE_SECURE_SETTINGS
+      android.permission.WRITE_SETTINGS
+      com.android.vending.setup.PLAY_SETUP_SERVICE
+      com.google.android.providers.gsf.permission.READ_GSERVICES
+      com.google.android.providers.gsf.permission.WRITE_GSERVICES
+      com.google.android.providers.settings.permission.READ_GSETTINGS
+      com.google.android.providers.settings.permission.WRITE_GSETTINGS
+      com.google.android.googleapps.permission.GOOGLE_AUTH
+      com.google.android.katniss.permission.ENABLE_ASSISTANT
+      android.permission.KILL_BACKGROUND_PROCESSES
+      android.permission.GET_TASKS
+      com.google.android.gms.permission.AD_ID
+      android.permission.ACCESS_COARSE_LOCATION
+      android.permission.READ_PHONE_STATE
+    install permissions:
+      android.permission.WRITE_SETTINGS: granted=true
+      android.permission.USE_CREDENTIALS: granted=true
+      com.google.android.providers.gsf.permission.READ_GSERVICES: granted=true
+      android.permission.MANAGE_ACCOUNTS: granted=true
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+      android.permission.CHANGE_COMPONENT_ENABLED_STATE: granted=true
+      android.permission.BIND_WALLPAPER: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      com.google.android.providers.gsf.permission.WRITE_GSERVICES: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      com.google.android.googleapps.permission.GOOGLE_AUTH: granted=true
+      android.permission.PEERS_MAC_ADDRESS: granted=true
+      com.google.android.providers.settings.permission.READ_GSETTINGS: granted=true
+      android.permission.SET_TIME_ZONE: granted=true
+      android.permission.BLUETOOTH: granted=true
+      android.permission.CHANGE_WIFI_MULTICAST_STATE: granted=true
+      com.android.setupwizard.permission.SETUP: granted=true
+      com.android.vending.setup.PLAY_SETUP_SERVICE: granted=true
+      android.permission.GET_TASKS: granted=true
+      android.permission.AUTHENTICATE_ACCOUNTS: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.BLUETOOTH_ADMIN: granted=true
+      android.permission.MANAGE_ACCESSIBILITY: granted=true
+      android.permission.GET_ACCOUNTS_PRIVILEGED: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.READ_PRIVILEGED_PHONE_STATE: granted=true
+      android.permission.BLUETOOTH_PRIVILEGED: granted=true
+      android.permission.SET_TIME: granted=true
+      com.google.android.providers.settings.permission.WRITE_GSETTINGS: granted=true
+      android.permission.CHANGE_WIFI_STATE: granted=true
+      android.permission.NETWORK_SETUP_WIZARD: granted=true
+      android.permission.MANAGE_USERS: granted=true
+      android.permission.BIND_TV_REMOTE_SERVICE: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.BACKUP: granted=true
+      android.permission.CHANGE_CONFIGURATION: granted=true
+      android.permission.LOCAL_MAC_ADDRESS: granted=true
+      com.google.android.katniss.permission.ENABLE_ASSISTANT: granted=true
+      android.permission.INTERACT_ACROSS_USERS: granted=true
+      android.permission.SET_WALLPAPER: granted=true
+      android.permission.READ_DREAM_STATE: granted=true
+      android.permission.ACCESS_DRM_CERTIFICATES: granted=true
+      android.permission.KILL_BACKGROUND_PROCESSES: granted=true
+      android.permission.REQUEST_NETWORK_SCORES: granted=true
+      android.permission.WRITE_DREAM_STATE: granted=true
+      android.permission.HDMI_CEC: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      android.permission.QUERY_ALL_PACKAGES: granted=true
+      com.google.android.gms.permission.AD_ID: granted=true
+      android.permission.WAKE_LOCK: granted=true
+    User 0: ceDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      gids=[3002, 3003, 3001]
+      runtime permissions:
+    User 10: ceDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      gids=[3002, 3003, 3001]
+      runtime permissions:
+
+Queries:
+  system apps queryable: false
+  forceQueryable:
+    com.google.android.tungsten.setupwraith
+  queries via package name:
+  queries via intent:
+  queryable via interaction:
+    User 0:
+      [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]:
+        com.google.android.tungsten.setupwraith
+      com.google.android.tungsten.setupwraith:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+        com.google.android.apps.mediashell
+        com.google.android.apps.tv.dreamx
+        com.google.android.apps.tv.launcherx
+        com.android.settings.intelligence
+      [com.google.android.sss.authbridge,com.google.android.gms,com.google.android.gsf]:
+        com.google.android.tungsten.setupwraith
+    User 10:
+
+Package Changes:
+  Sequence number=2
+  User 0:
+    seq=0, package=in.startv.hotstar
+    seq=1, package=com.google.android.youtube.tv
+
+
+Dexopt state:
+  [com.google.android.tungsten.setupwraith]
+    path: /data/app/~~xhoTX8ygCBzpUAQs9WSfgw==/com.google.android.tungsten.setupwraith-npslLpzQEDQ0XcOxopHB7A==/base.apk
+      arm: [status=speed-profile] [reason=install-dm]
+
+
+Compiler stats:
+  [com.google.android.tungsten.setupwraith]
+     base.apk - 30439
+$ dumpsys package com.smartdevice.setupwraith
+Activity Resolver Table:
+  Non-Data Actions:
+      com.android.setupwizard.action.HOOK_BEGIN:
+        1c2f1f5 com.smartdevice.setupwraith/.setup.PreSetupActivity filter e37db8a
+          Action: "com.android.setupwizard.action.HOOK_BEGIN"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MAIN:
+        968b5fb com.smartdevice.setupwraith/com.smartdevice.tv.slice.ui.privacy.PrivacyMainActivity filter 42a2618
+          Action: "android.intent.action.MAIN"
+      com.android.setupwizard.action.HOOK_END:
+        c1db871 com.smartdevice.setupwraith/.setup.TvWizardActivity filter f402656
+          Action: "com.android.setupwizard.action.HOOK_END"
+          Category: "android.intent.category.DEFAULT"
+
+Receiver Resolver Table:
+  Schemes:
+      package:
+        682b6d7 com.smartdevice.setupwraith/.receiver.PartnerReceiver filter 3846aad
+          Action: "android.intent.action.PACKAGE_ADDED"
+          Action: "android.intent.action.PACKAGE_REMOVED"
+          Scheme: "package"
+
+  Non-Data Actions:
+      com.google.android.tvsetup.action.PARTNER_CUSTOMIZATION:
+        682b6d7 com.smartdevice.setupwraith/.receiver.PartnerReceiver filter aa78bc4
+          Action: "com.google.android.tvsetup.action.PARTNER_CUSTOMIZATION"
+          Category: "android.intent.category.DEFAULT"
+      action.intent.country.due:
+        682b6d7 com.smartdevice.setupwraith/.receiver.PartnerReceiver filter 6b051e2
+          Action: "action.intent.country.due"
+
+Permissions:
+  Permission [com.tv.bluetooth.receiver] (5197a22):
+    sourcePackage=com.smartdevice.setupwraith
+    uid=1000 gids=null type=0 prot=signature
+    perm=Permission{75b8cb3 com.tv.bluetooth.receiver}
+
+Registered ContentProviders:
+  com.smartdevice.setupwraith/androidx.lifecycle.ProcessLifecycleOwnerInitializer:
+    Provider{c4ba270 com.smartdevice.setupwraith/androidx.lifecycle.ProcessLifecycleOwnerInitializer}
+
+ContentProvider Authorities:
+  [androidx.lifecycle.extensions.lifecycle-process]:
+    Provider{c4ba270 com.smartdevice.setupwraith/androidx.lifecycle.ProcessLifecycleOwnerInitializer}
+      applicationInfo=ApplicationInfo{a5279e9 com.smartdevice.setupwraith}
+
+Key Set Manager:
+  [com.smartdevice.setupwraith]
+      Signing KeySets: 2
+
+Packages:
+  Package [com.smartdevice.setupwraith] (f82fe2e):
+    userId=1000
+    sharedUser=SharedUserSetting{979166e android.uid.system/1000}
+    pkg=Package{478410f com.smartdevice.setupwraith}
+    codePath=/system_ext/app/SkySetupWraith
+    resourcePath=/system_ext/app/SkySetupWraith
+    legacyNativeLibraryDir=/system_ext/app/SkySetupWraith/lib
+    primaryCpuAbi=armeabi-v7a
+    secondaryCpuAbi=null
+    versionCode=30 minSdk=30 targetSdk=30
+    versionName=11
+    splits=[base]
+    apkSigningVersion=3
+    applicationInfo=ApplicationInfo{478410f com.smartdevice.setupwraith}
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE SYSTEM_EXT PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesPackages=[]
+    dataDir=/data/user/0/com.smartdevice.setupwraith
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesLibraries:
+      javax.obex
+    usesLibraryFiles:
+      /system/framework/javax.obex.jar
+    timeStamp=2009-01-01 05:30:00
+    firstInstallTime=2009-01-01 05:30:00
+    lastUpdateTime=2009-01-01 05:30:00
+    signatures=PackageSignatures{ba0759c version:3, signatures:[b6c5cebe], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    declared permissions:
+      com.tv.bluetooth.receiver: prot=signature, INSTALLED
+    requested permissions:
+      android.permission.INTERNET
+      com.android.setupwizard.permission.SETUP
+      android.permission.RECEIVE_BOOT_COMPLETED
+      android.permission.SET_TIME_ZONE
+      android.permission.WRITE_EXTERNAL_STORAGE: restricted=true
+      android.permission.READ_EXTERNAL_STORAGE: restricted=true
+      android.permission.WRITE_MEDIA_STORAGE
+      android.permission.BLUETOOTH
+      android.permission.BLUETOOTH_ADMIN
+      com.tv.bluetooth.receiver
+      android.permission.GET_TASKS
+      com.android.providers.tv.permission.WRITE_EPG_DATA
+      com.android.providers.tv.permission.READ_EPG_DATA
+    install permissions:
+      android.permission.REAL_GET_TASKS: granted=true
+      android.permission.REGISTER_WINDOW_MANAGER_LISTENERS: granted=true
+      android.permission.WRITE_SETTINGS: granted=true
+      android.permission.CONFIGURE_WIFI_DISPLAY: granted=true
+      mtk.intent.EAS.message.permission: granted=true
+      android.permission.BIND_ATTENTION_SERVICE: granted=true
+      com.google.android.c2dm.permission.RECEIVE: granted=true
+      android.permission.MODIFY_AUDIO_SETTINGS: granted=true
+      android.permission.MANAGE_EXTERNAL_STORAGE: granted=true
+      android.permission.MODIFY_AUDIO_ROUTING: granted=true
+      android.permission.INSTALL_LOCATION_PROVIDER: granted=true
+      android.permission.USE_RESERVED_DISK: granted=true
+      android.permission.MANAGE_ACCOUNTS: granted=true
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+      android.permission.CLEAR_APP_USER_DATA: granted=true
+      com.tv.bluetooth.receiver: granted=true
+      android.permission.MODIFY_PARENTAL_CONTROLS: granted=true
+      com.smartdevice.myapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.NETWORK_SETTINGS: granted=true
+      android.permission.CHANGE_OVERLAY_PACKAGES: granted=true
+      android.permission.START_ANY_ACTIVITY: granted=true
+      android.permission.CHANGE_NETWORK_STATE: granted=true
+      android.permission.MASTER_CLEAR: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      com.smartdevice.duplebluetooth.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.MANAGE_DYNAMIC_SYSTEM: granted=true
+      com.smartdevice.dailymanage.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.CONTROL_DEVICE_LIGHTS: granted=true
+      android.permission.PEERS_MAC_ADDRESS: granted=true
+      android.permission.DEVICE_POWER: granted=true
+      android.permission.SET_TIME_ZONE: granted=true
+      android.permission.MANAGE_PROFILE_AND_DEVICE_OWNERS: granted=true
+      com.android.providers.tv.permission.READ_EPG_DATA: granted=true
+      android.permission.READ_PROFILE: granted=true
+      android.permission.BLUETOOTH: granted=true
+      android.permission.CHANGE_WIFI_MULTICAST_STATE: granted=true
+      com.google.android.assistant.WRITE_HOTWORD_STATE: granted=true
+      android.permission.WRITE_MEDIA_STORAGE: granted=true
+      com.android.setupwizard.permission.SETUP: granted=true
+      android.permission.GET_TASKS: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.TV_INPUT_HARDWARE: granted=true
+      android.permission.REORDER_TASKS: granted=true
+      android.permission.BLUETOOTH_ADMIN: granted=true
+      android.permission.CONTROL_VPN: granted=true
+      android.permission.UPDATE_DEVICE_STATS: granted=true
+      com.android.providers.tv.permission.WRITE_EPG_DATA: granted=true
+      android.permission.ACCESS_INSTANT_APPS: granted=true
+      android.permission.GET_PACKAGE_SIZE: granted=true
+      android.permission.ACCESS_CONTEXT_HUB: granted=true
+      android.permission.MANAGE_USB: granted=true
+      android.permission.INTERACT_ACROSS_USERS_FULL: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.MOUNT_UNMOUNT_FILESYSTEMS: granted=true
+      android.permission.GET_ACCOUNTS_PRIVILEGED: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.MANAGE_DEBUGGING: granted=true
+      android.permission.SET_ACTIVITY_WATCHER: granted=true
+      android.permission.DIAGNOSTIC: granted=true
+      android.permission.READ_PRIVILEGED_PHONE_STATE: granted=true
+      android.permission.TRIGGER_TIME_ZONE_RULES_CHECK: granted=true
+      android.permission.BROADCAST_STICKY: granted=true
+      android.permission.BLUETOOTH_PRIVILEGED: granted=true
+      com.google.android.permission.GLOBAL_BUTTON: granted=true
+      android.intent.category.MASTER_CLEAR.permission.C2D_MESSAGE: granted=true
+      android.permission.BIND_JOB_SERVICE: granted=true
+      android.permission.CONFIRM_FULL_BACKUP: granted=true
+      android.permission.SET_TIME: granted=true
+      android.permission.CHANGE_WIFI_STATE: granted=true
+      com.smartdevice.dailyshortcut.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.android.providers.tv.permission.ACCESS_ALL_EPG_DATA: granted=true
+      android.permission.MANAGE_USERS: granted=true
+      android.permission.SET_PREFERRED_APPLICATIONS: granted=true
+      android.permission.DELETE_CACHE_FILES: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.DISABLE_KEYGUARD: granted=true
+      android.permission.BACKUP: granted=true
+      android.permission.CHANGE_CONFIGURATION: granted=true
+      android.permission.LOCAL_MAC_ADDRESS: granted=true
+      android.permission.READ_LOGS: granted=true
+      android.permission.INTERACT_ACROSS_USERS: granted=true
+      com.netflix.ninja.permission.ESN: granted=true
+      com.netflix.ninja.permission.NETFLIX_KEY: granted=true
+      android.permission.READ_DREAM_STATE: granted=true
+      android.permission.KILL_BACKGROUND_PROCESSES: granted=true
+      android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS: granted=true
+      android.permission.WRITE_DREAM_STATE: granted=true
+      android.permission.REBOOT: granted=true
+      android.permission.REQUEST_DELETE_PACKAGES: granted=true
+      android.permission.CLEAR_APP_CACHE: granted=true
+      com.google.android.assistant.READ_HOTWORD_STATE: granted=true
+      android.permission.SEND_SHOW_SUSPENDED_APP_DETAILS: granted=true
+      android.permission.LOADER_USAGE_STATS: granted=true
+      android.permission.OVERRIDE_WIFI_CONFIG: granted=true
+      android.permission.FORCE_STOP_PACKAGES: granted=true
+      android.permission.SUGGEST_MANUAL_TIME_AND_ZONE: granted=true
+      android.permission.HIDE_NON_SYSTEM_OVERLAY_WINDOWS: granted=true
+      android.permission.MEDIA_RESOURCE_OVERRIDE_PID: granted=true
+      android.permission.MANAGE_ACTIVITY_STACKS: granted=true
+      android.permission.MANAGE_SLICE_PERMISSIONS: granted=true
+      android.permission.MANAGE_SCOPED_ACCESS_DIRECTORY_PERMISSIONS: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      android.permission.STATUS_BAR: granted=true
+      android.permission.QUERY_ALL_PACKAGES: granted=true
+      android.permission.DUMP: granted=true
+      android.permission.LOCATION_HARDWARE: granted=true
+      android.permission.WAKE_LOCK: granted=true
+      android.permission.INJECT_EVENTS: granted=true
+      android.permission.BIND_NETWORK_RECOMMENDATION_SERVICE: granted=true
+      android.permission.READ_OEM_UNLOCK_STATE: granted=true
+    User 0: ceDataInode=561173 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+    User 10: ceDataInode=0 installed=false hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+
+Queries:
+  system apps queryable: false
+  forceQueryable:
+    [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+  queries via package name:
+  queries via intent:
+    [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]:
+      com.google.android.apps.tv.launcherx
+  queryable via interaction:
+    User 0:
+      [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]:
+        com.android.bluetooth
+        [com.android.soundpicker,com.android.providers.downloads,com.android.providers.media]
+        com.android.providers.tv
+        [com.android.providers.userdictionary,com.android.providers.contacts]
+        com.android.externalstorage
+        com.android.providers.calendar
+        com.google.android.apps.mediashell
+        com.google.android.tungsten.setupwraith
+        com.google.android.apps.tv.dreamx
+        com.google.android.apps.tv.launcherx
+        com.google.android.katniss
+        [com.google.android.sss.authbridge,com.google.android.gms,com.google.android.gsf]
+        com.android.settings.intelligence
+        com.google.android.tv.remote.service
+        com.android.vending
+        com.google.android.tts
+        com.amazon.amazonvideo.livingroom
+        com.google.android.youtube.tv
+        com.google.android.inputmethod.latin
+        com.google.android.syncadapters.calendar
+        com.android.systemui
+        com.mediatek.tvinput
+        com.google.android.permissioncontroller
+        com.google.android.ext.services
+        com.android.providers.media.module
+        com.google.android.apps.nbu.smartconnect.tv
+        com.github.damontecres.wholphin
+        in.startv.hotstar
+        ch.protonvpn.android
+        com.graymatrix.did
+        com.sonyliv
+        org.jellyfin.androidtv
+        com.gathin.tvhome
+      com.android.bluetooth:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      [com.android.soundpicker,com.android.providers.downloads,com.android.providers.media]:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.android.providers.tv:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.android.providers.calendar:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.apps.mediashell:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.tungsten.setupwraith:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.apps.tv.dreamx:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.apps.tv.launcherx:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.katniss:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      [com.google.android.sss.authbridge,com.google.android.gms,com.google.android.gsf]:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.android.settings.intelligence:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.tv.remote.service:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.android.vending:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.tts:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.amazon.amazonvideo.livingroom:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.youtube.tv:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.webview:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.inputmethod.latin:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.syncadapters.calendar:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.android.systemui:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.mediatek.tvinput:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.permissioncontroller:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.ext.services:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.android.providers.media.module:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.google.android.apps.nbu.smartconnect.tv:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.github.damontecres.wholphin:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      in.startv.hotstar:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      ch.protonvpn.android:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+      com.graymatrix.did:
+        [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]
+    User 10:
+
+Shared users:
+  SharedUser [android.uid.system] (979166e):
+    userId=1000
+    Packages
+      PackageSetting{110185 mediatek.factorymenu.ui/1000}
+      PackageSetting{1c0edf com.smartdevice.livetv/1000}
+      PackageSetting{426d73 com.google.android.tv.assistant/1000}
+      PackageSetting{9a4bef com.smartdevice.aftersale/1000}
+      PackageSetting{114942a com.android.dynsystem/1000}
+      PackageSetting{33fc8f6 com.coocaa.demonow.lightining/1000}
+      PackageSetting{393d430 com.android.location.fused/1000}
+      PackageSetting{5a7b4f7 com.smartdevice.dailymanage/1000}
+      PackageSetting{5ca5ba6 com.android.inputdevices/1000}
+      PackageSetting{5e9b80b com.android.providers.settings/1000}
+      PackageSetting{6653101 com.mstar.android.tv.disclaimercustomization/1000}
+      PackageSetting{779c9e7 com.smartdevice.bleconnectservice/1000}
+      PackageSetting{7925bda com.smartdevice.duplebluetooth/1000}
+      PackageSetting{7c7da18 com.android.networkstack.tethering.inprocess/1000}
+      PackageSetting{7f4772c com.mediatek.OledFuctionService/1000}
+      PackageSetting{8a96f8a com.mediatek.android.boot.appsplashscreen/1000}
+      PackageSetting{918a993 com.mediatek.tv.service/1000}
+      PackageSetting{932fad7 com.smartdevice.dailyshortcut/1000}
+      PackageSetting{9cc6dcf com.smartdevice.leanbacklauncher.customizer/1000}
+      PackageSetting{a0211c9 com.mediatek.androidbox/1000}
+      PackageSetting{a098994 fusion.android.tv.demo/1000}
+      PackageSetting{a57397e com.smartdevice.factory/1000}
+      PackageSetting{a72dc3d com.android.keychain/1000}
+      PackageSetting{acfe5cd com.android.networkstack.inprocess/1000}
+      PackageSetting{c177e82 com.smartdevice.myapp/1000}
+      PackageSetting{d021fb8 com.android.tv.settings/1000}
+      PackageSetting{dbfab00 com.android.localtransport/1000}
+      PackageSetting{eaf56fc com.tianci.localmedia/1000}
+      PackageSetting{eb84ead com.android.wallpaperbackup/1000}
+      PackageSetting{ec300ce android/1000}
+      PackageSetting{edcb9fb com.smartdevice.dtv.icast/1000}
+      PackageSetting{f82fe2e com.smartdevice.setupwraith/1000}
+    install permissions:
+      android.permission.REAL_GET_TASKS: granted=true
+      android.permission.REGISTER_WINDOW_MANAGER_LISTENERS: granted=true
+      android.permission.WRITE_SETTINGS: granted=true
+      android.permission.CONFIGURE_WIFI_DISPLAY: granted=true
+      mtk.intent.EAS.message.permission: granted=true
+      android.permission.BIND_ATTENTION_SERVICE: granted=true
+      com.google.android.c2dm.permission.RECEIVE: granted=true
+      android.permission.MODIFY_AUDIO_SETTINGS: granted=true
+      android.permission.MANAGE_EXTERNAL_STORAGE: granted=true
+      android.permission.MODIFY_AUDIO_ROUTING: granted=true
+      android.permission.INSTALL_LOCATION_PROVIDER: granted=true
+      android.permission.USE_RESERVED_DISK: granted=true
+      android.permission.MANAGE_ACCOUNTS: granted=true
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+      android.permission.CLEAR_APP_USER_DATA: granted=true
+      com.tv.bluetooth.receiver: granted=true
+      android.permission.MODIFY_PARENTAL_CONTROLS: granted=true
+      com.smartdevice.myapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.NETWORK_SETTINGS: granted=true
+      android.permission.CHANGE_OVERLAY_PACKAGES: granted=true
+      android.permission.START_ANY_ACTIVITY: granted=true
+      android.permission.CHANGE_NETWORK_STATE: granted=true
+      android.permission.MASTER_CLEAR: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      com.smartdevice.duplebluetooth.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.MANAGE_DYNAMIC_SYSTEM: granted=true
+      com.smartdevice.dailymanage.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.CONTROL_DEVICE_LIGHTS: granted=true
+      android.permission.PEERS_MAC_ADDRESS: granted=true
+      android.permission.DEVICE_POWER: granted=true
+      android.permission.SET_TIME_ZONE: granted=true
+      android.permission.MANAGE_PROFILE_AND_DEVICE_OWNERS: granted=true
+      com.android.providers.tv.permission.READ_EPG_DATA: granted=true
+      android.permission.READ_PROFILE: granted=true
+      android.permission.BLUETOOTH: granted=true
+      android.permission.CHANGE_WIFI_MULTICAST_STATE: granted=true
+      com.google.android.assistant.WRITE_HOTWORD_STATE: granted=true
+      android.permission.WRITE_MEDIA_STORAGE: granted=true
+      com.android.setupwizard.permission.SETUP: granted=true
+      android.permission.GET_TASKS: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.TV_INPUT_HARDWARE: granted=true
+      android.permission.REORDER_TASKS: granted=true
+      android.permission.BLUETOOTH_ADMIN: granted=true
+      android.permission.CONTROL_VPN: granted=true
+      android.permission.UPDATE_DEVICE_STATS: granted=true
+      com.android.providers.tv.permission.WRITE_EPG_DATA: granted=true
+      android.permission.ACCESS_INSTANT_APPS: granted=true
+      android.permission.GET_PACKAGE_SIZE: granted=true
+      android.permission.ACCESS_CONTEXT_HUB: granted=true
+      android.permission.MANAGE_USB: granted=true
+      android.permission.INTERACT_ACROSS_USERS_FULL: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.MOUNT_UNMOUNT_FILESYSTEMS: granted=true
+      android.permission.GET_ACCOUNTS_PRIVILEGED: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.MANAGE_DEBUGGING: granted=true
+      android.permission.SET_ACTIVITY_WATCHER: granted=true
+      android.permission.DIAGNOSTIC: granted=true
+      android.permission.READ_PRIVILEGED_PHONE_STATE: granted=true
+      android.permission.TRIGGER_TIME_ZONE_RULES_CHECK: granted=true
+      android.permission.BROADCAST_STICKY: granted=true
+      android.permission.BLUETOOTH_PRIVILEGED: granted=true
+      com.google.android.permission.GLOBAL_BUTTON: granted=true
+      android.intent.category.MASTER_CLEAR.permission.C2D_MESSAGE: granted=true
+      android.permission.BIND_JOB_SERVICE: granted=true
+      android.permission.CONFIRM_FULL_BACKUP: granted=true
+      android.permission.SET_TIME: granted=true
+      android.permission.CHANGE_WIFI_STATE: granted=true
+      com.smartdevice.dailyshortcut.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.android.providers.tv.permission.ACCESS_ALL_EPG_DATA: granted=true
+      android.permission.MANAGE_USERS: granted=true
+      android.permission.SET_PREFERRED_APPLICATIONS: granted=true
+      android.permission.DELETE_CACHE_FILES: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.DISABLE_KEYGUARD: granted=true
+      android.permission.BACKUP: granted=true
+      android.permission.CHANGE_CONFIGURATION: granted=true
+      android.permission.LOCAL_MAC_ADDRESS: granted=true
+      android.permission.READ_LOGS: granted=true
+      android.permission.INTERACT_ACROSS_USERS: granted=true
+      com.netflix.ninja.permission.ESN: granted=true
+      com.netflix.ninja.permission.NETFLIX_KEY: granted=true
+      android.permission.READ_DREAM_STATE: granted=true
+      android.permission.KILL_BACKGROUND_PROCESSES: granted=true
+      android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS: granted=true
+      android.permission.WRITE_DREAM_STATE: granted=true
+      android.permission.REBOOT: granted=true
+      android.permission.REQUEST_DELETE_PACKAGES: granted=true
+      android.permission.CLEAR_APP_CACHE: granted=true
+      com.google.android.assistant.READ_HOTWORD_STATE: granted=true
+      android.permission.SEND_SHOW_SUSPENDED_APP_DETAILS: granted=true
+      android.permission.LOADER_USAGE_STATS: granted=true
+      android.permission.OVERRIDE_WIFI_CONFIG: granted=true
+      android.permission.FORCE_STOP_PACKAGES: granted=true
+      android.permission.SUGGEST_MANUAL_TIME_AND_ZONE: granted=true
+      android.permission.HIDE_NON_SYSTEM_OVERLAY_WINDOWS: granted=true
+      android.permission.MEDIA_RESOURCE_OVERRIDE_PID: granted=true
+      android.permission.MANAGE_ACTIVITY_STACKS: granted=true
+      android.permission.MANAGE_SLICE_PERMISSIONS: granted=true
+      android.permission.MANAGE_SCOPED_ACCESS_DIRECTORY_PERMISSIONS: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      android.permission.STATUS_BAR: granted=true
+      android.permission.QUERY_ALL_PACKAGES: granted=true
+      android.permission.DUMP: granted=true
+      android.permission.LOCATION_HARDWARE: granted=true
+      android.permission.WAKE_LOCK: granted=true
+      android.permission.INJECT_EVENTS: granted=true
+      android.permission.BIND_NETWORK_RECOMMENDATION_SERVICE: granted=true
+      android.permission.READ_OEM_UNLOCK_STATE: granted=true
+    User 0: 
+      gids=[1077, 1065, 3002, 3003, 3001, 3007, 1004, 2002, 1007]
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_TV_LISTINGS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_PHONE_STATE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.CAMERA: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.PROCESS_OUTGOING_CALLS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.GET_ACCOUNTS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_CONTACTS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT]
+        android.permission.ACCESS_BACKGROUND_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+    User 10: 
+      gids=[1077, 1065, 3002, 3003, 3001, 3007, 1004, 2002, 1007]
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_TV_LISTINGS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_PHONE_STATE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.CAMERA: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.PROCESS_OUTGOING_CALLS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.GET_ACCOUNTS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_CONTACTS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT]
+        android.permission.ACCESS_BACKGROUND_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+
+Package Changes:
+  Sequence number=2
+  User 0:
+    seq=0, package=in.startv.hotstar
+    seq=1, package=com.google.android.youtube.tv
+
+
+Dexopt state:
+  [com.smartdevice.setupwraith]
+    path: /system_ext/app/SkySetupWraith/SkySetupWraith.apk
+      arm: [status=speed-profile] [reason=bg-dexopt]
+
+
+Compiler stats:
+  [com.smartdevice.setupwraith]
+     SkySetupWraith.apk - 5168
+$ dumpsys package com.gathin.tvhome
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        a2a4558 com.gathin.tvhome/.MainActivity filter f3086b1
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.HOME"
+          Category: "android.intent.category.DEFAULT"
+        a2a4558 com.gathin.tvhome/.MainActivity filter e997796
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LEANBACK_LAUNCHER"
+      com.android.tv.action.VIEW_INPUTS:
+        dcbcf17 com.gathin.tvhome/.InputsRequestActivity filter baa5f04
+          Action: "com.android.tv.action.VIEW_INPUTS"
+          Category: "android.intent.category.DEFAULT"
+
+Service Resolver Table:
+  Non-Data Actions:
+      android.service.dreams.DreamService:
+        d805ae9 com.gathin.tvhome/.ClockDream filter 48fe36e permission android.permission.BIND_DREAM_SERVICE
+          Action: "android.service.dreams.DreamService"
+          Category: "android.intent.category.DEFAULT"
+      android.service.notification.NotificationListenerService:
+        195dced com.gathin.tvhome/.MediaWatcher filter 26d7722 permission android.permission.BIND_NOTIFICATION_LISTENER_SERVICE
+          Action: "android.service.notification.NotificationListenerService"
+      android.accessibilityservice.AccessibilityService:
+        93445b3 com.gathin.tvhome/.HomeKeyService filter 3f06770 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+          Action: "android.accessibilityservice.AccessibilityService"
+        da38a0f com.gathin.tvhome/.InputKeyService filter 94c8a9c permission android.permission.BIND_ACCESSIBILITY_SERVICE
+          Action: "android.accessibilityservice.AccessibilityService"
+
+Preferred Activities User 0:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        c4c17eb com.gathin.tvhome/.MainActivity
+         mMatch=0x100000 mAlways=true
+          Selected from:
+            com.google.android.apps.tv.launcherx/.home.HomeActivity
+            com.google.android.tungsten.setupwraith/.RecoveryActivity
+            com.gathin.tvhome/.MainActivity
+            com.android.tv.settings/.system.FallbackHome
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.HOME"
+          Category: "android.intent.category.DEFAULT"
+
+Registered ContentProviders:
+  com.gathin.tvhome/.ThemeProvider:
+    Provider{b2d6dc2 com.gathin.tvhome/.ThemeProvider}
+
+ContentProvider Authorities:
+  [com.gathin.tvhome.theme]:
+    Provider{b2d6dc2 com.gathin.tvhome/.ThemeProvider}
+      applicationInfo=ApplicationInfo{4242b7a com.gathin.tvhome}
+
+Key Set Manager:
+  [com.gathin.tvhome]
+      Signing KeySets: 61
+
+Packages:
+  Package [com.gathin.tvhome] (648cf10):
+    userId=10110
+    pkg=Package{2773a09 com.gathin.tvhome}
+    codePath=/data/app/~~8wHuB25fBLxyR7NNHv-tkQ==/com.gathin.tvhome-1HGav6TLR-NFceMsi_iRhw==
+    resourcePath=/data/app/~~8wHuB25fBLxyR7NNHv-tkQ==/com.gathin.tvhome-1HGav6TLR-NFceMsi_iRhw==
+    legacyNativeLibraryDir=/data/app/~~8wHuB25fBLxyR7NNHv-tkQ==/com.gathin.tvhome-1HGav6TLR-NFceMsi_iRhw==/lib
+    primaryCpuAbi=null
+    secondaryCpuAbi=null
+    versionCode=7 minSdk=26 targetSdk=34
+    versionName=2.6
+    splits=[base]
+    apkSigningVersion=2
+    applicationInfo=ApplicationInfo{2773a09 com.gathin.tvhome}
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesIntents=[Intent { act=android.settings.SETTINGS }, Intent { act=android.settings.WIFI_SETTINGS }, Intent { act=android.settings.DISPLAY_SETTINGS }, Intent { act=android.settings.MANAGE_APPLICATIONS_SETTINGS }, Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] }, Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] }, Intent { act=android.intent.action.MAIN cat=[com.gathin.tvhome.category.DOCK_CARD] }, Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] }]
+    dataDir=/data/user/0/com.gathin.tvhome
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=2026-10-23 22:18:00
+    firstInstallTime=2026-10-23 15:28:35
+    lastUpdateTime=2026-10-23 22:18:01
+    signatures=PackageSignatures{c68a40e version:2, signatures:[c20df8f0], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    requested permissions:
+      android.permission.INTERNET
+      android.permission.KILL_BACKGROUND_PROCESSES
+      android.permission.PACKAGE_USAGE_STATS
+      android.permission.WRITE_SECURE_SETTINGS
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.ACCESS_FINE_LOCATION
+      yandex.tv.permission.ACCESS_TV_SOURCE
+      android.permission.ACCESS_COARSE_LOCATION
+    install permissions:
+      android.permission.INTERNET: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.KILL_BACKGROUND_PROCESSES: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+    User 0: ceDataInode=8714 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      gids=[3003]
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+    User 10: ceDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false
+      gids=[3003]
+      runtime permissions:
+        android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ REVOKE_WHEN_REQUESTED]
+
+Queries:
+  system apps queryable: false
+  queries via package name:
+  queries via intent:
+    com.jio.media.stb.ondemand:
+      com.gathin.tvhome
+    com.gathin.tvhome:
+      com.google.android.apps.tv.launcherx
+      com.netflix.ninja
+      com.amazon.amazonvideo.livingroom
+      com.google.android.youtube.tv
+      com.google.android.youtube.tvmusic
+      org.liskovsoft.androidtv.rukeyboard
+      com.google.android.play.games
+      com.google.android.videos
+      com.smartdevice.recommendation
+      com.apple.atve.androidtv.appletv
+      org.videolan.vlc
+      com.github.damontecres.wholphin
+      in.startv.hotstar
+      com.mxtech.videoplayer.television
+      ch.protonvpn.android
+      com.hulu.livingroomplus
+      com.google.android.youtube.tvunplugged
+      com.tubitv
+      com.peacocktv.peacockandroid
+      com.espn.score_center
+      com.spotify.tv.android
+      com.jio.media.stb.ondemand
+      com.graymatrix.did
+      com.sonyliv
+      org.jellyfin.androidtv
+      nl.nos.app
+  queryable via interaction:
+    User 0:
+      [mediatek.factorymenu.ui,com.smartdevice.livetv,com.google.android.tv.assistant,com.smartdevice.aftersale,com.android.dynsystem,com.coocaa.demonow.lightining,com.android.location.fused,com.smartdevice.dailymanage,com.android.inputdevices,com.android.providers.settings,com.mstar.android.tv.disclaimercustomization,com.smartdevice.bleconnectservice,com.smartdevice.duplebluetooth,com.android.networkstack.tethering.inprocess,com.mediatek.OledFuctionService,com.mediatek.android.boot.appsplashscreen,com.mediatek.tv.service,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.mediatek.androidbox,fusion.android.tv.demo,com.smartdevice.factory,com.android.keychain,com.android.networkstack.inprocess,com.smartdevice.myapp,com.android.tv.settings,com.android.localtransport,com.tianci.localmedia,com.android.wallpaperbackup,android,com.smartdevice.dtv.icast,com.smartdevice.setupwraith]:
+        com.gathin.tvhome
+      com.google.android.inputmethod.latin:
+        com.gathin.tvhome
+    User 10:
+
+Package Changes:
+  Sequence number=2
+  User 0:
+    seq=0, package=in.startv.hotstar
+    seq=1, package=com.google.android.youtube.tv
+
+
+Dexopt state:
+  [com.gathin.tvhome]
+    path: /data/app/~~8wHuB25fBLxyR7NNHv-tkQ==/com.gathin.tvhome-1HGav6TLR-NFceMsi_iRhw==/base.apk
+      arm: [status=speed-profile] [reason=install]
+
+
+Compiler stats:
+  [com.gathin.tvhome]
+     base.apk - 1033

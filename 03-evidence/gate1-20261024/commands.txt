@@ -1,0 +1,32 @@
+date
+uptime
+getprop ro.build.fingerprint
+getprop ro.product.model
+getprop ro.build.version.sdk
+dumpsys power
+dumpsys display
+dumpsys battery
+settings get secure enabled_accessibility_services
+settings get secure accessibility_enabled
+settings get secure enabled_notification_listeners
+dumpsys accessibility
+pm list packages
+pm list packages -e
+pm list packages -d
+pm list packages -u
+pm path com.gathin.tvhome
+cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+dumpsys package com.gathin.tvhome
+dumpsys package com.google.android.apps.tv.launcherx
+dumpsys package com.google.android.tv.setupwraith
+appops get com.gathin.tvhome
+appops get com.gathin.tvhome GET_USAGE_STATS
+ls -la /sdcard/Android/data/com.gathin.tvhome
+ls -la /sdcard/Android/data/com.gathin.tvhome/files
+find /sdcard/Android/data/com.gathin.tvhome/files -maxdepth 3 -type f
+dumpsys activity activities
+dumpsys window
+dumpsys meminfo
+df /data
+logcat -d -t 3000

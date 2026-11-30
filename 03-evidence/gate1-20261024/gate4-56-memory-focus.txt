@@ -1,0 +1,2 @@
+    mResumedActivity: ActivityRecord{8d73ade u0 com.gathin.tvhome/.MemoryActivity t11830}
+  mFocusedApp=ActivityRecord{8d73ade u0 com.gathin.tvhome/.MemoryActivity t11830}

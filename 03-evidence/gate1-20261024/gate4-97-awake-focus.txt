@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/tv.py", line 266, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/tv.py", line 221, in main
+    dev = connect()
+          ^^^^^^^^^
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/tv.py", line 98, in connect
+    dev.connect(rsa_keys=[get_signer()], transport_timeout_s=float(timeout), auth_timeout_s=timeout)
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/venv/lib/python3.11/site-packages/adb_shell/adb_device.py", line 675, in connect
+    self._available, self._maxdata = self._io_manager.connect(self._banner, rsa_keys, auth_timeout_s, auth_callback, adb_info)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/venv/lib/python3.11/site-packages/adb_shell/adb_device.py", line 221, in connect
+    self._transport.connect(adb_info.transport_timeout_s)
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/venv/lib/python3.11/site-packages/adb_shell/transport/tcp_transport.py", line 88, in connect
+    self._connection = socket.create_connection((self._host, self._port), timeout=transport_timeout_s)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/socket.py", line 851, in create_connection
+    raise exceptions[0]
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/socket.py", line 836, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out

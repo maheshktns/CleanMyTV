@@ -1,0 +1,27 @@
+  Uid u0a110:
+    state=cch
+    capability=---
+    appWidgetVisible=false
+    foregroundOps:
+      COARSE_LOCATION: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=foreground
+    Package com.gathin.tvhome:
+      FINE_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-10-24 11:52:49.122 (-3m30s868ms)
+        ]
+      WIFI_SCAN (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-10-24 11:52:49.123 (-3m30s867ms)
+        ]
+      BIND_ACCESSIBILITY_SERVICE (allow): 
+        null=[
+          Access: [top-s] 2026-10-24 11:45:01.229 (-11m18s761ms)
+          Access: [cch-s] 2026-10-24 01:13:14.797 (-10h43m5s193ms)
+        ]
+      ACCESS_ACCESSIBILITY (allow): 
+        null=[
+          Access: [top-s] 2026-10-23 21:36:55.810 (-14h19m24s180ms)
+          Access: [fg-s] 2026-10-23 21:48:30.322 (-14h7m49s668ms)
+        ]

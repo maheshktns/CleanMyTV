@@ -1,0 +1,50 @@
+5246-            com.gathin.tvhome/.MainActivity
+5247-            com.android.tv.settings/.system.FallbackHome
+5248-          Action: "android.intent.action.MAIN"
+5249:          Category: "android.intent.category.HOME"
+5250-          Category: "android.intent.category.DEFAULT"
+5251-
+5252-App verification status:
+5253-
+5254-  Package: com.google.android.katniss
+5255-  Domains: assistant.google.com
+5256-  Status:  undefined
+5257-
+5258-  Package: com.peacocktv.peacockandroid
+5259-  Domains: www.peacocktv.com
+5260-  Status:  undefined
+5261-
+--
+15750-    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+15751-    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+15752-    forceQueryable=false
+15753:    queriesIntents=[Intent { act=android.settings.SETTINGS }, Intent { act=android.settings.WIFI_SETTINGS }, Intent { act=android.settings.DISPLAY_SETTINGS }, Intent { act=android.settings.MANAGE_APPLICATIONS_SETTINGS }, Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] }, Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] }, Intent { act=android.intent.action.MAIN cat=[com.gathin.tvhome.category.DOCK_CARD] }, Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] }]
+15754-    dataDir=/data/user/0/com.gathin.tvhome
+15755-    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+15756-    timeStamp=2026-10-24 11:44:58
+15757-    firstInstallTime=2026-10-23 15:28:35
+15758-    lastUpdateTime=2026-10-24 11:44:58
+15759-    signatures=PackageSignatures{fbd7a70 version:2, signatures:[c20df8f0], past signatures:[]}
+15760-    installPermissionsFixed=true
+15761-    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+15762-    install permissions:
+15763-      android.permission.INTERNET: granted=true
+15764-      android.permission.ACCESS_NETWORK_STATE: granted=true
+15765-      android.permission.KILL_BACKGROUND_PROCESSES: granted=true
+---
+28-        b180ce2 com.gathin.tvhome/.InputKeyService filter 5f68873 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+29-          Action: "android.accessibilityservice.AccessibilityService"
+30-
+31:Preferred Activities User 0:
+32-  Non-Data Actions:
+33-      android.intent.action.MAIN:
+34-        4743fac com.gathin.tvhome/.MainActivity
+35-         mMatch=0x100000 mAlways=true
+36-          Selected from:
+37-            com.google.android.apps.tv.launcherx/.home.HomeActivity
+38-            com.google.android.tungsten.setupwraith/.RecoveryActivity
+39-            com.gathin.tvhome/.MainActivity
+40-            com.android.tv.settings/.system.FallbackHome
+41-          Action: "android.intent.action.MAIN"
+42-          Category: "android.intent.category.HOME"
+43-          Category: "android.intent.category.DEFAULT"

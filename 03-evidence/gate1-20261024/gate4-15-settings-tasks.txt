@@ -1,0 +1,15 @@
+    mResumedActivity: ActivityRecord{cb63660 u0 com.gathin.tvhome/.MainActivity t11830}
+    * Task{8554242 #11830 visible=true type=home mode=fullscreen translucent=false A=10110:com.gathin.tvhome U=0 StackId=1 sz=1}
+          rootOfTask=true task=Task{8554242 #11830 visible=true type=home mode=fullscreen translucent=false A=10110:com.gathin.tvhome U=0 StackId=1 sz=1}
+    * Task{5c1ec0 #11812 visible=true type=home mode=fullscreen translucent=false A=10045:com.google.android.apps.tv.launcherx U=0 StackId=1 sz=1}
+          rootOfTask=true task=Task{5c1ec0 #11812 visible=true type=home mode=fullscreen translucent=false A=10045:com.google.android.apps.tv.launcherx U=0 StackId=1 sz=1}
+    * Task{39645d1 #11824 visible=false type=standard mode=fullscreen translucent=true A=1000:com.android.tv.settings U=0 StackId=11824 sz=1}
+          rootOfTask=true task=Task{39645d1 #11824 visible=false type=standard mode=fullscreen translucent=true A=1000:com.android.tv.settings U=0 StackId=11824 sz=1}
+    * Task{d607bf6 #11827 visible=true type=standard mode=fullscreen translucent=false A=10110:com.gathin.tvhome U=0 StackId=11827 sz=1}
+          rootOfTask=true task=Task{d607bf6 #11827 visible=true type=standard mode=fullscreen translucent=false A=10110:com.gathin.tvhome U=0 StackId=11827 sz=1}
+  mFocusedApp=ActivityRecord{cb63660 u0 com.gathin.tvhome/.MainActivity t11830}
+        mLastOrientationSource=Task{8554242 #11830 visible=true type=home mode=fullscreen translucent=false A=10110:com.gathin.tvhome U=0 StackId=1 sz=1}
+        * Task{8554242 #11830 visible=true type=home mode=fullscreen translucent=false A=10110:com.gathin.tvhome U=0 StackId=1 sz=1}
+        * Task{5c1ec0 #11812 visible=true type=home mode=fullscreen translucent=false A=10045:com.google.android.apps.tv.launcherx U=0 StackId=1 sz=1}
+      * Task{39645d1 #11824 visible=false type=standard mode=fullscreen translucent=true A=1000:com.android.tv.settings U=0 StackId=11824 sz=1}
+      * Task{d607bf6 #11827 visible=true type=standard mode=fullscreen translucent=false A=10110:com.gathin.tvhome U=0 StackId=11827 sz=1}

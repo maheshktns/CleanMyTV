@@ -1,0 +1,6 @@
+com.gathin.tvhome/com.gathin.tvhome.HomeKeyService
+     Bound services:{Service[label=Home button, feedbackType[FEEDBACK_GENERIC], capabilities=0, eventTypes=TYPE_WINDOW_STATE_CHANGED, notificationTimeout=0, requestA11yBtn=false]}
+     Enabled services:{{com.gathin.tvhome/com.gathin.tvhome.HomeKeyService}}
+     Crashed services:{}]
+10-24 12:05:34.749 29916 29916 I HomeKeyService: redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity
+10-24 12:08:22.131 29916 29916 I HomeKeyService: redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity

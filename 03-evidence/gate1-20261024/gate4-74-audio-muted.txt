@@ -1,0 +1,9 @@
+- STREAM_MUSIC:
+   Muted: true
+   Muted Internally: false
+   Min: 0
+   Max: 100
+   streamVolume:0
+   Current: 2 (speaker): 37, 4 (headset): 25, 8 (headphone): 25, 80 (bt_a2dp): 77, 400 (hdmi): 25, 40000000 (default): 25
+   Devices: speaker
+- STREAM_ALARM:

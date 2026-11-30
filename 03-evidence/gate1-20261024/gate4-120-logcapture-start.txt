@@ -1,0 +1,2 @@
+-rw-rw-rw- 1 shell shell 89173 2026-10-24 12:30 /data/local/tmp/cyt-gate4-recovery.log
+7639 8452

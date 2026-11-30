@@ -1,0 +1,19 @@
+STAYON
+0
+ACCESS
+0
+null
+     Bound services:{}
+     Enabled services:{}
+     Crashed services:{}]
+HOME
+priority=2 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+com.google.android.apps.tv.launcherx/.home.HomeActivity
+USAGE
+GET_USAGE_STATS: allow; time=+47s7ms ago
+POWER
+  mWakefulness=Awake
+Display Power: state=ON
+TOP
+    mResumedActivity: ActivityRecord{6451270 u0 com.gathin.tvhome/.MainActivity t11837}
+  mFocusedApp=ActivityRecord{6451270 u0 com.gathin.tvhome/.MainActivity t11837}

@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/tv.py", line 266, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/tv.py", line 238, in main
+    status = screenshot(dev, local, keys, wait)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/tv.py", line 193, in screenshot
+    said = dev.shell(f"rm -f {SHOT_REMOTE}; screencap -p {SHOT_REMOTE}; echo rc=$?", read_timeout_s=120.0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/venv/lib/python3.11/site-packages/adb_shell/adb_device.py", line 842, in shell
+    return self._service(b'shell', command.encode('utf8'), transport_timeout_s, read_timeout_s, timeout_s, decode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/venv/lib/python3.11/site-packages/adb_shell/adb_device.py", line 710, in _service
+    return b''.join(self._streaming_command(service, command, transport_timeout_s, read_timeout_s, timeout_s)).decode('utf8', _DECODE_ERRORS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/venv/lib/python3.11/site-packages/adb_shell/adb_device.py", line 1290, in _streaming_command
+    for data in self._read_until_close(adb_info):
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/venv/lib/python3.11/site-packages/adb_shell/adb_device.py", line 1243, in _read_until_close
+    cmd, data = self._read_until([constants.CLSE, constants.WRTE], adb_info)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/venv/lib/python3.11/site-packages/adb_shell/adb_device.py", line 1213, in _read_until
+    cmd, _, _, data = self._io_manager.read(expected_cmds, adb_info, allow_zeros=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/venv/lib/python3.11/site-packages/adb_shell/adb_device.py", line 339, in read
+    cmd, arg0, arg1, data = self._read_packet_from_device(adb_info)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/venv/lib/python3.11/site-packages/adb_shell/adb_device.py", line 486, in _read_packet_from_device
+    msg = self._read_bytes_from_device(constants.MESSAGE_SIZE, adb_info)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/venv/lib/python3.11/site-packages/adb_shell/adb_device.py", line 442, in _read_bytes_from_device
+    temp = self._transport.bulk_read(length, adb_info.transport_timeout_s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maheshkotnis/Documents/Projects/CleanYourTV/tools/venv/lib/python3.11/site-packages/adb_shell/transport/tcp_transport.py", line 120, in bulk_read
+    raise TcpTimeoutException(msg)
+adb_shell.exceptions.TcpTimeoutException: Reading from 192.168.1.6:5555 timed out (120.0 seconds)

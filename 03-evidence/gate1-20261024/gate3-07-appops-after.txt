@@ -1,0 +1,6 @@
+Uid mode: COARSE_LOCATION: foreground
+FINE_LOCATION: allow; time=+4m14s268ms ago
+WIFI_SCAN: allow; time=+4m14s267ms ago
+GET_USAGE_STATS: allow
+BIND_ACCESSIBILITY_SERVICE: allow; time=+12m2s161ms ago
+ACCESS_ACCESSIBILITY: allow; time=+14h8m33s68ms ago

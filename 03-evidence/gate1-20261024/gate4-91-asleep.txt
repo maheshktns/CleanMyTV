@@ -1,0 +1,4 @@
+  mWakefulness=Awake
+Display Power: state=ON
+  mGlobalDisplayState=ON
+  mScreenState=ON

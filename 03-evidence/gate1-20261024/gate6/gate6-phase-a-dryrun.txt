@@ -1,0 +1,22 @@
+gate6 PHASE A DRY RUN: only setupwraith would be disabled.
+launcherx and HOME are not changed in Phase A.
+Current HOME: com.google.android.apps.tv.launcherx/.home.HomeActivity
+Current launcherx state: 1
+Current setupwraith state: 0
+Current gathin state: 0
+Current mFocusedApp:   mFocusedApp=ActivityRecord{6b4f50e u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity t11848}
+Current Wi-Fi creators: cname=android.uid.system:1000 
+WARNING: the TV is not Awake; wake it before applying.
+WARNING: the screensaver is active; wake the TV before applying.
+Apply order:
+  1. verify gathin is installed/enabled and HOME currently resolves to launcherx
+  2. capture exact original states and Wi-Fi ownership
+  3. write the state file and recovery record
+  4. pm disable-user --user 0 com.google.android.tungsten.setupwraith
+  5. verify setupwraith=3, ADB alive, launcherx unchanged, HOME still launcherx
+  6. stop; do not run Phase B in this run
+Apply aborts if Wi-Fi ownership cannot be read or names setupwraith.
+Apply also aborts if the TV is not Awake or its screensaver is active.
+To apply:
+  APPLY=1 CONFIRM_GATE6_PHASE_A=YES TV_HOST=192.168.1.6 bash gate6-two-phase.sh phase-a
+Then stop and verify the TV, Wi-Fi, and ADB before Phase B.

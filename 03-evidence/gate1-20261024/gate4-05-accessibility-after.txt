@@ -1,0 +1,6 @@
+com.gathin.tvhome/com.gathin.tvhome.HomeKeyService
+1
+     Bound services:{Service[label=Home button, feedbackType[FEEDBACK_GENERIC], capabilities=0, eventTypes=TYPE_WINDOW_STATE_CHANGED, notificationTimeout=0, requestA11yBtn=false]}
+     Enabled services:{{com.gathin.tvhome/com.gathin.tvhome.HomeKeyService}}
+     Binding services:{}
+     Crashed services:{}]

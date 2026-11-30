@@ -1,0 +1,22 @@
+Stream volumes (device: index)
+   Muted: false
+   Muted Internally: false
+   Muted: false
+   Muted Internally: false
+   Muted: false
+   Muted Internally: false
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Muted: false
+   Muted Internally: false
+   Muted: false
+   Muted Internally: false
+   Muted: false
+   Muted Internally: false
+   Muted: false
+   Muted Internally: false
+   Muted: false
+   Muted Internally: false
+Failed to write while dumping service audio: Broken pipe
+49402.13 37754.51

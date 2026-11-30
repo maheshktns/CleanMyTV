@@ -1,0 +1,25 @@
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+in.startv.hotstar/com.hotstar.MainActivity
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+com.github.damontecres.wholphin/.MainActivity
+Activity Resolver Table:
+        a461569 in.startv.hotstar/com.hotstar.MainActivity filter 8219f25
+        a461569 in.startv.hotstar/com.hotstar.MainActivity filter 6c38fa
+        fb4eac6 in.startv.hotstar/com.hotstar.MainActivityJv filter 684ed52
+        fb4eac6 in.startv.hotstar/com.hotstar.MainActivityJv filter 6543823
+        a461569 in.startv.hotstar/com.hotstar.MainActivity filter 8219f25
+        a461569 in.startv.hotstar/com.hotstar.MainActivity filter 6c38fa
+        fb4eac6 in.startv.hotstar/com.hotstar.MainActivityJv filter 684ed52
+        fb4eac6 in.startv.hotstar/com.hotstar.MainActivityJv filter 6543823
+        a461569 in.startv.hotstar/com.hotstar.MainActivity filter 2cc9eab
+        fb4eac6 in.startv.hotstar/com.hotstar.MainActivityJv filter 908c120
+        a461569 in.startv.hotstar/com.hotstar.MainActivity filter f7208a1
+        fb4eac6 in.startv.hotstar/com.hotstar.MainActivityJv filter 2e08c9e
+      android.intent.action.MAIN:
+        a461569 in.startv.hotstar/com.hotstar.MainActivity filter 2934bee
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LEANBACK_LAUNCHER"
+        fb4eac6 in.startv.hotstar/com.hotstar.MainActivityJv filter ab47a87
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LEANBACK_LAUNCHER"
+Failed to write while dumping service package: Broken pipe

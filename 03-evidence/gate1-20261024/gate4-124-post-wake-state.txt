@@ -1,0 +1,29 @@
+STAYON
+0
+POWER
+  mWakefulness=Awake
+Display Power: state=ON
+DISPLAY
+  mGlobalDisplayState=ON
+  mScreenState=ON
+ACCESSIBILITY_ENABLED
+0
+ENABLED_SERVICES
+null
+ACCESSIBILITY_DUMP
+     Bound services:{}
+     Enabled services:{}
+     Crashed services:{}]
+HOME
+priority=2 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+com.google.android.apps.tv.launcherx/.home.HomeActivity
+FOREGROUND
+    mResumedActivity: ActivityRecord{96884b6 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t3}
+  mFocusedApp=ActivityRecord{96884b6 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t3}
+UPTIME
+50833.62 39969.10
+USAGE
+GET_USAGE_STATS: allow
+CANDIDATE
+    versionCode=7 minSdk=26 targetSdk=34
+    versionName=2.6

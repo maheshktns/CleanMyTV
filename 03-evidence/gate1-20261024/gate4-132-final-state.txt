@@ -1,0 +1,11 @@
+STAYON
+0
+ACCESS
+0
+null
+POWER
+  mWakefulness=Awake
+Display Power: state=ON
+TOP
+    mResumedActivity: ActivityRecord{96884b6 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t3}
+  mFocusedApp=ActivityRecord{96884b6 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t3}

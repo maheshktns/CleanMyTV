@@ -1,0 +1,657 @@
+--------- beginning of system
+--------- beginning of crash
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: FATAL EXCEPTION: main
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 1934
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@dd3e372
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+10-23 22:28:54.142  1934  1934 E AndroidRuntime: 	... 8 more
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: FATAL EXCEPTION: main
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 3249
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@dd3e372
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+10-23 22:29:02.842  3249  3249 E AndroidRuntime: 	... 8 more
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: FATAL EXCEPTION: main
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 3649
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@8baf440
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+10-23 22:31:06.131  3649  3649 E AndroidRuntime: 	... 8 more
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: FATAL EXCEPTION: main
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 5174
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@8baf440
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+10-24 09:35:10.922  5174  5174 E AndroidRuntime: 	... 8 more
+10-24 11:23:42.674   794   901 I ActivityManager: Start proc 28427:com.android.vending/u0a52 for service {com.android.vending/com.google.android.finsky.billing.iab.InAppBillingService}
+10-24 11:23:45.423   794  1747 I WindowManager: Queue is too deep! Purged item with taskid=11815
+10-24 11:23:46.575   794  1083 D WindowManager: Unhandled key: inputToken=android.os.BinderProxy@36392e5, title=com.google.android.apps.tv.launcherx/com.google.android.apps.tv.launcherx.home.HomeActivity, action=0, flags=8, keyCode=22, scanCode=106, metaState=0, repeatCount=0, policyFlags=1644167168
+10-24 11:23:46.576   794  1083 D WindowManager: No fallback.
+10-24 11:23:46.576   794  1083 I WindowManager: Leaving dreamland check pkgTitle:com.google.android.apps.tv.launcherx/com.google.android.apps.tv.launcherx.home.HomeActivity
+10-24 11:23:46.696   794  1083 D WindowManager: Unhandled key: inputToken=android.os.BinderProxy@36392e5, title=com.google.android.apps.tv.launcherx/com.google.android.apps.tv.launcherx.home.HomeActivity, action=1, flags=8, keyCode=22, scanCode=106, metaState=0, repeatCount=0, policyFlags=1644167168
+10-24 11:23:46.696   794  1083 D WindowManager: No fallback.
+10-24 11:23:46.696   794  1083 I WindowManager: Leaving dreamland check pkgTitle:com.google.android.apps.tv.launcherx/com.google.android.apps.tv.launcherx.home.HomeActivity
+10-24 11:23:49.136   794  1739 I WindowManager: Queue is too deep! Purged item with taskid=11821
+10-24 11:23:49.674   794   901 W ActivityManager: Slow operation: 72ms so far, now at startProcess: returned from zygote!
+10-24 11:23:49.675   794   901 W ActivityManager: Slow operation: 72ms so far, now at startProcess: done updating battery stats
+10-24 11:23:49.675   794   901 W ActivityManager: Slow operation: 72ms so far, now at startProcess: building log message
+10-24 11:23:49.675   794   901 I ActivityManager: Start proc 28509:com.android.settings.intelligence/u0a49 for service {com.android.settings.intelligence/com.android.settings.intelligence.suggestions.SuggestionService}
+10-24 11:23:49.675   794   901 W ActivityManager: Slow operation: 72ms so far, now at startProcess: starting to update pids map
+10-24 11:23:49.675   794   901 W ActivityManager: Slow operation: 73ms so far, now at startProcess: done updating pids map
+10-24 11:23:52.858   794  1083 D WindowManager: Unhandled key: inputToken=android.os.BinderProxy@54d071a, title=com.android.tv.settings/com.android.tv.settings.MainSettings, action=0, flags=8, keyCode=20, scanCode=108, metaState=0, repeatCount=0, policyFlags=1644167168
+10-24 11:23:52.858   794  1083 D WindowManager: No fallback.
+10-24 11:23:52.859   794  1083 I WindowManager: Leaving dreamland check pkgTitle:com.android.tv.settings/com.android.tv.settings.MainSettings
+10-24 11:23:52.984   794  1083 D WindowManager: Unhandled key: inputToken=android.os.BinderProxy@54d071a, title=com.android.tv.settings/com.android.tv.settings.MainSettings, action=1, flags=8, keyCode=20, scanCode=108, metaState=0, repeatCount=0, policyFlags=1644167168
+10-24 11:23:52.984   794  1083 D WindowManager: No fallback.
+10-24 11:23:52.984   794  1083 I WindowManager: Leaving dreamland check pkgTitle:com.android.tv.settings/com.android.tv.settings.MainSettings
+10-24 11:23:53.638   794   901 I ActivityManager: Start proc 28572:com.android.vending:background/u0a52 for service {com.android.vending/com.google.frameworks.client.data.android.server.play.BackgroundProcessEndpointService}
+10-24 11:44:58.887   794   900 I ActivityManager: Force stopping com.gathin.tvhome appid=10110 user=-1: installPackageLI
+10-24 11:44:58.888   794   900 I ActivityManager: Killing 29334:com.gathin.tvhome/u0a110 (adj 0): stop com.gathin.tvhome due to installPackageLI
+10-24 11:44:59.166   794   892 W ActivityManager: setHasOverlayUi called on unknown pid: 29334
+10-24 11:45:00.207   794   950 I ActivityManager: Force stopping com.gathin.tvhome appid=10110 user=10: pkg removed
+10-24 11:45:00.220   794   794 W ActivityManager: Unable to start service Intent { act=android.intent.action.PACKAGE_REMOVED cmp=com.android.keychain/.KeyChainService } U=10: not found
+10-24 11:45:00.221   794   950 I ActivityManager: Force stopping com.gathin.tvhome appid=10110 user=0: pkg removed
+10-24 11:45:00.331   794   901 I ActivityManager: Start proc 29633:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+10-24 11:45:01.233   794   901 W ActivityManager: Slow operation: 70ms so far, now at startProcess: returned from zygote!
+10-24 11:45:01.291   794   901 W ActivityManager: Slow operation: 129ms so far, now at startProcess: done updating battery stats
+10-24 11:45:01.292   794   901 W ActivityManager: Slow operation: 129ms so far, now at startProcess: building log message
+10-24 11:45:01.292   794   901 I ActivityManager: Start proc 29679:com.google.android.permissioncontroller/u0a79 for service {com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl}
+10-24 11:45:01.292   794   901 W ActivityManager: Slow operation: 129ms so far, now at startProcess: starting to update pids map
+10-24 11:45:01.293   794   901 W ActivityManager: Slow operation: 130ms so far, now at startProcess: done updating pids map
+10-24 11:45:01.333   794   889 W ActivityManager: Unable to launch app com.google.android.permissioncontroller/1010079 for service Intent { act=android.app.role.RoleControllerService cmp=com.google.android.permissioncontroller/com.android.permissioncontroller.role.service.RoleControllerServiceImpl }: user 10 is stopped
+10-24 11:45:01.389   794   889 W ActivityManager: Unable to launch app com.google.android.permissioncontroller/1010079 for service Intent { act=android.permission.PermissionControllerService cmp=com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl }: user 10 is stopped
+10-24 11:45:03.360   794   901 I ActivityManager: Start proc 29745:android.process.acore/u0a22 for content provider {com.android.providers.contacts/com.android.providers.contacts.ContactsProvider2}
+10-24 11:45:13.844   794  2427 I ActivityManager: Killing 27793:com.google.process.gapps/u0a48 (adj 985): empty #17
+10-24 11:45:29.971   794  2427 I ActivityManager: Killing 27001:com.google.android.katniss:search/u0a47 (adj 985): empty #17
+10-24 11:45:29.971   794  2427 I ActivityManager: Killing 27882:com.google.android.youtube.tv/u0a56 (adj 985): empty #18
+10-24 11:46:27.046   794   901 W ActivityManager: Slow operation: 75ms so far, now at startProcess: returned from zygote!
+10-24 11:46:27.046   794   901 W ActivityManager: Slow operation: 76ms so far, now at startProcess: done updating battery stats
+10-24 11:46:27.046   794   901 W ActivityManager: Slow operation: 76ms so far, now at startProcess: building log message
+10-24 11:46:27.046   794   901 I ActivityManager: Start proc 29916:com.gathin.tvhome/u0a110 for pre-top-activity {com.gathin.tvhome/com.gathin.tvhome.MainActivity}
+10-24 11:46:27.046   794   901 W ActivityManager: Slow operation: 76ms so far, now at startProcess: starting to update pids map
+10-24 11:46:27.046   794   901 W ActivityManager: Slow operation: 76ms so far, now at startProcess: done updating pids map
+10-24 11:49:36.279   794  1753 D WindowManager: powerPress: eventTime=12350029 interactive=true count=1 beganFromNonInteractive=false mShortPressOnPowerBehavior=1
+10-24 11:49:36.360   794  1753 I PowerManagerService: Going to sleep due to power_button (uid 1000)...
+10-24 11:49:36.383   794   925 I PowerManagerService: Sleeping (uid 1000)...
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: FATAL EXCEPTION: main
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 26419
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@dd3e372
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+10-24 11:49:38.373 26419 26419 E AndroidRuntime: 	... 8 more
+10-24 11:49:38.386   794  2100 D ActivityManager: isSetupComplete:true
+10-24 11:49:38.465   794  2431 I ActivityManager: Process com.smartdevice.dailyshortcut (pid 26419) has died: pers PER 
+10-24 11:49:38.466   794  2431 W ActivityManager: Scheduling restart of crashed service com.smartdevice.dailyshortcut/com.smartdevice.tv.karaoke.KaraokeMessageService in 0ms for persistent
+10-24 11:49:38.466   794  2431 W ActivityManager: Re-adding persistent process ProcessRecord{1a2d87e 26419:com.smartdevice.dailyshortcut/1000}
+10-24 11:49:38.504   794   901 I ActivityManager: Start proc 30075:com.smartdevice.dailyshortcut/1000 for restart com.smartdevice.dailyshortcut
+10-24 11:49:39.683   794  2431 W ActivityManager: Unable to start service Intent { act=cn.com.dragontec.tv.livetv.aidl pkg=com.dragontec.grefplus.dtv } U=0: not found
+10-24 11:52:38.618   794  1747 I ActivityManager: Process com.android.bluetooth (pid 27569) has died: psvc PER 
+10-24 11:52:38.622   794  1747 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.gatt.GattService in 1000ms for connection
+10-24 11:52:38.622   794  1747 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.btservice.AdapterService in 11000ms for connection
+10-24 11:52:39.489   794   901 I ActivityManager: Start proc 30177:com.android.bluetooth/1002 for service {com.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+10-24 11:52:40.376   794   901 I ActivityManager: Start proc 30234:org.videolan.vlc/u0a84 for service {org.videolan.vlc/org.videolan.vlc.PlaybackService}
+10-24 11:52:47.821   794  2100 I PowerManagerService: Waking up from Asleep (uid=1000, reason=WAKE_REASON_POWER_BUTTON, details=android.policy:POWER)...
+10-24 11:52:48.397   794   925 W PowerManagerService: Screen on took 603 ms
+10-24 11:52:50.472   794  1751 I ActivityManager: Killing 28031:com.android.providers.calendar/u0a29 (adj 975): empty #17
+10-24 11:57:25.508   794   892 I ActivityManager: Killing 28761:com.google.android.webview:webview_service/u0a62 (adj 965): empty for 1828s
+10-24 11:57:25.508   794   892 I ActivityManager: Killing 28712:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a48i1 (adj 965): empty for 1831s
+10-24 11:57:25.509   794   892 I ActivityManager: Killing 28645:com.google.android.gms.ui/u0a48 (adj 915): empty for 1833s
+10-24 11:57:25.510   794   892 I ActivityManager: Killing 28132:com.google.android.apps.tv.dreamx:smarthome/u0a44 (adj 925): empty for 1844s
+10-24 11:57:25.586   794  1751 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/org.chromium.content.app.SandboxedProcessService0:0 in 1000ms for connection
+10-24 11:57:33.546   794  2427 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@d36f6e0
+10-24 11:58:30.650   794  1740 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@bfd956c
+10-24 11:59:28.808   794  1315 I WindowManager: Queue is too deep! Purged item with taskid=11822
+10-24 11:59:46.559   794  1156 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@70246ec
+10-24 12:00:01.163   794  1315 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@843c687
+10-24 12:00:18.243   794  1315 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@7455f77
+10-24 12:00:38.741   794  2429 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@82a2f1
+10-24 12:01:05.455   794  2427 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@be312ae
+10-24 12:01:18.931   794  2079 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@4dd69c8
+10-24 12:01:36.075   794  2086 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@eb44be3
+10-24 12:01:48.280   794  2086 W ActivityManager: Invalid packageName: org.jellyfin.androidtv
+10-24 12:01:53.443   794  2079 I ActivityManager: Killing 28509:com.android.settings.intelligence/u0a49 (adj 955): empty for 1827s
+10-24 12:01:55.724   794  1156 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@3c49c7d
+10-24 12:02:06.398   794   794 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@6d545b
+10-24 12:02:10.505   794  1740 W ActivityManager: Invalid packageName: com.smartdevice.livetv
+10-24 12:02:10.506   794  1740 W ActivityManager: Invalid packageName: com.google.android.youtube.tv
+10-24 12:02:10.507   794  1740 W ActivityManager: Invalid packageName: com.smartdevice.dailyshortcut
+10-24 12:02:10.507   794  1740 W ActivityManager: Invalid packageName: ch.protonvpn.android
+10-24 12:02:10.508   794  1740 W ActivityManager: Invalid packageName: com.android.tv.settings
+10-24 12:02:10.509   794  1740 W ActivityManager: Invalid packageName: com.android.vending
+10-24 12:02:10.510   794  1740 W ActivityManager: Invalid packageName: org.liskovsoft.androidtv.rukeyboard
+10-24 12:02:10.510   794  1740 W ActivityManager: Invalid packageName: org.videolan.vlc
+10-24 12:02:10.511   794  1740 W ActivityManager: Invalid packageName: in.startv.hotstar
+10-24 12:02:10.512   794  1740 W ActivityManager: Invalid packageName: com.smartdevice.duplebluetooth
+10-24 12:02:10.512   794  1740 W ActivityManager: Invalid packageName: com.github.damontecres.wholphin
+10-24 12:02:10.513   794  1740 W ActivityManager: Invalid packageName: org.jellyfin.androidtv
+10-24 12:02:10.514   794  1740 W ActivityManager: Invalid packageName: com.amazon.amazonvideo.livingroom
+10-24 12:02:10.515   794  1740 W ActivityManager: Invalid packageName: com.graymatrix.did
+10-24 12:02:10.516   794  1740 W ActivityManager: Invalid packageName: com.tianci.localmedia
+10-24 12:02:10.516   794  1740 W ActivityManager: Invalid packageName: com.sonyliv
+10-24 12:02:10.517   794  1740 W ActivityManager: Invalid packageName: com.smartdevice.dtv.icast
+10-24 12:02:18.672   794  1740 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@9617cd
+10-24 12:02:28.533   794   794 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@f608a2b
+10-24 12:02:29.119   794  1156 I WindowManager: Queue is too deep! Purged item with taskid=11823
+10-24 12:03:53.003   794   901 I ActivityManager: Start proc 31747:com.android.settings.intelligence/u0a49 for service {com.android.settings.intelligence/com.android.settings.intelligence.suggestions.SuggestionService}
+10-24 12:05:13.635   794   901 I ActivityManager: Start proc 31948:com.google.android.youtube.tv/u0a56 for pre-top-activity {com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity}
+10-24 12:05:13.924   794  1740 I ActivityManager: Process android.process.acore (pid 29745) has died: cch+55 CEM 
+10-24 12:05:13.948   794  1156 I ActivityManager: Process com.android.keychain (pid 29633) has died: cch+65 CEM 
+10-24 12:05:13.983   794  2084 I ActivityManager: Process org.videolan.vlc (pid 30234) has died: cch+35 CEM 
+10-24 12:05:14.015   794  1315 I ActivityManager: Process com.android.vending:background (pid 28572) has died: cch+45 CEM 
+10-24 12:05:14.025   794  1866 I ActivityManager: Process com.google.process.gservices (pid 25676) has died: cch+55 CEM 
+10-24 12:05:14.034   794  2432 I ActivityManager: Process com.android.settings.intelligence (pid 31747) has died: cch+5 CEM 
+10-24 12:05:14.045   794  1315 I ActivityManager: Process com.google.android.permissioncontroller (pid 29679) has died: cch+25 CEM 
+10-24 12:05:14.058   794  2429 I ActivityManager: Process ch.protonvpn.android (pid 28269) has died: cch+5 CEM 
+10-24 12:05:14.125   794  1315 I ActivityManager: Process com.android.vending (pid 28427) has died: fg  SVC 
+10-24 12:05:14.132   794  1315 I WindowManager: WIN DEATH: Window{38c355a u0 com.github.damontecres.wholphin/com.github.damontecres.wholphin.MainActivity}
+10-24 12:05:14.132   794  2079 I ActivityManager: Process com.github.damontecres.wholphin (pid 11918) has died: cch+10 CAC 
+10-24 12:05:14.173   794  1739 W WindowManager: Cannot find window which accessibility connection is added to
+10-24 12:05:14.188   794  2100 I ActivityManager: Process org.jellyfin.androidtv (pid 26630) has died: cch CRE 
+10-24 12:05:14.196   794   892 W ActivityManager: setHasOverlayUi called on unknown pid: 11918
+10-24 12:05:14.196   794   892 W ActivityManager: setHasOverlayUi called on unknown pid: 26630
+10-24 12:05:14.243   794  2086 I ActivityManager: Process com.google.android.apps.tv.dreamx (pid 28179) has died: cch+5 CEM 
+10-24 12:05:14.246   794   892 W ActivityManager: setHasOverlayUi called on unknown pid: 28179
+10-24 12:05:14.578   794   901 I ActivityManager: Start proc 31985:com.google.process.gservices/u0a48 for content provider {com.google.android.gsf/com.google.android.gsf.gservices.GservicesProvider}
+10-24 12:05:24.595   794   901 I ActivityManager: Start proc 32127:com.google.android.gms.unstable/u0a48 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+10-24 12:06:09.186   794   901 I ActivityManager: Start proc 32268:com.google.android.youtube.tv.recommendations/u0a56 for service {com.google.android.youtube.tv/com.google.android.libraries.youtube.tv.recommendations.RecommendationService}
+10-24 12:08:04.115   794   901 I ActivityManager: Start proc 32440:in.startv.hotstar/u0a87 for pre-top-activity {in.startv.hotstar/com.hotstar.MainActivity}
+10-24 12:09:03.144   794   901 I ActivityManager: Start proc 575:com.google.android.katniss:search/u0a47 for service {com.google.android.katniss/androidx.work.impl.background.systemjob.SystemJobService}
+10-24 12:09:04.188   794  2430 W ActivityManager: Receiver with filter android.content.IntentFilter@5c4439a already registered for pid 575, callerPackage is com.google.android.katniss
+10-24 12:09:06.008   794  2430 W WindowManager: Permission Denial: addWindowTokenWithOptions from pid=575, uid=10047 requires android.permission.STATUS_BAR_SERVICE
+10-24 12:09:06.009   794  2430 W WindowManager: Permission Denial: addWindowToken() from pid=575, uid=10047 requires android.permission.MANAGE_APP_TOKENS
+10-24 12:09:51.220   794  1615 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@3dbd457
+10-24 12:09:52.353   794  1615 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@6d2c7ef
+10-24 12:10:06.024   794   831 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@c35383d
+10-24 12:10:07.123   794   831 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@4421b39
+10-24 12:10:14.835   794  2430 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@2f86656
+10-24 12:10:15.928   794  2430 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@3c9aaad
+10-24 12:11:18.360   794  2100 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@18a7b3a
+10-24 12:11:19.450   794  2100 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@9f3690a
+10-24 12:11:42.178   794  2430 I WindowManager: Queue is too deep! Purged item with taskid=11829
+10-24 12:12:56.946   794   901 I ActivityManager: Start proc 2005:com.android.settings.intelligence/u0a49 for service {com.android.settings.intelligence/com.android.settings.intelligence.suggestions.SuggestionService}
+10-24 12:13:04.414   794  2079 I WindowManager: Queue is too deep! Purged item with taskid=11827
+10-24 12:13:51.034   794   831 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@da298f3
+10-24 12:13:52.113   794   831 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@e2a05d9
+10-24 12:14:41.537   794  1156 I WindowManager: sleepRelease() calling goToSleep(GO_TO_SLEEP_REASON_SLEEP_BUTTON)
+10-24 12:14:41.671   794  1156 I PowerManagerService: Going to sleep due to sleep_button (uid 1000)...
+10-24 12:14:41.700   794   925 I PowerManagerService: Sleeping (uid 1000)...
+10-24 12:14:43.362   794  2086 I ActivityManager: Process com.google.process.gservices (pid 31985) has died: cch+35 CEM 
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: FATAL EXCEPTION: main
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 30075
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@dd3e372
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+10-24 12:14:44.799 30075 30075 E AndroidRuntime: 	... 8 more
+10-24 12:14:44.806   794  4763 D ActivityManager: isSetupComplete:true
+10-24 12:14:44.909   794  2337 I ActivityManager: Process com.smartdevice.dailyshortcut (pid 30075) has died: pers PER 
+10-24 12:14:44.924   794  2337 W ActivityManager: Scheduling restart of crashed service com.smartdevice.dailyshortcut/com.smartdevice.tv.karaoke.KaraokeMessageService in 0ms for persistent
+10-24 12:14:44.925   794  2337 W ActivityManager: Re-adding persistent process ProcessRecord{1a2d87e 30075:com.smartdevice.dailyshortcut/1000}
+10-24 12:14:44.949   794   901 I ActivityManager: Start proc 2541:com.smartdevice.dailyshortcut/1000 for restart com.smartdevice.dailyshortcut
+10-24 12:14:46.078   794  2086 W ActivityManager: Unable to start service Intent { act=cn.com.dragontec.tv.livetv.aidl pkg=com.dragontec.grefplus.dtv } U=0: not found
+10-24 12:17:44.514   794  2337 I ActivityManager: Process com.android.bluetooth (pid 30177) has died: psvc PER 
+10-24 12:17:44.518   794  2337 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.gatt.GattService in 1000ms for connection
+10-24 12:17:44.519   794  2337 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.btservice.AdapterService in 11000ms for connection
+10-24 12:17:45.538   794   901 I ActivityManager: Start proc 2626:com.android.bluetooth/1002 for service {com.android.bluetooth/com.android.bluetooth.gatt.GattService}
+10-24 12:17:49.513   794   901 W ActivityManager: Slow operation: 60ms so far, now at startProcess: returned from zygote!
+10-24 12:17:49.518   794   901 W ActivityManager: Slow operation: 64ms so far, now at startProcess: done updating battery stats
+10-24 12:17:49.518   794   901 W ActivityManager: Slow operation: 64ms so far, now at startProcess: building log message
+10-24 12:17:49.518   794   901 I ActivityManager: Start proc 2702:org.jellyfin.androidtv/u0a108 for service {org.jellyfin.androidtv/org.jellyfin.playback.media3.session.AndroidMediaService}
+10-24 12:17:49.518   794   901 W ActivityManager: Slow operation: 64ms so far, now at startProcess: starting to update pids map
+10-24 12:17:49.520   794   901 W ActivityManager: Slow operation: 67ms so far, now at startProcess: done updating pids map
+10-24 12:17:49.520   794   901 W ActivityManager: Slow operation: 64ms so far, now at startProcess: asking zygote to start proc
+10-24 12:17:49.572   794   901 W ActivityManager: Slow operation: 115ms so far, now at startProcess: returned from zygote!
+10-24 12:17:49.574   794   901 W ActivityManager: Slow operation: 117ms so far, now at startProcess: done updating battery stats
+10-24 12:17:49.574   794   901 W ActivityManager: Slow operation: 118ms so far, now at startProcess: building log message
+10-24 12:17:49.574   794   901 I ActivityManager: Start proc 2723:org.videolan.vlc/u0a84 for service {org.videolan.vlc/org.videolan.vlc.PlaybackService}
+10-24 12:17:49.574   794   901 W ActivityManager: Slow operation: 118ms so far, now at startProcess: starting to update pids map
+10-24 12:17:49.574   794   901 W ActivityManager: Slow operation: 118ms so far, now at startProcess: done updating pids map
+10-24 12:18:52.511   794   831 I ActivityManager: Process com.android.bluetooth (pid 2626) has died: psvc PER 
+10-24 12:18:52.513   794   831 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.gatt.GattService in 4000ms for connection
+10-24 12:18:52.514   794   831 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.btservice.AdapterService in 44000ms for connection
+10-24 12:18:52.933   794   901 I ActivityManager: Start proc 2825:com.android.bluetooth/1002 for service {com.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+10-24 12:19:47.525   794  2086 I ActivityManager: Process com.android.bluetooth (pid 2825) has died: psvc PER 
+10-24 12:19:47.535   794  2086 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.gatt.GattService in 16000ms for connection
+10-24 12:19:47.536   794  2086 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.btservice.AdapterService in 1000ms for connection
+10-24 12:19:48.347   794   901 I ActivityManager: Start proc 2964:com.android.bluetooth/1002 for service {com.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+10-24 12:23:01.508   794  2100 I ActivityManager: Process com.android.bluetooth (pid 2964) has died: psvc PER 
+10-24 12:23:01.510   794  2100 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.gatt.GattService in 64000ms for connection
+10-24 12:23:01.511   794  2100 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.btservice.AdapterService in 1000ms for connection
+10-24 12:23:01.943   794   901 I ActivityManager: Start proc 3095:com.android.bluetooth/1002 for service {com.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+10-24 12:23:08.870   794   832 I ActivityManager: Process com.android.bluetooth (pid 3095) has died: fg  SVC 
+10-24 12:23:09.612   794   901 I ActivityManager: Start proc 3190:com.android.bluetooth/1002 for service {com.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+10-24 12:24:08.962   794  3300 D ActivityManager: isSetupComplete:true
+10-24 12:24:09.109   794   832 I ActivityManager: Process com.android.bluetooth (pid 3190) has died: psvc PER 
+10-24 12:24:09.110   794   832 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.btservice.AdapterService in 1000ms for connection
+10-24 12:24:10.128   794   901 I ActivityManager: Start proc 3311:com.android.bluetooth/1002 for service {com.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+10-24 12:24:29.600   794   832 I ActivityManager: Process com.android.bluetooth (pid 3311) has died: psvc PER 
+10-24 12:24:29.607   794   832 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.btservice.AdapterService in 4000ms for connection
+10-24 12:24:29.609   794   832 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.gatt.GattService in 14000ms for connection
+10-24 12:24:30.065   794   901 I ActivityManager: Start proc 3413:com.android.bluetooth/1002 for service {com.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+10-24 12:24:34.024   794   832 I ActivityManager: Process com.android.bluetooth (pid 3413) has died: psvc PER 
+10-24 12:24:34.029   794   832 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.btservice.AdapterService in 1000ms for connection
+10-24 12:24:34.030   794   832 W ActivityManager: Scheduling restart of crashed service com.android.bluetooth/.gatt.GattService in 56000ms for connection
+10-24 12:24:34.498   794   901 I ActivityManager: Start proc 3486:com.android.bluetooth/1002 for service {com.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+10-24 12:25:56.600   794   794 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@e394677
+10-24 12:25:58.399   794   832 I PowerManagerService: Waking up from Asleep (uid=2000, reason=WAKE_REASON_UNKNOWN, details=PowerCommand)...
+10-24 12:25:59.045   794   890 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: android.ui
+10-24 12:25:59.045   794   890 E AndroidRuntime: java.lang.SecurityException: Unable to find app for caller android.app.ActivityThread$ApplicationThread@26070fe (pid=794) when binding service Intent { cmp=com.mediatek.OledFuctionService/.OledService }
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.am.ActiveServices.bindServiceLocked(ActiveServices.java:2065)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.am.ActivityManagerService.bindIsolatedService(ActivityManagerService.java:15828)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at android.app.ContextImpl.bindServiceCommon(ContextImpl.java:1833)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at android.app.ContextImpl.bindService(ContextImpl.java:1749)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.policy.OledFunction.startOledService(OledFunction.java:63)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.policy.PhoneWindowManager.finishScreenTurningOn(PhoneWindowManager.java:6311)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.policy.PhoneWindowManager.finishWindowsDrawn(PhoneWindowManager.java:6279)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.policy.PhoneWindowManager.access$500(PhoneWindowManager.java:257)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.policy.PhoneWindowManager$PolicyHandler.handleMessage(PhoneWindowManager.java:938)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.ServiceThread.run(ServiceThread.java:44)
+10-24 12:25:59.045   794   890 E AndroidRuntime: 	at com.android.server.UiThread.run(UiThread.java:45)
+10-24 12:25:59.077   794   890 D ActivityManager: isSetupComplete:true
+10-24 12:25:59.378 29916 29916 E AndroidRuntime: FATAL EXCEPTION: main
+10-24 12:25:59.378 29916 29916 E AndroidRuntime: Process: com.gathin.tvhome, PID: 29916
+10-24 12:25:59.378 29916 29916 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+10-24 12:25:59.666  1275  1275 E AndroidRuntime: FATAL EXCEPTION: main
+10-24 12:25:59.666  1275  1275 E AndroidRuntime: Process: com.mediatek.tv.service, PID: 1275
+10-24 12:25:59.666  1275  1275 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+10-24 12:25:59.673  1811  1811 E AndroidRuntime: FATAL EXCEPTION: main
+10-24 12:25:59.673  1811  1811 E AndroidRuntime: Process: com.smartdevice.livetv, PID: 1811
+10-24 12:25:59.673  1811  1811 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+10-24 12:25:59.693  1762  2034 E AndroidRuntime: FATAL EXCEPTION: Lite Thread #0
+10-24 12:25:59.693  1762  2034 E AndroidRuntime: Process: com.google.android.katniss:interactor, PID: 1762
+10-24 12:25:59.693  1762  2034 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+10-24 12:26:21.562  3718  3743 W ActivityManager: Slow operation: 1096ms so far, now at startProcess: returned from zygote!
+10-24 12:26:21.586  3718  4614 W ActivityManager: Slow operation: 69ms so far, now at attachApplicationLocked: immediately before bindApplication
+10-24 12:26:21.591  3718  4614 W ActivityManager: Slow operation: 74ms so far, now at attachApplicationLocked: immediately after bindApplication
+10-24 12:26:21.591  3718  4614 W ActivityManager: Slow operation: 74ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+10-24 12:26:21.592  3718  4614 W ActivityManager: Slow operation: 75ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+10-24 12:26:21.593  3718  4614 W ActivityManager: Slow operation: 76ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+10-24 12:26:21.639  3718  3733 I ActivityManager: atom_zhou ACTION_BOOT_COMPLETED start
+10-24 12:26:21.666  3718  3733 I ActivityManager: atom_zhou collectReceiverComponents action = android.intent.action.BOOT_COMPLETED, skw care receivers = org.videolan.vlc
+10-24 12:26:21.666  3718  3733 I ActivityManager: atom_zhou collectReceiverComponents action = android.intent.action.BOOT_COMPLETED, skw care receivers = com.amazon.amazonvideo.livingroom
+10-24 12:26:21.666  3718  3733 I ActivityManager: atom_zhou collectReceiverComponents action = android.intent.action.BOOT_COMPLETED, skw care receivers = com.amazon.amazonvideo.livingroom
+10-24 12:26:21.666  3718  3733 I ActivityManager: atom_zhou collectReceiverComponents action = android.intent.action.BOOT_COMPLETED, skw care receivers = com.google.android.youtube.tv
+10-24 12:26:21.666  3718  3733 I ActivityManager: atom_zhou collectReceiverComponents action = android.intent.action.BOOT_COMPLETED, skw care receivers = com.google.android.youtube.tv
+10-24 12:26:21.735  3718  3743 W ActivityManager: Slow operation: 1245ms so far, now at startProcess: done updating battery stats
+10-24 12:26:21.740  3718  3743 W ActivityManager: Slow operation: 1274ms so far, now at startProcess: building log message
+10-24 12:26:21.740  3718  3743 I ActivityManager: Start proc 4690:com.android.providers.media.module/u0a81 for service {com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl}
+10-24 12:26:21.740  3718  3743 W ActivityManager: Slow operation: 1274ms so far, now at startProcess: starting to update pids map
+10-24 12:26:21.741  3718  3743 W ActivityManager: Slow operation: 1275ms so far, now at startProcess: done updating pids map
+10-24 12:26:21.741  3718  3743 W ActivityManager: Slow operation: 1160ms so far, now at startProcess: asking zygote to start proc
+10-24 12:26:21.961  3718  3743 W ActivityManager: Slow operation: 1380ms so far, now at startProcess: returned from zygote!
+10-24 12:26:22.069  3718  3743 W ActivityManager: Slow operation: 1488ms so far, now at startProcess: done updating battery stats
+10-24 12:26:22.069  3718  3743 W ActivityManager: Slow operation: 1488ms so far, now at startProcess: building log message
+10-24 12:26:22.069  3718  3743 I ActivityManager: Start proc 4738:com.google.process.gservices/u0a48 for content provider {com.google.android.gsf/com.google.android.gsf.gservices.GservicesProvider}
+10-24 12:26:22.069  3718  3743 W ActivityManager: Slow operation: 1488ms so far, now at startProcess: starting to update pids map
+10-24 12:26:22.069  3718  3743 W ActivityManager: Slow operation: 1488ms so far, now at startProcess: done updating pids map
+10-24 12:26:22.070  3718  3743 W ActivityManager: Slow operation: 1377ms so far, now at startProcess: asking zygote to start proc
+10-24 12:26:22.164  3718  3743 W ActivityManager: Slow operation: 1471ms so far, now at startProcess: returned from zygote!
+10-24 12:26:22.675  3718  3813 W WindowManager: Permission Denial: addWindowTokenWithOptions from pid=4473, uid=10047 requires android.permission.STATUS_BAR_SERVICE
+10-24 12:26:22.688  3718  3813 W WindowManager: Permission Denial: addWindowToken() from pid=4473, uid=10047 requires android.permission.MANAGE_APP_TOKENS
+10-24 12:26:22.726  3718  3743 W ActivityManager: Slow operation: 2033ms so far, now at startProcess: done updating battery stats
+10-24 12:26:22.726  3718  3743 W ActivityManager: Slow operation: 2033ms so far, now at startProcess: building log message
+10-24 12:26:22.727  3718  3743 I ActivityManager: Start proc 4766:com.google.android.apps.tv.launcherx:coreservices/u0a45 for service {com.google.android.apps.tv.launcherx/com.google.android.apps.tv.launcherx.coreservices.presencemanager.profilechange.ProfileChangeService}
+10-24 12:26:22.727  3718  3743 W ActivityManager: Slow operation: 2033ms so far, now at startProcess: starting to update pids map
+10-24 12:26:22.731  3718  3743 W ActivityManager: Slow operation: 2035ms so far, now at startProcess: done updating pids map
+10-24 12:26:22.731  3718  3743 W ActivityManager: Slow operation: 2029ms so far, now at startProcess: asking zygote to start proc
+10-24 12:26:22.806  3718  4736 W ActivityManager: Slow operation: 55ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+10-24 12:26:22.849  3718  3743 W ActivityManager: Slow operation: 2147ms so far, now at startProcess: returned from zygote!
+10-24 12:26:22.884  3718  3743 W ActivityManager: Slow operation: 2182ms so far, now at startProcess: done updating battery stats
+10-24 12:26:22.885  3718  3743 W ActivityManager: Slow operation: 2182ms so far, now at startProcess: building log message
+10-24 12:26:22.885  3718  3743 I ActivityManager: Start proc 4835:com.google.android.tungsten.setupwraith/u0a43 for content provider {com.google.android.tungsten.setupwraith/com.google.android.libraries.tv.setupwraith.libs.provider.SetupProvider}
+10-24 12:26:22.885  3718  3743 W ActivityManager: Slow operation: 2182ms so far, now at startProcess: starting to update pids map
+10-24 12:26:22.885  3718  3743 W ActivityManager: Slow operation: 2183ms so far, now at startProcess: done updating pids map
+10-24 12:26:22.885  3718  3743 W ActivityManager: Slow operation: 190ms so far, now at startProcess: asking zygote to start proc
+10-24 12:26:22.991  3718  3743 W ActivityManager: Slow operation: 295ms so far, now at startProcess: returned from zygote!
+10-24 12:26:23.097  3718  3743 W ActivityManager: Slow operation: 402ms so far, now at startProcess: done updating battery stats
+10-24 12:26:23.097  3718  3743 W ActivityManager: Slow operation: 402ms so far, now at startProcess: building log message
+10-24 12:26:23.097  3718  3743 I ActivityManager: Start proc 4857:com.smartdevice.ipcontrol/1000 for service {com.smartdevice.dailyshortcut/com.smartdevice.ipcontrol.SddpService}
+10-24 12:26:23.097  3718  3743 W ActivityManager: Slow operation: 402ms so far, now at startProcess: starting to update pids map
+10-24 12:26:23.105  3718  3743 W ActivityManager: Slow operation: 410ms so far, now at startProcess: done updating pids map
+10-24 12:26:23.411  3718  3743 W ActivityManager: Slow operation: 80ms so far, now at startProcess: done updating battery stats
+10-24 12:26:23.411  3718  3743 W ActivityManager: Slow operation: 80ms so far, now at startProcess: building log message
+10-24 12:26:23.411  3718  3743 I ActivityManager: Start proc 4896:com.google.android.apps.tv.dreamx:smarthome/u0a44 for content provider {com.google.android.apps.tv.dreamx/com.google.android.libraries.tv.smarthome.core.state.SmartHomeStateContentProvider}
+10-24 12:26:23.411  3718  3743 W ActivityManager: Slow operation: 80ms so far, now at startProcess: starting to update pids map
+10-24 12:26:23.412  3718  3743 W ActivityManager: Slow operation: 81ms so far, now at startProcess: done updating pids map
+10-24 12:26:23.621  3718  3743 W ActivityManager: Slow operation: 98ms so far, now at startProcess: returned from zygote!
+10-24 12:26:23.623  3718  3743 W ActivityManager: Slow operation: 100ms so far, now at startProcess: done updating battery stats
+10-24 12:26:23.623  3718  3743 W ActivityManager: Slow operation: 100ms so far, now at startProcess: building log message
+10-24 12:26:23.623  3718  3743 I ActivityManager: Start proc 4923:org.jellyfin.androidtv/u0a108 for service {org.jellyfin.androidtv/org.jellyfin.playback.media3.session.AndroidMediaService}
+10-24 12:26:23.623  3718  3743 W ActivityManager: Slow operation: 100ms so far, now at startProcess: starting to update pids map
+10-24 12:26:23.624  3718  3743 W ActivityManager: Slow operation: 100ms so far, now at startProcess: done updating pids map
+10-24 12:26:23.624  3718  3743 W ActivityManager: Slow operation: 94ms so far, now at startProcess: asking zygote to start proc
+10-24 12:26:23.820  3718  3743 W ActivityManager: Slow operation: 291ms so far, now at startProcess: returned from zygote!
+10-24 12:26:32.522  3718  4193 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.wearable.BIND pkg=com.google.android.gms } U=0: not found
+10-24 12:26:32.572  3718  3743 W ActivityManager: Slow operation: 145ms so far, now at startProcess: returned from zygote!
+10-24 12:26:32.573  3718  3743 W ActivityManager: Slow operation: 146ms so far, now at startProcess: done updating battery stats
+10-24 12:26:32.573  3718  3743 W ActivityManager: Slow operation: 146ms so far, now at startProcess: building log message
+10-24 12:26:32.573  3718  3743 I ActivityManager: Start proc 5437:com.smartdevice.dtv.icast/1000 for broadcast {com.smartdevice.dtv.icast/com.smartdevice.dtv.icast.BootCompletedReceiver}
+10-24 12:26:32.573  3718  3743 W ActivityManager: Slow operation: 146ms so far, now at startProcess: starting to update pids map
+10-24 12:26:32.574  3718  3743 W ActivityManager: Slow operation: 146ms so far, now at startProcess: done updating pids map
+10-24 12:26:32.731  3718  4193 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@eb30fca
+10-24 12:26:33.009  3718  3742 V ActivityManager: Attempted to start a foreground service (com.smartdevice.dtv.icast/.MainService) with a broken notification (no icon: Notification(channel=iCasting shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x40 color=0x00000000 vis=PRIVATE))
+10-24 12:26:33.224  3718  3743 W ActivityManager: Slow operation: 183ms so far, now at startProcess: returned from zygote!
+10-24 12:26:33.225  3718  3743 W ActivityManager: Slow operation: 184ms so far, now at startProcess: done updating battery stats
+10-24 12:26:33.225  3718  3743 W ActivityManager: Slow operation: 184ms so far, now at startProcess: building log message
+10-24 12:26:33.225  3718  3743 I ActivityManager: Start proc 5472:com.mediatek.OledFuctionService:remote/1000 for service {com.mediatek.OledFuctionService/com.mediatek.OledFuctionService.OledService}
+10-24 12:26:33.225  3718  3743 W ActivityManager: Slow operation: 184ms so far, now at startProcess: starting to update pids map
+10-24 12:26:33.225  3718  3743 W ActivityManager: Slow operation: 184ms so far, now at startProcess: done updating pids map
+10-24 12:26:33.225  3718  3743 W ActivityManager: Slow operation: 119ms so far, now at startProcess: asking zygote to start proc
+10-24 12:26:33.349  3718  3743 W ActivityManager: Slow operation: 243ms so far, now at startProcess: returned from zygote!
+10-24 12:26:33.349  3718  3743 W ActivityManager: Slow operation: 243ms so far, now at startProcess: done updating battery stats
+10-24 12:26:33.350  3718  3743 W ActivityManager: Slow operation: 244ms so far, now at startProcess: building log message
+10-24 12:26:33.350  3718  3743 I ActivityManager: Start proc 5492:com.graymatrix.did/u0a100 for broadcast {com.graymatrix.did/com.zee5.android.pmr.receivers.AfsPmrBootReceiver}
+10-24 12:26:33.350  3718  3743 W ActivityManager: Slow operation: 244ms so far, now at startProcess: starting to update pids map
+10-24 12:26:33.350  3718  3743 W ActivityManager: Slow operation: 244ms so far, now at startProcess: done updating pids map
+10-24 12:26:33.851  3718  4674 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.wearable.BIND pkg=com.google.android.gms } U=0: not found
+10-24 12:26:33.871  3718  4794 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@bbfd3bf
+10-24 12:26:34.952  3718  4193 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.wearable.BIND pkg=com.google.android.gms } U=0: not found
+10-24 12:26:34.998  3718  4193 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@f69bce5
+10-24 12:26:36.769  3718  3743 W ActivityManager: Slow operation: 275ms so far, now at startProcess: returned from zygote!
+10-24 12:26:36.771  3718  3743 W ActivityManager: Slow operation: 278ms so far, now at startProcess: done updating battery stats
+10-24 12:26:36.771  3718  3743 W ActivityManager: Slow operation: 278ms so far, now at startProcess: building log message
+10-24 12:26:36.771  3718  3743 I ActivityManager: Start proc 5618:com.android.providers.calendar/u0a29 for content provider {com.android.providers.calendar/com.android.providers.calendar.CalendarProvider2}
+10-24 12:26:36.771  3718  3743 W ActivityManager: Slow operation: 278ms so far, now at startProcess: starting to update pids map
+10-24 12:26:36.772  3718  3743 W ActivityManager: Slow operation: 278ms so far, now at startProcess: done updating pids map
+10-24 12:26:37.572  3718  3743 W ActivityManager: Slow operation: 423ms so far, now at startProcess: returned from zygote!
+10-24 12:26:37.572  3718  3743 W ActivityManager: Slow operation: 424ms so far, now at startProcess: done updating battery stats
+10-24 12:26:37.572  3718  3743 W ActivityManager: Slow operation: 424ms so far, now at startProcess: building log message
+10-24 12:26:37.573  3718  3743 I ActivityManager: Start proc 5686:com.google.android.apps.mediashell/u0a42 for service {com.google.android.apps.mediashell/com.google.android.apps.mediashell.LocalGrpcAuthService}
+10-24 12:26:37.573  3718  3743 W ActivityManager: Slow operation: 424ms so far, now at startProcess: starting to update pids map
+10-24 12:26:37.573  3718  3743 W ActivityManager: Slow operation: 424ms so far, now at startProcess: done updating pids map
+10-24 12:26:43.227  3718  3743 I ActivityManager: Start proc 6015:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+10-24 12:26:43.527  3718  3743 W ActivityManager: Slow operation: 56ms so far, now at startProcess: returned from zygote!
+10-24 12:26:43.527  3718  3743 W ActivityManager: Slow operation: 57ms so far, now at startProcess: done updating battery stats
+10-24 12:26:43.527  3718  3743 W ActivityManager: Slow operation: 57ms so far, now at startProcess: building log message
+10-24 12:26:43.527  3718  3743 I ActivityManager: Start proc 6049:com.android.vending/u0a52 for broadcast {com.android.vending/com.google.android.finsky.boothandler.BootCompletedReceiver}
+10-24 12:26:43.527  3718  3743 W ActivityManager: Slow operation: 57ms so far, now at startProcess: starting to update pids map
+10-24 12:26:43.528  3718  3743 W ActivityManager: Slow operation: 58ms so far, now at startProcess: done updating pids map
+10-24 12:26:46.706  3718  3743 W ActivityManager: Slow operation: 74ms so far, now at startProcess: returned from zygote!
+10-24 12:26:46.709  3718  3743 W ActivityManager: Slow operation: 77ms so far, now at startProcess: done updating battery stats
+10-24 12:26:46.709  3718  3743 W ActivityManager: Slow operation: 77ms so far, now at startProcess: building log message
+10-24 12:26:46.709  3718  3743 I ActivityManager: Start proc 6158:com.google.android.apps.nbu.smartconnect.tv/u0a82 for broadcast {com.google.android.apps.nbu.smartconnect.tv/com.google.android.apps.nbu.smartconnect.tv.connectivity.BootCompletedReceiver_Receiver}
+10-24 12:26:46.709  3718  3743 W ActivityManager: Slow operation: 77ms so far, now at startProcess: starting to update pids map
+10-24 12:26:46.710  3718  3743 W ActivityManager: Slow operation: 78ms so far, now at startProcess: done updating pids map
+10-24 12:26:46.795  3718  4823 W ActivityManager: Unable to start service Intent { cmp=com.android.tv.mdnsoffloadmanager/.MdnsOffloadManagerService } U=0: not found
+10-24 12:26:46.968  3718  4823 W ActivityManager: Unable to start service Intent { act=com.google.android.libraries.cast.tv.warg.service.START pkg=com.google.android.libraries.cast.tv.warg.service (has extras) } U=0: not found
+10-24 12:26:49.660  3718  3743 W ActivityManager: Slow operation: 95ms so far, now at startProcess: returned from zygote!
+10-24 12:26:49.660  3718  3743 W ActivityManager: Slow operation: 96ms so far, now at startProcess: done updating battery stats
+10-24 12:26:49.660  3718  3743 W ActivityManager: Slow operation: 96ms so far, now at startProcess: building log message
+10-24 12:26:49.660  3718  3743 I ActivityManager: Start proc 6301:com.google.android.katniss:search/u0a47 for broadcast {com.google.android.katniss/com.google.android.apps.tvsearch.fcm.FcmRegistrationReceiver_Receiver}
+10-24 12:26:49.660  3718  3743 W ActivityManager: Slow operation: 96ms so far, now at startProcess: starting to update pids map
+10-24 12:26:49.661  3718  3743 W ActivityManager: Slow operation: 97ms so far, now at startProcess: done updating pids map
+10-24 12:26:55.602  3718  3743 I ActivityManager: Start proc 6482:com.android.vending:background/u0a52 for service {com.android.vending/com.google.frameworks.client.data.android.server.play.BackgroundProcessEndpointService}
+10-24 12:26:58.475  3718  3742 I ActivityManager: Waited long enough for: ServiceRecord{3b4463c u0 com.android.tv.settings/.accessories.BluetoothDevicesService}
+10-24 12:26:58.822  3718  3743 W ActivityManager: Slow operation: 83ms so far, now at startProcess: returned from zygote!
+10-24 12:26:58.822  3718  3743 W ActivityManager: Slow operation: 83ms so far, now at startProcess: done updating battery stats
+10-24 12:26:58.823  3718  3743 W ActivityManager: Slow operation: 83ms so far, now at startProcess: building log message
+10-24 12:26:58.823  3718  3743 I ActivityManager: Start proc 6610:com.google.android.packageinstaller/u0a26 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.TemporaryFileManager}
+10-24 12:26:58.823  3718  3743 W ActivityManager: Slow operation: 83ms so far, now at startProcess: starting to update pids map
+10-24 12:26:58.823  3718  3743 W ActivityManager: Slow operation: 84ms so far, now at startProcess: done updating pids map
+10-24 12:26:59.753  3718  3743 W ActivityManager: Slow operation: 142ms so far, now at startProcess: returned from zygote!
+10-24 12:26:59.892  3718  3743 W ActivityManager: Slow operation: 279ms so far, now at startProcess: done updating battery stats
+10-24 12:26:59.893  3718  3743 W ActivityManager: Slow operation: 281ms so far, now at startProcess: building log message
+10-24 12:26:59.893  3718  3743 I ActivityManager: Start proc 6636:com.google.android.permissioncontroller/u0a79 for broadcast {com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.LocationAccessCheck$SetupPeriodicBackgroundLocationAccessCheck}
+10-24 12:26:59.893  3718  3743 W ActivityManager: Slow operation: 282ms so far, now at startProcess: starting to update pids map
+10-24 12:26:59.904  3718  3743 W ActivityManager: Slow operation: 292ms so far, now at startProcess: done updating pids map
+10-24 12:27:02.636  3718  3743 W ActivityManager: Slow operation: 166ms so far, now at startProcess: returned from zygote!
+10-24 12:27:02.636  3718  3743 W ActivityManager: Slow operation: 166ms so far, now at startProcess: done updating battery stats
+10-24 12:27:02.636  3718  3743 W ActivityManager: Slow operation: 166ms so far, now at startProcess: building log message
+10-24 12:27:02.636  3718  3743 I ActivityManager: Start proc 6720:com.google.android.syncadapters.calendar/u0a65 for broadcast {com.google.android.syncadapters.calendar/com.google.android.libraries.internal.growth.growthkit.inject.GrowthKitBootCompletedBroadcastReceiver}
+10-24 12:27:02.636  3718  3743 W ActivityManager: Slow operation: 167ms so far, now at startProcess: starting to update pids map
+10-24 12:27:02.637  3718  3743 W ActivityManager: Slow operation: 167ms so far, now at startProcess: done updating pids map
+10-24 12:27:03.526  3718  4736 I ActivityManager: Killing 4946:org.videolan.vlc/u0a84 (adj 985): empty #17
+10-24 12:27:03.571  3718  3743 W ActivityManager: Slow operation: 82ms so far, now at startProcess: returned from zygote!
+10-24 12:27:03.572  3718  3743 W ActivityManager: Slow operation: 83ms so far, now at startProcess: done updating battery stats
+10-24 12:27:03.572  3718  3743 W ActivityManager: Slow operation: 83ms so far, now at startProcess: building log message
+10-24 12:27:03.572  3718  3743 I ActivityManager: Start proc 6766:com.google.android.tts/u0a53 for broadcast {com.google.android.tts/androidx.work.impl.background.systemalarm.RescheduleReceiver}
+10-24 12:27:03.572  3718  3743 W ActivityManager: Slow operation: 83ms so far, now at startProcess: starting to update pids map
+10-24 12:27:03.572  3718  3743 W ActivityManager: Slow operation: 83ms so far, now at startProcess: done updating pids map
+10-24 12:27:06.473  3718  4033 I ActivityManager: Killing 4974:android.process.acore/u0a22 (adj 985): empty #17
+10-24 12:27:07.480  3718  4033 I ActivityManager: Killing 5009:com.android.keychain/1000 (adj 985): empty #17
+10-24 12:27:07.526  3718  3743 I ActivityManager: Start proc 6880:com.mediatek.androidbox/1000 for broadcast {com.mediatek.androidbox/com.mediatek.androidbox.MiracastServiceReceiver}
+10-24 12:27:08.349  3718  3743 W ActivityManager: Slow operation: 92ms so far, now at startProcess: returned from zygote!
+10-24 12:27:08.349  3718  3743 W ActivityManager: Slow operation: 92ms so far, now at startProcess: done updating battery stats
+10-24 12:27:08.350  3718  3743 W ActivityManager: Slow operation: 93ms so far, now at startProcess: building log message
+10-24 12:27:08.350  3718  3743 I ActivityManager: Start proc 6909:ch.protonvpn.android/u0a89 for broadcast {ch.protonvpn.android/androidx.work.impl.background.systemalarm.RescheduleReceiver}
+10-24 12:27:08.350  3718  3743 W ActivityManager: Slow operation: 93ms so far, now at startProcess: starting to update pids map
+10-24 12:27:08.351  3718  3743 W ActivityManager: Slow operation: 94ms so far, now at startProcess: done updating pids map
+10-24 12:27:09.900  3718  4573 I ActivityManager: Killing 5075:com.android.localtransport/1000 (adj 985): empty #17
+10-24 12:27:10.845  3718  4573 I ActivityManager: Killing 4923:org.jellyfin.androidtv/u0a108 (adj 985): empty #17
+10-24 12:27:10.887  3718  3743 W ActivityManager: Slow operation: 65ms so far, now at startProcess: returned from zygote!
+10-24 12:27:10.887  3718  3743 W ActivityManager: Slow operation: 65ms so far, now at startProcess: done updating battery stats
+10-24 12:27:10.888  3718  3743 W ActivityManager: Slow operation: 66ms so far, now at startProcess: building log message
+10-24 12:27:10.888  3718  3743 I ActivityManager: Start proc 6975:com.github.damontecres.wholphin/u0a86 for broadcast {com.github.damontecres.wholphin/androidx.work.impl.background.systemalarm.RescheduleReceiver}
+10-24 12:27:10.888  3718  3743 W ActivityManager: Slow operation: 66ms so far, now at startProcess: starting to update pids map
+10-24 12:27:10.889  3718  3743 W ActivityManager: Slow operation: 67ms so far, now at startProcess: done updating pids map
+10-24 12:27:13.137  3718  4794 I ActivityManager: Killing 5913:com.android.dynsystem/1000 (adj 985): empty #17
+10-24 12:27:13.183  3718  3743 W ActivityManager: Slow operation: 62ms so far, now at startProcess: returned from zygote!
+10-24 12:27:13.184  3718  3743 W ActivityManager: Slow operation: 63ms so far, now at startProcess: done updating battery stats
+10-24 12:27:13.184  3718  3743 W ActivityManager: Slow operation: 63ms so far, now at startProcess: building log message
+10-24 12:27:13.184  3718  3743 I ActivityManager: Start proc 7024:com.sonyliv/u0a105 for broadcast {com.sonyliv/com.sonyliv.receiver.SonyLivReceiver}
+10-24 12:27:13.184  3718  3743 W ActivityManager: Slow operation: 63ms so far, now at startProcess: starting to update pids map
+10-24 12:27:13.184  3718  3743 W ActivityManager: Slow operation: 63ms so far, now at startProcess: done updating pids map
+10-24 12:27:14.688  3718  4794 I ActivityManager: Killing 5618:com.android.providers.calendar/u0a29 (adj 985): empty #17
+10-24 12:27:14.718  3718  3743 W ActivityManager: Slow operation: 94ms so far, now at startProcess: returned from zygote!
+10-24 12:27:14.718  3718  3743 W ActivityManager: Slow operation: 94ms so far, now at startProcess: done updating battery stats
+10-24 12:27:14.718  3718  3743 W ActivityManager: Slow operation: 94ms so far, now at startProcess: building log message
+10-24 12:27:14.718  3718  3743 I ActivityManager: Start proc 7110:in.startv.hotstar/u0a87 for broadcast {in.startv.hotstar/com.hotstar.feature.engagement.receiver.BootupReceiver}
+10-24 12:27:14.718  3718  3743 W ActivityManager: Slow operation: 95ms so far, now at startProcess: starting to update pids map
+10-24 12:27:14.719  3718  3743 W ActivityManager: Slow operation: 95ms so far, now at startProcess: done updating pids map
+10-24 12:27:16.022  3718  4794 W WindowManager: Permission Denial: addWindowTokenWithOptions from pid=7024, uid=10105 requires android.permission.STATUS_BAR_SERVICE
+10-24 12:27:16.023  3718  4794 W WindowManager: Permission Denial: addWindowToken() from pid=7024, uid=10105 requires android.permission.MANAGE_APP_TOKENS
+10-24 12:27:16.028  3718  4794 W WindowManager: Attempted to add application window with unknown token android.os.BinderProxy@3c8a7a5.  Aborting.
+10-24 12:27:18.238  3718  4033 I ActivityManager: Killing 5360:android.process.media/u0a19 (adj 985): empty #17
+10-24 12:27:18.339  3718  3743 W ActivityManager: Slow operation: 113ms so far, now at startProcess: returned from zygote!
+10-24 12:27:18.339  3718  3743 W ActivityManager: Slow operation: 113ms so far, now at startProcess: done updating battery stats
+10-24 12:27:18.339  3718  3743 W ActivityManager: Slow operation: 113ms so far, now at startProcess: building log message
+10-24 12:27:18.339  3718  3743 I ActivityManager: Start proc 7219:org.jellyfin.androidtv/u0a108 for broadcast {org.jellyfin.androidtv/androidx.work.impl.background.systemalarm.RescheduleReceiver}
+10-24 12:27:18.339  3718  3743 W ActivityManager: Slow operation: 113ms so far, now at startProcess: starting to update pids map
+10-24 12:27:18.340  3718  3743 W ActivityManager: Slow operation: 114ms so far, now at startProcess: done updating pids map
+10-24 12:27:21.353  3718  4794 I ActivityManager: Killing 6015:com.android.shell/2000 (adj 985): empty #17
+10-24 12:27:21.467  3718  4794 I ActivityManager: Finished processing BOOT_COMPLETED for u0
+10-24 12:27:21.718  3718  3743 W ActivityManager: Slow operation: 59ms so far, now at startProcess: returned from zygote!
+10-24 12:27:21.718  3718  3743 W ActivityManager: Slow operation: 59ms so far, now at startProcess: done updating battery stats
+10-24 12:27:21.718  3718  3743 W ActivityManager: Slow operation: 60ms so far, now at startProcess: building log message
+10-24 12:27:21.718  3718  3743 I ActivityManager: Start proc 7270:com.tianci.localmedia/1000 for broadcast {com.tianci.localmedia/com.tianci.localmedia.MountBroadcastReceiver}
+10-24 12:27:21.719  3718  3743 W ActivityManager: Slow operation: 60ms so far, now at startProcess: starting to update pids map
+10-24 12:27:21.719  3718  3743 W ActivityManager: Slow operation: 60ms so far, now at startProcess: done updating pids map
+10-24 12:27:22.886  3718  4794 I ActivityManager: Killing 5257:com.google.process.gapps/u0a48 (adj 985): empty #17
+10-24 12:27:22.888  3718  4794 I ActivityManager: Killing 6158:com.google.android.apps.nbu.smartconnect.tv/u0a82 (adj 985): empty #18
+10-24 12:27:22.891  3718  4794 I ActivityManager: Killing 4896:com.google.android.apps.tv.dreamx:smarthome/u0a44 (adj 995): empty #19
+10-24 12:27:23.151  3718  3743 W ActivityManager: Slow operation: 126ms so far, now at startProcess: returned from zygote!
+10-24 12:27:23.152  3718  3743 W ActivityManager: Slow operation: 127ms so far, now at startProcess: done updating battery stats
+10-24 12:27:23.152  3718  3743 W ActivityManager: Slow operation: 127ms so far, now at startProcess: building log message
+10-24 12:27:23.152  3718  3743 I ActivityManager: Start proc 7302:com.android.externalstorage/u0a23 for broadcast {com.android.externalstorage/com.android.externalstorage.MountReceiver}
+10-24 12:27:23.152  3718  3743 W ActivityManager: Slow operation: 127ms so far, now at startProcess: starting to update pids map
+10-24 12:27:23.153  3718  3743 W ActivityManager: Slow operation: 128ms so far, now at startProcess: done updating pids map
+10-24 12:27:23.613  3718  4430 I ActivityManager: Killing 5286:com.google.android.apps.tv.dreamx/u0a44 (adj 985): empty #17
+10-24 12:27:23.790  3718  3813 I ActivityManager: Killing 6301:com.google.android.katniss:search/u0a47 (adj 985): empty #17
+10-24 12:27:24.105  3718  3743 W ActivityManager: Slow operation: 84ms so far, now at startProcess: returned from zygote!
+10-24 12:27:24.105  3718  3743 W ActivityManager: Slow operation: 85ms so far, now at startProcess: done updating battery stats
+10-24 12:27:24.106  3718  3743 W ActivityManager: Slow operation: 85ms so far, now at startProcess: building log message
+10-24 12:27:24.106  3718  3743 I ActivityManager: Start proc 7326:com.amazon.amazonvideo.livingroom/u0a55 for broadcast {com.amazon.amazonvideo.livingroom/androidx.work.impl.background.systemalarm.RescheduleReceiver}
+10-24 12:27:24.106  3718  3743 W ActivityManager: Slow operation: 85ms so far, now at startProcess: starting to update pids map
+10-24 12:27:24.106  3718  3743 W ActivityManager: Slow operation: 85ms so far, now at startProcess: done updating pids map
+10-24 12:27:26.137  3718  3813 I ActivityManager: Killing 6610:com.google.android.packageinstaller/u0a26 (adj 985): empty #17
+10-24 12:27:26.216  3718  3743 W ActivityManager: Slow operation: 104ms so far, now at startProcess: returned from zygote!
+10-24 12:27:26.217  3718  3743 W ActivityManager: Slow operation: 104ms so far, now at startProcess: done updating battery stats
+10-24 12:27:26.217  3718  3743 W ActivityManager: Slow operation: 104ms so far, now at startProcess: building log message
+10-24 12:27:26.217  3718  3743 I ActivityManager: Start proc 7395:com.google.android.apps.nbu.smartconnect.tv/u0a82 for broadcast {com.google.android.apps.nbu.smartconnect.tv/com.google.android.apps.nbu.smartconnect.tv.config.impl.TimeSynchronizer_Receiver}
+10-24 12:27:26.217  3718  3743 W ActivityManager: Slow operation: 104ms so far, now at startProcess: starting to update pids map
+10-24 12:27:26.217  3718  3743 W ActivityManager: Slow operation: 104ms so far, now at startProcess: done updating pids map
+10-24 12:27:27.950  3718  3743 W ActivityManager: Slow operation: 147ms so far, now at startProcess: returned from zygote!
+10-24 12:27:27.957  3718  3743 W ActivityManager: Slow operation: 154ms so far, now at startProcess: done updating battery stats
+10-24 12:27:27.957  3718  3743 W ActivityManager: Slow operation: 154ms so far, now at startProcess: building log message
+10-24 12:27:27.957  3718  3743 I ActivityManager: Start proc 7440:com.google.android.youtube.tv/u0a56 for broadcast {com.google.android.youtube.tv/androidx.work.impl.background.systemalarm.RescheduleReceiver}
+10-24 12:27:27.957  3718  3743 W ActivityManager: Slow operation: 154ms so far, now at startProcess: starting to update pids map
+10-24 12:27:27.958  3718  3743 W ActivityManager: Slow operation: 155ms so far, now at startProcess: done updating pids map
+10-24 12:27:28.497  3718  3813 I ActivityManager: Process com.google.android.syncadapters.calendar (pid 6720) has died: cch+75 CEM 
+10-24 12:27:28.619  3718  4193 I ActivityManager: Process com.github.damontecres.wholphin (pid 6975) has died: cch+55 CEM 
+10-24 12:27:28.632  3718  4162 I ActivityManager: Process com.google.android.tungsten.setupwraith (pid 4835) has died: cch+65 CEM 
+10-24 12:27:28.686  3718  4551 I ActivityManager: Process ch.protonvpn.android (pid 6909) has died: cch+55 CEM 
+10-24 12:27:28.834  3718  4162 I ActivityManager: Process com.graymatrix.did (pid 5492) has died: cch+45 CEM 
+10-24 12:27:28.850  3718  4551 I ActivityManager: Process com.google.android.permissioncontroller (pid 6636) has died: cch+95 CEM 
+10-24 12:27:29.001  3718  4614 I ActivityManager: Process com.android.tv.settings (pid 4169) has died: cch+35 SVC 
+10-24 12:27:29.007  3718  4614 W ActivityManager: Scheduling restart of crashed service com.android.tv.settings/.partnercustomizer.switchofftimer.SwitchOffTimerService in 1000ms for start-requested
+10-24 12:27:29.010  3718  4614 W ActivityManager: Scheduling restart of crashed service com.android.tv.settings/.partnercustomizer.tvsettingservice.BluetoothReconnectService in 10997ms for start-requested
+10-24 12:27:29.011  3718  4614 W ActivityManager: Scheduling restart of crashed service com.android.tv.settings/.accessories.BluetoothDevicesService in 20996ms for start-requested
+10-24 12:27:29.022  3718  3736 W ActivityManager: setHasOverlayUi called on unknown pid: 4169
+10-24 12:27:29.325  3718  4614 I ActivityManager: Process com.google.android.apps.nbu.smartconnect.tv (pid 7395) has died: cch+5 CEM 
+10-24 12:27:29.357  3718  4825 I ActivityManager: Process com.android.externalstorage (pid 7302) has died: cch+25 CEM 
+10-24 12:27:29.370  3718  4825 I ActivityManager: Process com.tianci.localmedia (pid 7270) has died: cch+15 CEM 
+10-24 12:27:29.585  3718  4614 I ActivityManager: Process org.jellyfin.androidtv (pid 7219) has died: cch+15 CEM 
+10-24 12:27:29.977  3718  4825 I ActivityManager: Process com.sonyliv (pid 7024) has died: cch+25 CEM 
+10-24 12:27:29.989  3718  4794 I ActivityManager: Process com.amazon.amazonvideo.livingroom (pid 7326) has died: cch+5 CEM 
+10-24 12:27:29.998  3718  4825 I ActivityManager: Process com.google.android.tts (pid 6766) has died: cch+15 CEM 
+10-24 12:27:30.033  3718  4823 I ActivityManager: Process com.android.vending:background (pid 6482) has died: vis SVC 
+10-24 12:27:30.038  3718  4823 W ActivityManager: Scheduling restart of crashed service com.android.vending/com.google.frameworks.client.data.android.server.play.BackgroundProcessEndpointService in 29970ms for connection
+10-24 12:27:30.137  3718  4140 I ActivityManager: Process com.android.vending (pid 6049) has died: fg  SVC 
+10-24 12:27:30.156  3718  3743 W ActivityManager: Slow operation: 150ms so far, now at startProcess: returned from zygote!
+10-24 12:27:30.156  3718  3743 W ActivityManager: Slow operation: 150ms so far, now at startProcess: done updating battery stats
+10-24 12:27:30.156  3718  3743 W ActivityManager: Slow operation: 151ms so far, now at startProcess: building log message
+10-24 12:27:30.157  3718  3743 I ActivityManager: Start proc 7494:com.android.tv.settings/1000 for service {com.android.tv.settings/com.android.tv.settings.partnercustomizer.switchofftimer.SwitchOffTimerService}
+10-24 12:27:30.157  3718  3743 W ActivityManager: Slow operation: 151ms so far, now at startProcess: starting to update pids map
+10-24 12:27:30.157  3718  3743 W ActivityManager: Slow operation: 151ms so far, now at startProcess: done updating pids map
+10-24 12:27:30.214  3718  4556 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.wearable.BIND pkg=com.google.android.gms } U=0: not found
+10-24 12:27:30.223  3718  4556 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@e48f8b1
+10-24 12:27:30.767  3718  3743 W ActivityManager: Slow operation: 93ms so far, now at startProcess: returned from zygote!
+10-24 12:27:30.867  3718  3743 W ActivityManager: Slow operation: 193ms so far, now at startProcess: done updating battery stats
+10-24 12:27:30.868  3718  3743 W ActivityManager: Slow operation: 194ms so far, now at startProcess: building log message
+10-24 12:27:30.868  3718  3743 I ActivityManager: Start proc 7519:com.google.android.gms.unstable/u0a48 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+10-24 12:27:30.868  3718  3743 W ActivityManager: Slow operation: 194ms so far, now at startProcess: starting to update pids map
+10-24 12:27:30.868  3718  3743 W ActivityManager: Slow operation: 194ms so far, now at startProcess: done updating pids map
+10-24 12:27:31.300  3718  3743 I ActivityManager: Start proc 7552:ch.protonvpn.android/u0a89 for broadcast {ch.protonvpn.android/androidx.work.impl.background.systemalarm.RescheduleReceiver}
+10-24 12:27:31.499  3718  3813 W ActivityManager: Slow operation: 59ms so far, now at attachApplicationLocked: after sendPendingBroadcastsLocked
+10-24 12:27:31.633  3718  3743 I ActivityManager: Start proc 7578:com.google.process.gapps/u0a48 for content provider {com.google.android.gsf/com.google.android.gsf.subscribedfeeds.SubscribedFeedsProvider}
+10-24 12:27:31.872  3718  4193 W ActivityManager: Unable to start service Intent { cmp=com.google.android.gms/.mdm.services.LockscreenMessageService } U=0: not found
+10-24 12:27:32.126  3718  4193 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.nearby.discovery:ACTION_INIT_RUNTIME_STATE cmp=com.google.android.gms/.nearby.discovery.service.DiscoveryService } U=0: not found
+10-24 12:27:34.965  3718  4140 I ActivityManager: Process in.startv.hotstar (pid 7110) has died: fg  RCVR
+--------- beginning of main
+10-24 12:27:35.165  3718  3743 W ActivityManager: Slow operation: 181ms so far, now at startProcess: returned from zygote!
+10-24 12:27:35.166  3718  3743 W ActivityManager: Slow operation: 182ms so far, now at startProcess: done updating battery stats
+10-24 12:27:35.167  3718  3743 W ActivityManager: Slow operation: 183ms so far, now at startProcess: building log message
+10-24 12:27:35.167  3718  3743 I ActivityManager: Start proc 7690:org.jellyfin.androidtv/u0a108 for broadcast {org.jellyfin.androidtv/androidx.work.impl.background.systemalarm.RescheduleReceiver}
+10-24 12:27:35.167  3718  3743 W ActivityManager: Slow operation: 183ms so far, now at startProcess: starting to update pids map
+10-24 12:27:35.168  3718  3743 W ActivityManager: Slow operation: 184ms so far, now at startProcess: done updating pids map
+10-24 12:27:35.632  3718  3743 W ActivityManager: Slow operation: 136ms so far, now at startProcess: returned from zygote!
+10-24 12:27:35.632  3718  3743 W ActivityManager: Slow operation: 136ms so far, now at startProcess: done updating battery stats
+10-24 12:27:35.633  3718  3743 W ActivityManager: Slow operation: 137ms so far, now at startProcess: building log message
+10-24 12:27:35.633  3718  3743 I ActivityManager: Start proc 7711:com.android.vending/u0a52 for service {com.android.vending/com.google.android.finsky.contentfilterui.ContentFiltersService}
+10-24 12:27:35.633  3718  3743 W ActivityManager: Slow operation: 137ms so far, now at startProcess: starting to update pids map
+10-24 12:27:35.633  3718  3743 W ActivityManager: Slow operation: 137ms so far, now at startProcess: done updating pids map
+10-24 12:27:37.381  3718  3743 W ActivityManager: Slow operation: 77ms so far, now at startProcess: returned from zygote!
+10-24 12:27:37.382  3718  3743 W ActivityManager: Slow operation: 78ms so far, now at startProcess: done updating battery stats
+10-24 12:27:37.382  3718  3743 W ActivityManager: Slow operation: 78ms so far, now at startProcess: building log message
+10-24 12:27:37.382  3718  3743 I ActivityManager: Start proc 7789:com.android.providers.calendar/u0a29 for broadcast {com.android.providers.calendar/com.android.providers.calendar.CalendarProviderBroadcastReceiver}
+10-24 12:27:37.382  3718  3743 W ActivityManager: Slow operation: 78ms so far, now at startProcess: starting to update pids map
+10-24 12:27:37.382  3718  3743 W ActivityManager: Slow operation: 78ms so far, now at startProcess: done updating pids map
+10-24 12:27:41.122  3718  4140 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.onboardingconsent.api.ConsentManagerApiService.START pkg=com.google.android.gms } U=0: not found
+10-24 12:27:41.162  3718  4728 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@9572f55
+10-24 12:27:41.231  3718  3743 W ActivityManager: Slow operation: 115ms so far, now at startProcess: returned from zygote!
+10-24 12:27:41.232  3718  3743 W ActivityManager: Slow operation: 116ms so far, now at startProcess: done updating battery stats
+10-24 12:27:41.233  3718  3743 W ActivityManager: Slow operation: 117ms so far, now at startProcess: building log message
+10-24 12:27:41.233  3718  3743 I ActivityManager: Start proc 7873:com.android.vending:background/u0a52 for service {com.android.vending/com.google.frameworks.client.data.android.server.play.BackgroundProcessEndpointService}
+10-24 12:27:41.233  3718  3743 W ActivityManager: Slow operation: 117ms so far, now at startProcess: starting to update pids map
+10-24 12:27:41.233  3718  3743 W ActivityManager: Slow operation: 117ms so far, now at startProcess: done updating pids map
+10-24 12:27:41.397  3718  4728 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.onboardingconsent.api.ConsentManagerApiService.START pkg=com.google.android.gms } U=0: not found
+10-24 12:27:41.412  3718  4193 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@af6f40d
+10-24 12:27:44.568  3718  3743 I ActivityManager: Start proc 7959:android.process.acore/u0a22 for content provider {com.android.providers.contacts/com.android.providers.contacts.ContactsProvider2}
+10-24 12:28:06.791  3718  3743 W ActivityManager: Slow operation: 64ms so far, now at startProcess: returned from zygote!
+10-24 12:28:06.793  3718  3743 W ActivityManager: Slow operation: 65ms so far, now at startProcess: done updating battery stats
+10-24 12:28:06.793  3718  3743 W ActivityManager: Slow operation: 66ms so far, now at startProcess: building log message
+10-24 12:28:06.793  3718  3743 I ActivityManager: Start proc 8094:com.amazon.amazonvideo.livingroom/u0a55 for service {com.amazon.amazonvideo.livingroom/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService}
+10-24 12:28:06.793  3718  3743 W ActivityManager: Slow operation: 66ms so far, now at startProcess: starting to update pids map
+10-24 12:28:06.794  3718  3743 W ActivityManager: Slow operation: 67ms so far, now at startProcess: done updating pids map
+10-24 12:28:23.781  8169  8169 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+10-24 12:28:23.810  8169  8169 I AndroidRuntime: Using default boot image
+10-24 12:28:23.810  8169  8169 I AndroidRuntime: Leaving lock profiling enabled
+10-24 12:28:24.445  8169  8169 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+10-24 12:28:24.455  3718  4728 D WindowManager: interceptKeyTq keycode=3 interactive=true keyguardActive=false policyFlags=2b000000
+10-24 12:28:24.457  3718  4728 D WindowManager:  interceptKeyBeforeQueueing oliver screenBacklight = 1
+10-24 12:28:24.462  3718  3827 D WindowManager: isSetupWizard finish===1
+10-24 12:28:24.462  3718  3827 D WindowManager: interceptKeyTi keyCode=3 down=true repeatCount=0 keyguardOn=false canceled=false
+10-24 12:28:24.464  3718  3827 D WindowManager: ------------------ : 1
+10-24 12:28:24.464  3718  3827 D WindowManager: handleHomeButton in display#-1 mHomePressed = false
+10-24 12:28:24.466  3718  4728 D WindowManager: interceptKeyTq keycode=3 interactive=true keyguardActive=false policyFlags=2b000000
+10-24 12:28:24.467  3718  4728 D WindowManager:  interceptKeyBeforeQueueing oliver screenBacklight = 1
+10-24 12:28:24.467  3718  3827 D WindowManager: isSetupWizard finish===1
+10-24 12:28:24.467  3718  3827 D WindowManager: interceptKeyTi keyCode=3 down=false repeatCount=0 keyguardOn=false canceled=false
+10-24 12:28:24.468  3718  3827 D WindowManager: ------------------ : 1
+10-24 12:28:24.468  3718  3827 D WindowManager: handleHomeButton in display#-1 mHomePressed = true
+10-24 12:28:24.471  8169  8169 D AndroidRuntime: Shutting down VM

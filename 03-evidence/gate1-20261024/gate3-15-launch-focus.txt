@@ -1,0 +1,2 @@
+    mResumedActivity: ActivityRecord{b0cf8b3 u0 org.jellyfin.androidtv/.ui.startup.StartupActivity t11829}
+  mFocusedApp=ActivityRecord{b0cf8b3 u0 org.jellyfin.androidtv/.ui.startup.StartupActivity t11829}

@@ -1,0 +1,7 @@
+10805
+  *APP* UID 10110 ProcessRecord{9a729e9 10805:com.gathin.tvhome/u0a110}
+    user #0 uid=10110 gids={3003, 50110, 20110, 9997}
+    mRequiredAbi=armeabi-v7a instructionSet=null
+--
+  mPreviousProcess: ProcessRecord{9a729e9 10805:com.gathin.tvhome/u0a110}
+

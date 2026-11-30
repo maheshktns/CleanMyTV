@@ -1,0 +1,1 @@
+10-24 12:05:34.749 29916 29916 I HomeKeyService: redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity

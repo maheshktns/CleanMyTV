@@ -1,0 +1,7 @@
+    resource 0x7f040007 bool/auto_trim
+      () false
+    resource 0x7f040008 bool/boot_to_live_tv
+--
+    resource 0x7f04001b bool/memory_adb
+      () false
+    resource 0x7f04001c bool/module_cards

@@ -1,0 +1,10 @@
+# Never commit secrets or build junk
+adbkey
+adbkey.pub
+*.keystore
+*.jks
+.env
+venv/
+.gradle/
+build/
+*.apk
