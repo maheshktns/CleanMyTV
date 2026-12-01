@@ -1,0 +1,154 @@
+diff --git a/launcher/app/src/main/AndroidManifest.xml b/launcher/app/src/main/AndroidManifest.xml
+index 0f433d0..9004949 100644
+--- a/launcher/app/src/main/AndroidManifest.xml
++++ b/launcher/app/src/main/AndroidManifest.xml
+@@ -194,6 +194,10 @@
+             <meta-data
+                 android:name="android.accessibilityservice"
+                 android:resource="@xml/home_key_service" />
++            <!-- Test-only: read this stock package and redirect without Config.load. -->
++            <meta-data
++                android:name="com.gathin.tvhome.TEST_REDIRECT_ONLY_STOCK"
++                android:value="com.google.android.apps.tv.launcherx" />
+         </service>
+ 
+         <!-- The same clock, started by Home itself after home_idle_clock_minutes without input. -->
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java b/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
+index 3fd973d..6674434 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
+@@ -4,13 +4,16 @@ import android.accessibilityservice.AccessibilityService;
+ import android.accessibilityservice.AccessibilityServiceInfo;
+ import android.content.ActivityNotFoundException;
+ import android.content.BroadcastReceiver;
++import android.content.ComponentName;
+ import android.content.Context;
+ import android.content.Intent;
+ import android.content.IntentFilter;
+ import android.os.UserManager;
+ import android.content.pm.PackageManager;
+ import android.content.pm.ResolveInfo;
++import android.content.pm.ServiceInfo;
+ import android.provider.Settings;
++import android.util.Log;
+ import android.view.KeyEvent;
+ import android.view.accessibility.AccessibilityEvent;
+ import android.widget.Toast;
+@@ -34,6 +37,13 @@ import java.util.Set;
+  */
+ public class HomeKeyService extends AccessibilityService {
+ 
++    private static final String TAG = "HomeKeyService";
++    /** Test-only manifest value: redirect this stock package without reading Config. */
++    private static final String REDIRECT_ONLY_META = "com.gathin.tvhome.TEST_REDIRECT_ONLY_STOCK";
++
++    /** Non-null only in the redirect-only test build; never read from a theme or config file. */
++    private String redirectOnlyStock;
++
+     /** restore_key_services was on when the config was read: this helper is noted for ServiceRepair. */
+     private boolean repairRecord;
+     /** Remote buttons that should open Settings (config.xml, settings_key_scancodes and settings_key_keycodes). */
+@@ -55,6 +65,7 @@ public class HomeKeyService extends AccessibilityService {
+     protected void onServiceConnected() {
+         super.onServiceConnected();
+         settingsScancodes = getResources().getIntArray(R.array.settings_key_scancodes);
++        redirectOnlyStock = redirectOnlyStock();
+         // The service is directBootAware: Android 11 skips a service that is not while the user is still
+         // locked at boot, writes accessibility_enabled=0 and, on TCL G03 firmware, never binds it after the
+         // unlock. Config.load reads credential-protected storage, so wait for the unlock before reading it.
+@@ -90,7 +101,22 @@ public class HomeKeyService extends AccessibilityService {
+         super.onDestroy();
+     }
+ 
++    private String redirectOnlyStock() {
++        try {
++            ServiceInfo info = getPackageManager().getServiceInfo(
++                    new ComponentName(this, HomeKeyService.class), PackageManager.GET_META_DATA);
++            return info.metaData == null ? null : info.metaData.getString(REDIRECT_ONLY_META);
++        } catch (PackageManager.NameNotFoundException ignored) {
++            return null;
++        }
++    }
++
+     private void loadConfig() {
++        // Test-only path: do not touch Config, whose theme-signature check can clear on-TV choices.
++        if (redirectOnlyStock != null && !redirectOnlyStock.isEmpty()) {
++            loadRedirectOnly();
++            return;
++        }
+         // Keycodes and the panel choice can also come from a theme; theme.sh restarts this service.
+         Config config = Config.load(this);
+         // restore_key_services: note that this helper runs, so Home can put it back after a force stop. Here, not
+@@ -119,6 +145,20 @@ public class HomeKeyService extends AccessibilityService {
+         holdAppScancodes = RemoteKeys.parseHoldAppScancodes(config.appKeys);
+     }
+ 
++    private void loadRedirectOnly() {
++        stockHome.clear();
++        Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(redirectOnlyStock);
++        for (ResolveInfo ri : getPackageManager().queryIntentActivities(home, PackageManager.MATCH_DISABLED_COMPONENTS)) {
++            stockHome.add(ri.activityInfo.name);
++        }
++        AccessibilityServiceInfo info = getServiceInfo();
++        if (info != null && !stockHome.isEmpty()) {
++            info.eventTypes |= AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED;
++            setServiceInfo(info);
++        }
++        Log.i(TAG, "redirect-only stock=" + redirectOnlyStock + " activities=" + stockHome);
++    }
++
+     private boolean isSettingsKey(KeyEvent event) {
+         if (event.getKeyCode() == KeyEvent.KEYCODE_SETTINGS) return true;
+         for (int code : settingsScancodes) if (event.getScanCode() == code) return true;
+@@ -170,6 +210,7 @@ public class HomeKeyService extends AccessibilityService {
+         if (stockHome.isEmpty() || event.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
+         CharSequence cls = event.getClassName();
+         if (cls != null && stockHome.contains(cls.toString())) {
++            Log.i(TAG, "redirecting from " + cls);
+             startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(getPackageName())
+                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED));
+         }
+diff --git a/launcher/app/src/main/res/values/config.xml b/launcher/app/src/main/res/values/config.xml
+index be63ee6..9b55af9 100644
+--- a/launcher/app/src/main/res/values/config.xml
++++ b/launcher/app/src/main/res/values/config.xml
+@@ -68,9 +68,9 @@
+     <bool name="show_live">false</bool>
+     <string-array name="live_channels" />
+ 
+-    <!-- Memory pill: lists the apps used recently so you can close the ones you pick (or all). Off by default.
+-         Needs once: adb shell appops set com.gathin.tvhome GET_USAGE_STATS allow  (see docs/MEMORY.md) -->
+-    <bool name="show_memory">false</bool>
++    <!-- Memory pill: lists the apps used recently so you can close the ones you pick (or all). Needs once:
++         adb shell appops set com.gathin.tvhome GET_USAGE_STATS allow  (see docs/MEMORY.md) -->
++    <bool name="show_memory">true</bool>
+     <!-- Apps the Memory screen never lists, as package names. The launcher itself is always left out. -->
+     <string-array name="memory_protect" />
+     <!-- Close idle apps by itself when Home is pressed and free memory is low (see docs/MEMORY.md). Off by default.
+@@ -86,7 +86,7 @@
+ 
+     <!-- Apps used most recently, put in the grid right after the dock, newest first. 0 = off. Needs the
+          usage-statistics permission (see docs/MEMORY.md). -->
+-    <integer name="recent_apps">0</integer>
++    <integer name="recent_apps">5</integer>
+ 
+     <!-- Buttons next to the filter that send what you typed to another app's own search, for things a title
+          catalogue cannot hold (YouTube is millions of user videos): "Label|android.package|link", where {q} is
+diff --git a/launcher/app/src/main/res/xml/home_key_service.xml b/launcher/app/src/main/res/xml/home_key_service.xml
+index 49565e2..14399e3 100644
+--- a/launcher/app/src/main/res/xml/home_key_service.xml
++++ b/launcher/app/src/main/res/xml/home_key_service.xml
+@@ -1,10 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<!-- Keys only: no accessibilityEventTypes (0), so the system never calls into the launcher for
+-     accessibility events, which both services ignore. Key filtering depends only on
+-     flagRequestFilterKeyEvents and canRequestFilterKeyEvents, not on the event types.
+-     stock_home_redirect is the exception: with it set, HomeKeyService adds typeWindowStateChanged at runtime. -->
++<!-- Redirect-only test build: key filtering is intentionally omitted, so onKeyEvent never runs.
++     Window-state events drive the redirect; HomeKeyService also adds this type at runtime. -->
+ <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
++    android:accessibilityEventTypes="typeWindowStateChanged"
+     android:accessibilityFeedbackType="feedbackGeneric"
+-    android:accessibilityFlags="flagRequestFilterKeyEvents"
+-    android:canRequestFilterKeyEvents="true"
+     android:description="@string/home_key_description" />

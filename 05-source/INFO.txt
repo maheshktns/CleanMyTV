@@ -1,0 +1,16 @@
+6a34f023e996760a92de2f25ac6e044aadd082b9 2026-10-23 00:19:30 -0400 UPSTREAM_SYNC: what was confirmed on the TV after the sync of 2026-10-23
+910b2ea26b04c4c7b00aceec05fdaf70a0c448f8 2026-10-23 00:15:51 -0400 English only: remove the translations, the Hebrew layout and the translated READMEs
+c5304bcc387653609efa0c2339fa6ef56d6a2bf0 2026-10-23 00:11:17 -0400 Sync with upstream: docs and tests for this fork's own keys and tools, README.vi.md removed
+origin	https://github.com/gpokhark/cleanyourtv.git (fetch)
+origin	https://github.com/gpokhark/cleanyourtv.git (push)
+ M launcher/app/src/main/AndroidManifest.xml
+ M launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
+ M launcher/app/src/main/res/values/config.xml
+ M launcher/app/src/main/res/xml/home_key_service.xml
+The operation couldn’t be completed. Unable to locate a Java Runtime.
+Please visit http://www.java.com for information on installing Java.
+
+app-release.apk
+baselineProfiles
+output-metadata.json
+e47723f8414a368916134ac3888c4cea8e984fb0ff1641af9b2e8326abcadea5  launcher/app/build/outputs/apk/release/app-release.apk

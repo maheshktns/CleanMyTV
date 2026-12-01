@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redirect-only test build: key filtering is intentionally omitted, so onKeyEvent never runs.
+     Window-state events drive the redirect; HomeKeyService also adds this type at runtime. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:description="@string/home_key_description" />

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Languages the launcher is translated into. This fork keeps English only (docs/UPSTREAM_SYNC.md); upstream lists many
+     more. Lets Android 13+ give the launcher its own language (see the README) once translations exist. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+</locale-config>
