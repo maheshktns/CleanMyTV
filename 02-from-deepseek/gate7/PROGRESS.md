@@ -11,3 +11,4 @@
 2026-12-01 10:56:23 | Step 5 | PASS | 3 remote sleep/wake cycles (1/5/15 min): pid 818 unchanged, all wakes WAKE_REASON_POWER_BUTTON, helper on, Home->gathin; only dailyshortcut noise, 0 OledFunction, 0 system-process FATAL
 2026-12-01 10:57:17 | Step 6 | WAITING-OWNER | cold start; need ADB re-enable confirmation + approval
 2026-12-01 11:06:20 | Step 6 | PASS | owner saw GoogleTV~1s then CleanYourTV; helper still bound after reboot (a11y=1), Home->gathin; service.adb.tcp.port=5555, persist empty (ADB returned)
+2026-12-01 11:07:37 | Step 9 | PASS | REPORT-gate7.md written; all steps PASS (2 SKIPPED); helper ON; no rollback needed
