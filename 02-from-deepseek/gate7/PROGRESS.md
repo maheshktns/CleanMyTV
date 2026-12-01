@@ -9,3 +9,4 @@
 2026-12-01 10:34:06 | Step 5 | cyc2 PASS | pid 818 unchanged, WAKE_REASON_POWER_BUTTON, helper on, Home->gathin; vendor ScreenOnReceiver crash only (0 OledFunction/system FATAL)
 2026-12-01 10:35:50 | Step 5 | WAITING-OWNER | cycle 3/3 (15 min): sleep+wake by remote (NOTE: dailyshortcut noise confirmed)
 2026-12-01 10:56:23 | Step 5 | PASS | 3 remote sleep/wake cycles (1/5/15 min): pid 818 unchanged, all wakes WAKE_REASON_POWER_BUTTON, helper on, Home->gathin; only dailyshortcut noise, 0 OledFunction, 0 system-process FATAL
+2026-12-01 10:57:17 | Step 6 | WAITING-OWNER | cold start; need ADB re-enable confirmation + approval
