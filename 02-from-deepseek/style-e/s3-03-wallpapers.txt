@@ -1,0 +1,8 @@
+=== requested wallpaper sets (prefix set name) ===
+SKIP ambient-glass: themes/ambient-glass/wallpapers does not exist
+SKIP nature-calm: themes/nature-calm/wallpapers does not exist
+SKIP aerial: themes/aerial/wallpapers does not exist
+SKIP stockholm: themes/stockholm/wallpapers does not exist
+NOTE: themes/scenes/wallpapers exists in this repo but was not in the requested set list; not pushed.
+=== TV wallpapers dir ===
+ls: /sdcard/Android/data/com.gathin.tvhome/files/wallpapers/: No such file or directory

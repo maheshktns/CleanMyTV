@@ -1,0 +1,13 @@
+{
+  "home_style": "e",
+  "show_weather": true,
+  "weather_latitude": 18.67,
+  "weather_longitude": 73.71,
+  "weather_place": "Pimpri-Chinchwad",
+  "weather_units": "c",
+  "wallpaper": true,
+  "wallpaper_rotation_minutes": 20,
+  "wallpaper_order": "shuffle",
+  "wallpaper_captions": false,
+  "wallpaper_dim": 10
+}

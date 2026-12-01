@@ -4,3 +4,4 @@
 2026-12-01 13:09:27 | Step 2 | STOP | patch sha f29cc551 ok, apply-check exit 0, applied; but no Java 17 (no java_home, no Android Studio JBR, no brew; toolchain JDK empty); build not attempted
 2026-12-01 13:13:53 | Step 2 | STOP | Temurin JDK 17 downloaded+works; gradle build failed: Android SDK is empty stub (no android.jar/build-tools, empty licenses, no sdkmanager)
 2026-12-01 13:17:27 | Step 2 | PASS | patch f29cc551 applied; JDK17+SDK34 provisioned; 216 tests 0 fail; BUILD SUCCESSFUL; APK sha 150857b5 size 412820
+2026-12-01 13:18:42 | Step 3 | PASS | config written (home_style=e, rotation=20, order=shuffle/dim=10); 0 wallpapers: ambient-glass/nature-calm/aerial/stockholm all absent; scenes exists but was not requested
