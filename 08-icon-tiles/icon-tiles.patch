@@ -1,0 +1,209 @@
+diff --git a/launcher/STYLE-E.md b/launcher/STYLE-E.md
+index b6a5f82..2d19279 100644
+--- a/launcher/STYLE-E.md
++++ b/launcher/STYLE-E.md
+@@ -33,7 +33,10 @@ when you come back:
+   shows the next one now and starts the interval again.
+ * **All apps background**: how dark the blurred photo is, Light/Medium/Dark/Darker (30/45/60/75 % darker; the
+   `blur_dim` key, default 45).
+-* **App tiles**: the app's logo and name (its banner), or the icon only (`tile_icons`, default false).
++* **App tiles**: the app's logo and name (its banner), or the icon only (`tile_icons`, default false). An icon tile is
++  drawn once per load at full tile size from the app's sharpest (xxxhdpi) icon: an adaptive icon's background layer
++  fills the card with its logo large in the middle; an old single-layer icon sits large on a dark wash of its own
++  colour.
+ * **Launcher settings** at the bottom opens the full settings page. Its "follow the theme" choice clears these too.
+ 
+ ## Keys (config.xml defaults, all settable in config.json)
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java b/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java
+index 16ad87d..8341872 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java
+@@ -304,6 +304,10 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+             if (!seen.add(pkg + '\n' + label)) continue;
+             Drawable banner = tileIcons ? null : bundledBanner(appBanners.get(pkg));
+             if (banner == null && !tileIcons) banner = loadBanner(pm, ri);
++            if (tileIcons) {
++                banner = TilePoster.make(ctx.getResources(), sharpIcon(pm, ri));
++                TilePoster.keepCopy(ctx.getExternalFilesDir("tile-posters"), pkg, banner);
++            }
+             // The icon is only drawn (and sampled for the glow) when there is no banner, so a tile with a
+             // banner skips loading and decoding it.
+             Drawable icon = banner == null ? ri.loadIcon(pm) : null;
+@@ -362,8 +366,9 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+     }
+ 
+     /**
+-     * tile_icons: the app's icon alone, large and centred on its card; its name shows under the tile on focus. The
+-     * 14dp bottom margin that keeps the icon clear of the label (item_app.xml) is undone, since the label is gone.
++     * tile_icons, for a tile with no poster (TilePoster): the icon alone, large and centred on its card; its name shows
++     * under the tile on focus. The 14dp bottom margin that keeps the icon clear of the label (item_app.xml) is undone,
++     * since the label is gone.
+      */
+     private void bindIconLook(Holder h) {
+         float d = ctx.getResources().getDisplayMetrics().density;
+@@ -511,6 +516,20 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+         return top;
+     }
+ 
++    /** The app's icon at the highest density it ships (xxxhdpi), so a tile-sized copy stays sharp. */
++    private Drawable sharpIcon(PackageManager pm, ResolveInfo ri) {
++        int id = ri.getIconResource();
++        if (id != 0) {
++            try {
++                Resources resources = pm.getResourcesForApplication(ri.activityInfo.applicationInfo);
++                Drawable icon = resources.getDrawableForDensity(id, DisplayMetrics.DENSITY_XXXHIGH, null);
++                if (icon != null) return icon;
++            } catch (PackageManager.NameNotFoundException | Resources.NotFoundException ignored) {
++            }
++        }
++        return ri.loadIcon(pm);
++    }
++
+     private Drawable loadBanner(PackageManager pm, ResolveInfo ri) {
+         int id = ri.activityInfo.banner;
+         if (id == 0) id = ri.activityInfo.applicationInfo.banner;
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/TilePoster.java b/launcher/app/src/main/java/com/gathin/tvhome/TilePoster.java
+new file mode 100644
+index 0000000..5afc960
+--- /dev/null
++++ b/launcher/app/src/main/java/com/gathin/tvhome/TilePoster.java
+@@ -0,0 +1,115 @@
++package com.gathin.tvhome;
++
++import android.content.res.Resources;
++import android.graphics.Bitmap;
++import android.graphics.Canvas;
++import android.graphics.LinearGradient;
++import android.graphics.Paint;
++import android.graphics.Shader;
++import android.graphics.drawable.AdaptiveIconDrawable;
++import android.graphics.drawable.BitmapDrawable;
++import android.graphics.drawable.Drawable;
++
++/**
++ * tile_icons: a full tile drawn from an app's icon, made once per app when the grid loads, so the card is filled
++ * edge to edge instead of showing a small square on grey. An adaptive icon's background layer covers the tile and
++ * its foreground (the logo) sits large in the middle; an old single-layer icon sits large on a dark wash of its own
++ * main colour.
++ */
++final class TilePoster {
++    /** The tile's 180:101 shape at roughly the size it is drawn on a 1080p TV; about 330 KB per app. */
++    static final int W = 384, H = 216;
++    /** An adaptive foreground is 108 units with the logo in the middle 66, so this makes the logo ~60% of the height. */
++    static final float FOREGROUND_SHARE = 1.0f;
++    /** An old icon's size as a share of the tile height. */
++    static final float LEGACY_SHARE = 0.62f;
++
++    private TilePoster() {
++    }
++
++    static Drawable make(Resources res, Drawable icon) {
++        if (icon == null) return null;
++        Drawable d = icon.getConstantState() != null ? icon.getConstantState().newDrawable(res).mutate() : icon;
++        Bitmap bmp = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
++        Canvas c = new Canvas(bmp);
++        // Every pixel gets painted, so the tile can be marked opaque and the card skips drawing its own fill under it.
++        c.drawColor(0xFF202124);
++        bmp.setHasAlpha(false);
++        if (d instanceof AdaptiveIconDrawable) {
++            AdaptiveIconDrawable a = (AdaptiveIconDrawable) d;
++            Drawable bg = a.getBackground(), fg = a.getForeground();
++            if (bg != null) {
++                // A square layer as wide as the tile, centred: it covers the tile and crops top and bottom.
++                bg.setBounds(0, (H - W) / 2, W, (H + W) / 2);
++                bg.draw(c);
++            }
++            if (fg != null) centred(c, fg, Math.round(H * FOREGROUND_SHARE));
++        } else {
++            int base = backdropColor(averageColor(d));
++            Paint wash = new Paint();
++            wash.setShader(new LinearGradient(0, 0, 0, H, base, darker(base, 0.6f), Shader.TileMode.CLAMP));
++            c.drawRect(0, 0, W, H, wash);
++            centred(c, d, Math.round(H * LEGACY_SHARE));
++        }
++        return new BitmapDrawable(res, bmp);
++    }
++
++    /**
++     * Keeps a PNG copy of each icon tile in the app's files folder (Android/data/&lt;app&gt;/files/tile-posters), so the
++     * owner can look at them on a computer; written off the main thread, at most once per app per run.
++     */
++    static void keepCopy(java.io.File dir, String pkg, Drawable poster) {
++        if (dir == null || !(poster instanceof BitmapDrawable) || !SAVED.add(pkg)) return;
++        Bitmap bmp = ((BitmapDrawable) poster).getBitmap();
++        new Thread(() -> {
++            if (!dir.isDirectory() && !dir.mkdirs()) return;
++            try (java.io.FileOutputStream out = new java.io.FileOutputStream(new java.io.File(dir, pkg + ".png"))) {
++                bmp.compress(Bitmap.CompressFormat.PNG, 100, out);
++            } catch (java.io.IOException ignored) {
++            }
++        }, "tile-poster-copy").start();
++    }
++
++    private static final java.util.Set<String> SAVED =
++            java.util.Collections.synchronizedSet(new java.util.HashSet<>());
++
++    private static void centred(Canvas c, Drawable d, int size) {
++        d.setBounds((W - size) / 2, (H - size) / 2, (W + size) / 2, (H + size) / 2);
++        d.draw(c);
++    }
++
++    /** The mean colour of the icon's visible pixels, from a 16 x 16 copy; opaque black when it has none. */
++    private static int averageColor(Drawable d) {
++        int n = 16;
++        Bitmap small = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888);
++        d.setBounds(0, 0, n, n);
++        d.draw(new Canvas(small));
++        int[] px = new int[n * n];
++        small.getPixels(px, 0, n, 0, 0, n, n);
++        small.recycle();
++        long r = 0, g = 0, b = 0, weight = 0;
++        for (int p : px) {
++            int alpha = p >>> 24;
++            if (alpha < 128) continue;
++            r += (p >> 16) & 0xFF;
++            g += (p >> 8) & 0xFF;
++            b += p & 0xFF;
++            weight++;
++        }
++        if (weight == 0) return 0xFF000000;
++        return 0xFF000000 | (int) (r / weight) << 16 | (int) (g / weight) << 8 | (int) (b / weight);
++    }
++
++    /** The icon's main colour, darkened so a white or bright logo on top of it still stands out. */
++    static int backdropColor(int average) {
++        return darker(average, 0.5f);
++    }
++
++    /** {@code color} with each channel multiplied by {@code keep} (0 to 1), fully opaque. */
++    static int darker(int color, float keep) {
++        int r = Math.round(((color >> 16) & 0xFF) * keep);
++        int g = Math.round(((color >> 8) & 0xFF) * keep);
++        int b = Math.round((color & 0xFF) * keep);
++        return 0xFF000000 | r << 16 | g << 8 | b;
++    }
++}
+diff --git a/launcher/app/src/test/java/com/gathin/tvhome/TilePosterTest.java b/launcher/app/src/test/java/com/gathin/tvhome/TilePosterTest.java
+new file mode 100644
+index 0000000..6b74ebe
+--- /dev/null
++++ b/launcher/app/src/test/java/com/gathin/tvhome/TilePosterTest.java
+@@ -0,0 +1,18 @@
++package com.gathin.tvhome;
++
++import static org.junit.Assert.assertEquals;
++
++import org.junit.Test;
++
++public class TilePosterTest {
++    @Test
++    public void darkerScalesEachChannelAndIsOpaque() {
++        assertEquals(0xFF804020, TilePoster.darker(0x00FF8040, 0.5f));
++    }
++
++    @Test
++    public void backdropHalvesTheIconColourSoALogoStandsOut() {
++        assertEquals(0xFF800000, TilePoster.backdropColor(0xFFFF0000));
++        assertEquals(0xFF000000, TilePoster.backdropColor(0xFF000000));
++    }
++}
