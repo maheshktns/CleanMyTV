@@ -47,6 +47,28 @@ mkdir -p "$EV"
   and write the report (section 9). Do not improvise a fix.
 - Before any step marked **OWNER**, ask the owner in chat and wait for them to confirm it is done.
 
+### Live progress: push after every step
+
+The reviewer follows the run on GitHub. After **each** step (and right away on any STOP or rollback):
+
+```sh
+X=~/Documents/Projects/CleanMyTV; G=$X/02-from-deepseek/gate7
+mkdir -p "$G"; cp "$EV"/*.txt "$G"/ 2>/dev/null
+# append one line per step to the progress log, e.g.:
+echo "$(date '+%F %T') | Step 3 | PASS | Home button bound, redirect-only log seen" >> "$G/PROGRESS.md"
+grep -rlE '[A-Za-z0-9._%+-]+@gmail\.com' "$G" && echo "REDACT E-MAILS FIRST"
+cd "$X" && git add 02-from-deepseek/gate7 && git commit -qm "gate7: step N <PASS|FAIL|STOP>" && git pull -q --rebase && git push -q; cd - >/dev/null
+```
+
+- Write the `PROGRESS.md` line with date and time, step, PASS, FAIL, STOP or WAITING-OWNER, and a few words.
+- Write one line when you start waiting for the owner too, so the reviewer can see where you are.
+- If the grep prints `REDACT E-MAILS FIRST`, replace each address with `<redacted-account>` before committing.
+- Only `02-from-deepseek/gate7/` is committed. Never `git add` anything else, and never add `tools/adbkey`.
+- At the start of every step, run `git -C ~/Documents/Projects/CleanMyTV pull -q`.
+  If a file `01-to-deepseek/STOP` exists, stop at once, roll back (section 8) and tell the owner.
+  If `01-to-deepseek/NOTE-gate7.md` exists, read it before continuing; it holds reviewer corrections.
+- If the push fails because of a login, tell the owner once and keep working. Push again at the next step.
+
 ## 2. Step 1 — Read-only preflight
 
 ```sh
