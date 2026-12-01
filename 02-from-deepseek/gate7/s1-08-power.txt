@@ -1,0 +1,3 @@
+  mWakefulness=Dreaming
+  mWakefulnessChanging=false
+Display Power: state=ON
