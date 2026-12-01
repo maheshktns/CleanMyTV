@@ -1,0 +1,16 @@
+BUILD FAILED (environment, not code): Android SDK components are empty stubs.
+Gradle: 'Failed to install the following Android SDK packages as some licences have not been accepted: platforms;android-34, build-tools;34.0.0'
+SDK dir: /var/folders/qp/scp571m57hn1z6dx1204x5vr0000gn/T/opencode/android-build/toolchain/android-sdk
+SDK size:  18M
+File count in SDK: 1 (only platform-tools/adb)
+licenses dir entries: 0
+platforms/android-34 files: 0 (android.jar absent: yes)
+build-tools/34.0.0 files: 0 (aapt2: )
+sdkmanager: 
+android.jar anywhere: 
+=== app/build.gradle versions ===
+7:    compileSdk 34
+12:        minSdk 26
+13:        targetSdk 34
+=== gradle wrapper ===
+3:distributionUrl=https\://services.gradle.org/distributions/gradle-8.9-bin.zip

@@ -1,0 +1,2 @@
+e47723f8414a368916134ac3888c4cea8e984fb0ff1641af9b2e8326abcadea5  launcher/app/build/outputs/apk/release/app-release.apk
+386335
