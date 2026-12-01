@@ -1,0 +1,12 @@
+Step 2 toolchain (owner-approved provisioning):
+JAVA_HOME=/var/folders/qp/scp571m57hn1z6dx1204x5vr0000gn/T/opencode/android-build/toolchain/jdk17-extract/jdk-17.0.21.1+2/Contents/Home
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+ANDROID_HOME=/var/folders/qp/scp571m57hn1z6dx1204x5vr0000gn/T/opencode/android-build/toolchain/android-sdk
+platform: android-34
+build-tools: 34.0.0
+cmdline-tools sdkmanager: 12.0
+licenses accepted: android-googletv-license android-googlexr-license android-sdk-arm-dbt-license android-sdk-license android-sdk-preview-license google-gdk-license microxr-sysimage-license mips-android-sysimage-license 
+--- unit tests ---
+tests=216 failures=0 errors=0 skipped=0 files=32
