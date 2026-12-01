@@ -1,0 +1,4 @@
+applied
+ launcher/app/src/main/res/values/strings.xml       |   8 ++
+ launcher/app/src/main/res/xml/home_key_service.xml |   9 +-
+ 27 files changed, 518 insertions(+), 114 deletions(-)

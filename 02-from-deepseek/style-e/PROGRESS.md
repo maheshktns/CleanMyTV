@@ -1,2 +1,4 @@
 2026-12-01 13:00:15 | Step 1 | PASS | preflight ok; installed+rollback sha e47723f8; a11y HomeKeyService=1; usage allow; no existing config.json; no wallpapers
 2026-12-01 13:01:24 | Step 2 | STOP | patch sha matches a57d850 but git apply --check fails: patch lines are CRLF, source files are LF
+2026-12-01 13:09:27 | Step 2 | RESUMED after NOTE-style-e
+2026-12-01 13:09:27 | Step 2 | STOP | patch sha f29cc551 ok, apply-check exit 0, applied; but no Java 17 (no java_home, no Android Studio JBR, no brew; toolchain JDK empty); build not attempted

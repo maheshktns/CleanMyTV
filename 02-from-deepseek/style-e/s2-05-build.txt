@@ -1,0 +1,7 @@
+BUILD NOT ATTEMPTED.
+HANDOFF Step 2 says: if Java 17 is missing in both places, STOP and ask the owner.
+No usable JDK exists: java_home -v 17 fails, no Android Studio JBR, no brew,
+and the provisioned toolchain JDK is an empty shell (bin=0, jmods=0, no release file).
+The Android SDK is present (android-34, build-tools 34.0.0, platform-tools).
+Patch was applied: applied
+Working tree currently has Style E applied (not committed).

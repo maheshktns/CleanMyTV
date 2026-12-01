@@ -1,0 +1,34 @@
+Java 17 check from HANDOFF Step 2
+=== /usr/libexec/java_home -v 17 ===
+The operation couldn’t be completed. Unable to locate a Java Runtime.
+Please visit http://www.java.com for information on installing Java.
+
+=== Android Studio JBR ===
+ls: /Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/java: No such file or directory
+=== /usr/libexec/java_home -V ===
+The operation couldn’t be completed. Unable to locate a Java Runtime.
+Please visit http://www.java.com for information on installing Java.
+
+=== /usr/bin/java -version ===
+The operation couldn’t be completed. Unable to locate a Java Runtime.
+Please visit http://www.java.com for information on installing Java.
+
+=== brew ===
+brew not found
+brew not installed
+=== provisioned toolchain JDK ===
+path: /var/folders/qp/scp571m57hn1z6dx1204x5vr0000gn/T/opencode/android-build/toolchain/jdk
+bin entries: 0
+jmods entries: 0
+release file: absent
+size:   0B
+=== Android SDK (present) ===
+build-tools
+cmdline-tools
+licenses
+platform-tools
+platforms
+platforms: android-34 
+build-tools: 34.0.0 
+=== local.properties sdk.dir ===
+sdk.dir=/var/folders/qp/scp571m57hn1z6dx1204x5vr0000gn/T/opencode/android-build/toolchain/android-sdk

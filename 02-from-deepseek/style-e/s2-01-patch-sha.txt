@@ -1,1 +1,1 @@
-a57d850ab082a45c4005d2bdb38e20a2560dd4d0a476b5505487957ec9a6a39d  /Users/maheshkotnis/Documents/Projects/CleanMyTV/06-style-e/style-e.patch
+f29cc5519a539b01defcb6e272a937ada16325b3b3f24d3890ada4a68253a235  /Users/maheshkotnis/Documents/Projects/CleanMyTV/06-style-e/style-e.patch
