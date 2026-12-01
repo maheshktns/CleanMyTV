@@ -1,10 +1,10 @@
-# Handoff: full-size "Icon only" tiles + PNG copies for the owner (code change, one rebuild)
+# Handoff: HD "Icon only" tiles (code change + 9 bundled images, one rebuild)
 
-What changes for the owner: with Display → **Icon only**, each app tile is no longer a small square icon on grey.
-It is a full tile drawn from the app's sharpest icon: the icon's own background fills the card and the logo sits
-large in the middle. "Logo and name" mode is unchanged. Every icon tile is also saved as a PNG on the TV
-(`/sdcard/Android/data/com.gathin.tvhome/files/tile-posters/<package>.png`) so the owner can judge them on a computer.
-
+What changes for the owner: with Display -> **Icon only**, each app tile fills the whole card instead of a small
+square icon on grey. Prime Video, YouTube, JioHotstar, ZEE5, Sony LIV, Netflix, VLC, Jellyfin and Wholphin use HD
+16:9 tiles bundled in the patch (`res/drawable-nodpi/icontile_*.png`, made from their 512px store icons). Every other
+app gets a full-card tile drawn from its own sharpest icon. "Logo and name" mode is unchanged.
+You do not fetch, extract or make any images: they are inside the patch.
 Base: the Mac must be at 6b74f7b **plus** `07-display-memory/display-memory.patch` (applied last time, not committed).
 Do not revert it.
 
@@ -23,7 +23,7 @@ shasum -a 256 "$APK" | tee "$EV/i0-apk-sha.txt"          # STOP unless it starts
 cp "$APK" "$EV/backup-app-release.apk"                    # rollback APK (the one on the TV now)
 git apply --check -R "$X/07-display-memory/display-memory.patch" && echo "display-memory present" | tee "$EV/i0-base.txt"   # STOP if this fails
 P="$X/08-icon-tiles/icon-tiles.patch"
-shasum -a 256 "$P" | tee "$EV/i0-patch-sha.txt"           # STOP unless d71671245fa3e01f45ec1acf81ac9af665b73ac3ab97750f5dcbf7fb8a5d1939
+shasum -a 256 "$P" | tee "$EV/i0-patch-sha.txt"           # STOP unless 3f818c744798805f51f36ef30a908cbd372d0181a5609878559ff534700b00d5
 ```
 
 ## 1. Apply the patch and build
@@ -62,43 +62,26 @@ Expected: `Success`; Bound services contains `HomeKeyService`.
 
 ## 3. Owner switches to Icon only (the owner holds the remote)
 
-Ask the owner: Home → last row → **Display** → **Icon only** → Back. Then open **All apps** and scroll down to the
-bottom and back up once (so every tile is drawn). When the owner says done:
+Ask the owner: Home -> last row -> **Display** -> **Icon only** -> Back, then open **All apps**. When the owner says done:
 
 ```sh
 sleep 3
 "$PY" tools/tv.py --screenshot "$EV/i3-01-allapps-icons.png"
-tv 'ls -l /sdcard/Android/data/com.gathin.tvhome/files/tile-posters/' | tee "$EV/i3-02-list.txt"
+tv 'logcat -d -b crash | tail -n 20' | tee "$EV/i3-02-crash.txt"
 ```
 
-Expected: one `.png` per app (about 15-20 files). If the folder is missing or empty, STOP and report.
+Expected: no `com.gathin.tvhome` lines in `i3-02-crash.txt`.
 
-## 4. Copy the PNGs to the Mac
-
-```sh
-tv 'cd /sdcard/Android/data/com.gathin.tvhome/files && tar cf - tile-posters | base64' > "$EV/i4-posters.b64"
-"$PY" - "$EV/i4-posters.b64" "$EV/i4-posters.tar" <<'PYEOF'
-import base64,sys,re
-t=open(sys.argv[1]).read()
-open(sys.argv[2],"wb").write(base64.b64decode(re.sub(r"[^A-Za-z0-9+/=]","",t)))
-PYEOF
-tar xf "$EV/i4-posters.tar" -C "$EV" && ls "$EV/tile-posters" | tee "$EV/i4-files.txt"
-```
-
-STOP if `tar` fails (send `i3-02-list.txt` and the first 3 lines of `i4-posters.b64`).
-
-## 5. Report
+## 4. Report
 
 ```sh
-D="$X/02-from-deepseek/icon-tiles"; mkdir -p "$D/tile-posters"
+D="$X/02-from-deepseek/icon-tiles"; mkdir -p "$D"
 cp "$EV"/*.txt "$EV"/*.png "$D/" 2>/dev/null
-cp "$EV"/tile-posters/*.png "$D/tile-posters/"
-git -C "$X" add 02-from-deepseek/icon-tiles && git -C "$X" commit -qm "icon-tiles: result + tile PNGs" && git -C "$X" push -q
+git -C "$X" add 02-from-deepseek/icon-tiles && git -C "$X" commit -qm "icon-tiles: result" && git -C "$X" push -q
 ```
 
-Report: the sha lines, `exit` lines of i1-01 and i1-03, the new APK sha, Bound services line, the number of PNGs,
-and what the owner thinks of the All apps screen.
-
+Report: the sha lines, `exit` lines of i1-01 and i1-03, the new APK sha, Bound services line, the crash check, and
+what the owner thinks of the All apps screen (which tiles look wrong, if any).
 ## Rollback
 
 - Owner only: Display → **Logo and name** (no install needed).
