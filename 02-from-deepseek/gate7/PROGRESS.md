@@ -4,3 +4,4 @@
 2026-12-01 10:10:25 | Step 3 | PASS | Home button bound, redirect-only log seen, no crash
 2026-12-01 10:11:17 | Step 4 | WAITING-OWNER | start redirect tests; app 1 = Settings
 2026-12-01 10:20:24 | Step 4 | PASS | Settings/YouTube/Hotstar/4th app all redirect to gathin, 1 line each; Memory pill visible
+2026-12-01 10:21:19 | Step 5 | WAITING-OWNER | cycle 1/3 (1 min): sleep+wake by remote
