@@ -32,7 +32,8 @@ tv 'cmd package query-activities --brief -a android.hardware.usb.action.USB_DEBU
 tv 'logcat -c'
 ```
 
-Ask the owner: Home → All apps → last row → **hold OK on Memory** → press **Close all** → wait 40 seconds, watching
+Ask the owner: Home → All apps → last row → open the **Memory** list (on the old APK a short **press** of OK opens
+it; on the new APK **hold** OK) → press **Close all** → wait 40 seconds, watching
 the screen. Meanwhile, about 10 seconds after they press it:
 
 ```sh
