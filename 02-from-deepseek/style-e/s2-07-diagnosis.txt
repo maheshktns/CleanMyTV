@@ -1,0 +1,18 @@
+DIAGNOSIS: style-e.patch does not apply (git apply --check exit 1).
+Cause: the patch content lines use CRLF, the checked-out source files use LF, so git apply cannot match context.
+Patch file type:
+/Users/maheshkotnis/Documents/Projects/CleanMyTV/06-style-e/style-e.patch: unified diff output text, Unicode text, UTF-8 text, with very long lines (321), with CRLF, LF line terminators
+CRLF lines in patch: 2002 of     4853
+--- patch minus-line, first hunk (FONT-LICENSE-OFL.txt) ends: ---
+0000120    o   n   t   s   )  \r  \n                                    
+0000127
+--- current launcher/FONT-LICENSE-OFL.txt line 1 ends: ---
+0000120    n   t   s   )  \n                                            
+0000125
+--- git status (working tree untouched; only --check was run, not apply) ---
+ M launcher/app/src/main/AndroidManifest.xml
+ M launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
+ M launcher/app/src/main/res/values/config.xml
+ M launcher/app/src/main/res/xml/home_key_service.xml
+--- .gitattributes in CleanMyTV ---
+*.patch -text
