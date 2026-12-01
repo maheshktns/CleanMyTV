@@ -120,6 +120,7 @@ While the owner is on the Display page, take one screenshot; and after test 2:
 
 ```sh
 "$PY" tools/tv.py --screenshot "$EV/d5-02-display-page.png"    # when the owner says the Display page is open
+"$PY" tools/tv.py --screenshot "$EV/d5-02b-system-row.png"     # when focus is on the Memory tile (last row): Memory's text must not overlap its icon
 tv 'dumpsys meminfo | grep -E "Free RAM|Used RAM"' | tee "$EV/d5-03-mem-after.txt"
 tv 'logcat -d -s TvHome.Trim TvHome.Adb | tail -n 20' | tee "$EV/d5-04-log.txt"
 tv 'input keyevent KEYCODE_HOME'; sleep 3; "$PY" tools/tv.py --screenshot "$EV/d5-05-landing.png"
