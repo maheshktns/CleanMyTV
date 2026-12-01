@@ -1,0 +1,9 @@
+Error while accessing provider:com.gathin.tvhome.theme
+java.io.FileNotFoundException: open failed: ENOENT (No such file or directory)
+	at android.database.DatabaseUtils.readExceptionWithFileNotFoundExceptionFromParcel(DatabaseUtils.java:151)
+	at android.content.ContentProviderProxy.openFile(ContentProviderNative.java:676)
+	at com.android.commands.content.Content$ReadCommand.onExecute(Content.java:623)
+	at com.android.commands.content.Content$Command.execute(Content.java:521)
+	at com.android.commands.content.Content.main(Content.java:727)
+	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:399)

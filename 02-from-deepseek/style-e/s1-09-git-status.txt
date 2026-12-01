@@ -1,0 +1,4 @@
+ M launcher/app/src/main/AndroidManifest.xml
+ M launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
+ M launcher/app/src/main/res/values/config.xml
+ M launcher/app/src/main/res/xml/home_key_service.xml

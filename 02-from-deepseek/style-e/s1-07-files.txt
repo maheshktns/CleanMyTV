@@ -1,0 +1,4 @@
+ls: /sdcard/Android/data/com.gathin.tvhome/files/wallpapers/: No such file or directory
+total 16
+drwxrwx--x 2 u0_a110 sdcard_rw 4096 2026-10-23 15:28 .
+drwxrwx--x 3 u0_a110 sdcard_rw 4096 2026-10-23 15:28 ..
