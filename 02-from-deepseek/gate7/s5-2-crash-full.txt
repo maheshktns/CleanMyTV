@@ -1,0 +1,73 @@
+--------- beginning of crash
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: FATAL EXCEPTION: main
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 1910
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@8386dfb
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+11-30 17:40:37.754  1910  1910 E AndroidRuntime: 	... 8 more
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: FATAL EXCEPTION: main
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 26404
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@e95eed7
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+11-30 20:32:16.746 26404 26404 E AndroidRuntime: 	... 8 more
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: FATAL EXCEPTION: main
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 29545
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@166e9e2
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+12-01 10:22:19.684 29545 29545 E AndroidRuntime: 	... 8 more
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: FATAL EXCEPTION: main
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 15188
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@ae0a173
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+12-01 10:27:00.413 15188 15188 E AndroidRuntime: 	... 8 more

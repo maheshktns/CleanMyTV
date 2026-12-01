@@ -6,3 +6,4 @@
 2026-12-01 10:20:24 | Step 4 | PASS | Settings/YouTube/Hotstar/4th app all redirect to gathin, 1 line each; Memory pill visible
 2026-12-01 10:21:19 | Step 5 | WAITING-OWNER | cycle 1/3 (1 min): sleep+wake by remote
 2026-12-01 10:25:49 | Step 5 | cyc1 PASS | pid 818 unchanged, WAKE_REASON_POWER_BUTTON, helper on, Home->gathin; vendor dailyshortcut SCREEN_OFF crash pre-existing (no OledFunction)
+2026-12-01 10:34:06 | Step 5 | cyc2 PASS | pid 818 unchanged, WAKE_REASON_POWER_BUTTON, helper on, Home->gathin; vendor ScreenOnReceiver crash only (0 OledFunction/system FATAL)
