@@ -1,0 +1,5 @@
+--------- beginning of system
+--------- beginning of crash
+--------- beginning of main
+12-01 10:16:28.785  9723  9723 I HomeKeyService: redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity
+12-01 10:17:25.161  9723  9723 I HomeKeyService: redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity
