@@ -1,0 +1,3 @@
+12-01 10:23:37.095  9723  9723 I HomeKeyService: redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity
+12-01 10:25:26.052  9723  9723 I HomeKeyService: redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity
+12-01 10:25:27.299  9723  9723 I HomeKeyService: redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity
