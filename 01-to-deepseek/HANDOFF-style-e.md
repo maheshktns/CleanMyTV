@@ -93,7 +93,7 @@ If the rollback APK sha differs from `e47723f8…`, **STOP**.
 
 ```sh
 P="$X/06-style-e/style-e.patch"
-shasum -a 256 "$P"   > "$EV/s2-01-patch-sha.txt"   # must be a57d850ab082a45c4005d2bdb38e20a2560dd4d0a476b5505487957ec9a6a39d
+shasum -a 256 "$P"   > "$EV/s2-01-patch-sha.txt"   # must be f29cc5519a539b01defcb6e272a937ada16325b3b3f24d3890ada4a68253a235
 git apply --check "$P" > "$EV/s2-02-apply-check.txt" 2>&1; echo "exit $?" >> "$EV/s2-02-apply-check.txt"
 git apply "$P"       && echo applied > "$EV/s2-03-apply.txt"
 git diff --stat | tail -n 3 >> "$EV/s2-03-apply.txt"
