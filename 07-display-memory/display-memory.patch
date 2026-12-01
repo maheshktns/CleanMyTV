@@ -1,0 +1,924 @@
+diff --git a/launcher/STYLE-E.md b/launcher/STYLE-E.md
+index 6a706b8..0d10d7f 100644
+--- a/launcher/STYLE-E.md
++++ b/launcher/STYLE-E.md
+@@ -8,12 +8,34 @@
+   "All apps" hint under it. The pills, greeting and stats line are hidden.
+ * **Scrolled page** (Down from the dock): the dock row moves to the top of the screen, the wallpaper turns into
+   a blurred, darker copy, a small weather and clock sit in the top-right corner, and the other apps follow in rows
+-  of five. The last row is **Inputs**, **Memory** (with the free RAM), **Bluetooth** and **Settings**, which do
+-  what the matching pills did. Up from the first row, Back, or Home goes back to the landing page.
++  of five. The last row is **Inputs**, **Memory** (with the free RAM), **Bluetooth**, **Display** and
++  **Settings**. Up from the first row, Back, or Home goes back to the landing page.
+ 
+ Focus is a solid white ring with a soft shadow, so it shows on white tiles (YouTube) too. Manrope is the UI
+ font in both styles.
+ 
++### Memory tile
++
++A press closes every other app at once and then says how many MB came back. Holding OK opens the Memory screen to
++close apps one by one. It never closes Home itself, anything in `memory_protect`, an app that is playing, an
++accessibility service (for example a key remapper), the keyboard or the screensaver. On firmware that ignores
++Android's polite request (the tile then frees nothing), set `"memory_adb": true`: the apps are force-stopped through
++the TV's own adb, and the first press shows "Allow USB debugging?", which you accept with "Always allow"
++(docs/MEMORY.md).
++
++### Display tile
++
++A page with the everyday look choices. They are saved on the TV like Launcher settings and Home rebuilds with them
++when you come back:
++
++* **Apps per row**: 4, 5 (the default) or 6.
++* **Change photo every**: 5, 10, 20, 30 minutes or 1 hour (over `wallpaper_rotation_minutes`). **Next photo**
++  shows the next one now and starts the interval again.
++* **All apps background**: how dark the blurred photo is, Light/Medium/Dark/Darker (30/45/60/75 % darker; the
++  `blur_dim` key, default 45).
++* **App tiles**: the app's logo and name (its banner), or the icon only (`tile_icons`, default false).
++* **Launcher settings** at the bottom opens the full settings page. Its "follow the theme" choice clears these too.
++
+ ## Keys (config.xml defaults, all settable in config.json)
+ 
+ | Key | Default | Meaning |
+@@ -25,10 +47,10 @@ font in both styles.
+ | `weather_place` | `"Pimpri-Chinchwad"` | Shown after the condition ("Partly cloudy · Pimpri-Chinchwad"); `""` hides it. |
+ | `weather_units` | `"c"` | `"c"` for Celsius or `"f"` for Fahrenheit. |
+ 
+-Style E always uses five columns, the dock row with its glass band, no rows below the dock on the landing page,
+-no cinematic shelf, no dock title and no stats line, whatever `columns`, `rows_below_dock`, `dock_row`,
+-`dock_glass`, `dock_title`, `cinematic_home` and `show_stats` say. Those keys keep their values for the classic
+-style.
++Style E uses five columns unless 4 or 6 is chosen on the Display page, the dock row with its glass band, no rows
++below the dock on the landing page, no cinematic shelf, no dock title and no stats line, whatever `columns`,
++`rows_below_dock`, `dock_row`, `dock_glass`, `dock_title`, `cinematic_home` and `show_stats` say. Those keys keep
++their values for the classic style.
+ 
+ ### Weather
+ 
+@@ -83,7 +105,7 @@ before, apart from the Manrope font. Safe mode also always starts classic.
+ 
+ ## Notes
+ 
+-* The four system tiles are not apps. They cannot be moved or hidden and are not saved in the tile order.
++* The five system tiles are not apps. They cannot be moved or hidden and are not saved in the tile order.
+   Holding OK on **Settings** opens the menu the Settings pill had on hold (Launcher settings, Reorder, ...), so
+   those stay reachable without the pills.
+ * If anything in Style E's setup fails, Home logs `TvHome.StyleE` and shows the classic header instead, so Home
+diff --git a/launcher/app/src/main/AndroidManifest.xml b/launcher/app/src/main/AndroidManifest.xml
+index 5238393..3297e42 100644
+--- a/launcher/app/src/main/AndroidManifest.xml
++++ b/launcher/app/src/main/AndroidManifest.xml
+@@ -110,6 +110,11 @@
+             android:exported="false"
+             android:excludeFromRecents="true"
+             android:screenOrientation="landscape" />
++        <activity
++            android:name=".DisplayActivity"
++            android:exported="false"
++            android:excludeFromRecents="true"
++            android:screenOrientation="landscape" />
+         <!-- The system input switcher (com.android.tv.action.VIEW_INPUTS), which is what the remote's Input
+              button becomes through the TV's Live TV app or InputKeyService. Disabled here and switched on by
+              MainActivity only while handle_view_inputs is true (config.xml or a theme), for sets whose stock
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java b/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java
+index e6ff811..7d24a93 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java
+@@ -221,9 +221,11 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+     private final boolean systemRow;
+     /** The SYSTEM tiles' ids (their pseudo component's class name), in row order. */
+     static final String SYSTEM_INPUTS = "system-inputs", SYSTEM_MEMORY = "system-memory",
+-            SYSTEM_BLUETOOTH = "system-bluetooth", SYSTEM_SETTINGS = "system-settings";
++            SYSTEM_BLUETOOTH = "system-bluetooth", SYSTEM_DISPLAY = "system-display", SYSTEM_SETTINGS = "system-settings";
+     /** The Memory tile's free-RAM line, kept across reloads; set by the activity (setMemoryDetail). */
+     private String memoryDetail;
++    /** config tile_icons: every app tile shows its icon instead of its banner. */
++    private final boolean tileIcons;
+ 
+     AppAdapter(Context ctx, TileListener listener, int dockSize, Config cfg) {
+         this.ctx = ctx;
+@@ -251,6 +253,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+         this.appLabels = cfg.appLabels;
+         this.appBanners = cfg.appBanners;
+         this.systemRow = cfg.styleE();
++        this.tileIcons = cfg.tileIcons;
+         // Tiles keep their identity across reload(), so a focused tile stays on its app instead of
+         // its view being rebound to whatever app now sits in that slot.
+         setHasStableIds(true);
+@@ -299,8 +302,8 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+             String label = card != null ? card.label : Cards.cleanLabel(
+                     appLabels.containsKey(pkg) ? appLabels.get(pkg) : String.valueOf(ri.loadLabel(pm)), pkg);
+             if (!seen.add(pkg + '\n' + label)) continue;
+-            Drawable banner = bundledBanner(appBanners.get(pkg));
+-            if (banner == null) banner = loadBanner(pm, ri);
++            Drawable banner = tileIcons ? null : bundledBanner(appBanners.get(pkg));
++            if (banner == null && !tileIcons) banner = loadBanner(pm, ri);
+             // The icon is only drawn (and sampled for the glow) when there is no banner, so a tile with a
+             // banner skips loading and decoding it.
+             Drawable icon = banner == null ? ri.loadIcon(pm) : null;
+@@ -359,8 +362,28 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+     }
+ 
+     /**
+-     * Style E: empty cells up to the end of the last app row, then Inputs, Memory, Bluetooth and Settings, so they
+-     * always form a row of their own at the bottom of the grid. They are not apps: never moved, never in the order.
++     * tile_icons: the app's icon alone, large and centred on its card; its name shows under the tile on focus. The
++     * 14dp bottom margin that keeps the icon clear of the label (item_app.xml) is undone, since the label is gone.
++     */
++    private void bindIconLook(Holder h) {
++        float d = ctx.getResources().getDisplayMetrics().density;
++        int cardH = h.card.getLayoutParams().height;
++        if (cardH <= 0) cardH = Math.round(DESIGN_H_DP * d);
++        int iconPx = h.icon.getLayoutParams().height > 0 ? h.icon.getLayoutParams().height : Math.round(48 * d);
++        float scale = ICON_SHARE * cardH / iconPx;
++        h.label.setVisibility(View.GONE);
++        h.icon.setAlpha(1f);
++        h.icon.setScaleX(scale);
++        h.icon.setScaleY(scale);
++        h.icon.setTranslationY(7 * d);
++    }
++
++    /** tile_icons: the icon's height as a share of the card's. */
++    static final float ICON_SHARE = 0.6f;
++
++    /**
++     * Style E: empty cells up to the end of the last app row, then Inputs, Memory, Bluetooth, Display and Settings, so
++     * they always form a row of their own at the bottom of the grid. They are not apps: never moved, never in the order.
+      */
+     private void addSystemRow(List<Entry> fresh) {
+         int fillers = SystemRow.fillers(fresh.size(), dockSize);
+@@ -372,6 +395,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+         memory.detail = memoryDetail;
+         fresh.add(memory);
+         fresh.add(systemEntry(SYSTEM_BLUETOOTH, R.string.bluetooth, R.drawable.ic_bluetooth));
++        fresh.add(systemEntry(SYSTEM_DISPLAY, R.string.display, R.drawable.ic_display));
+         fresh.add(systemEntry(SYSTEM_SETTINGS, R.string.settings, R.drawable.ic_settings));
+     }
+ 
+@@ -400,16 +424,57 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+             h.name.setVisibility(View.INVISIBLE);
+             boolean twoLines = e.detail != null && !e.detail.isEmpty();
+             h.label.setSingleLine(!twoLines);
+-            if (twoLines) h.label.setMaxLines(2);
+-            h.label.setText(twoLines ? e.label + "\n" + e.detail : e.label);
++            if (twoLines) {
++                h.label.setMaxLines(2);
++                android.text.SpannableString text = new android.text.SpannableString(e.label + "\n" + e.detail);
++                text.setSpan(new android.text.style.RelativeSizeSpan(0.85f), e.label.length() + 1, text.length(),
++                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
++                h.label.setText(text);
++            } else {
++                h.label.setText(e.label);
++            }
++            fitSystemTile(h, twoLines);
+             h.label.setTextColor(0xFFFFFFFF);
+         } else if (h.icon.getImageTintList() != null) {
+             h.icon.setImageTintList(null);
++            h.icon.setScaleX(1f);
++            h.icon.setScaleY(1f);
++            h.icon.setTranslationY(0f);
++            h.icon.setAlpha(1f);
++            h.label.setTranslationY(0f);
+             h.label.setSingleLine(true);
+             h.label.setTextColor(h.labelColors);
+         }
+     }
+ 
++    /**
++     * item_app.xml's icon (48dp) and label keep their size while the tiles shrink with more columns, so on a Style E
++     * system tile the label ran over the icon. Fit the icon into the room above the label; when there is too little
++     * (two lines on a small tile), drop the icon and centre the text.
++     */
++    private void fitSystemTile(Holder h, boolean twoLines) {
++        float d = ctx.getResources().getDisplayMetrics().density;
++        int cardH = h.card.getLayoutParams().height;
++        if (cardH <= 0) cardH = Math.round(DESIGN_H_DP * d);
++        int iconPx = h.icon.getLayoutParams().height > 0 ? h.icon.getLayoutParams().height : Math.round(48 * d);
++        float block = h.label.getLineHeight() * (twoLines ? 1.85f : 1f) + h.label.getPaddingBottom();
++        float top = 6 * d;
++        float room = cardH - block - 3 * d - top;
++        if (room < 22 * d) {
++            h.icon.setAlpha(0f);
++            h.label.setTranslationY(-(cardH - block) / 2f);
++            return;
++        }
++        float scale = Math.min(1f, room / iconPx);
++        // The icon sits centred, 7dp up (its 14dp bottom margin): move its centre to the middle of the room.
++        float center = cardH / 2f - 7 * d;
++        h.icon.setAlpha(1f);
++        h.icon.setScaleX(scale);
++        h.icon.setScaleY(scale);
++        h.icon.setTranslationY(top + room / 2f - center);
++        h.label.setTranslationY(0f);
++    }
++
+     /** The Memory tile's second line ("1.2 GB free"); rebinds only that tile, and only when the text changed. */
+     void setMemoryDetail(String detail) {
+         memoryDetail = detail;
+@@ -564,6 +629,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+             h.label.setVisibility(View.VISIBLE);
+         }
+         if (systemRow) bindSystemLook(h, e);
++        if (tileIcons && e.banner == null && e.kind != Entry.SYSTEM && e.kind != Entry.FILLER) bindIconLook(h);
+         if (e.kind == Entry.SYSTEM) {
+             String id = e.component.getClassName();
+             h.card.setOnClickListener(v -> listener.onSystemTile(id, v, false));
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/Config.java b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
+index e3e3b70..00edbbf 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/Config.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
+@@ -43,6 +43,12 @@ final class Config {
+     static final String ROWS_BELOW_DOCK_KEY = "rows_below_dock";
+     static final String WALLPAPER_CHOICE_KEY = "wallpaper_choice";
+     static final String DOCK_OPACITY_KEY = "dock_opacity";
++    /** Display page (DisplayActivity): minutes between photos, the All apps background's darkness, logo or icon tiles. */
++    static final String ROTATION_KEY = "wallpaper_rotation_minutes";
++    static final String BLUR_DIM_KEY = "blur_dim";
++    static final String TILE_ICONS_KEY = "tile_icons";
++    /** Style E's blurred background is darkened this much (percent) unless blur_dim says otherwise. */
++    static final int DEFAULT_BLUR_DIM = 45;
+     /**
+      * Counts the changes made in Launcher settings. Home remembers the count it was built with and rebuilds on
+      * resume when it differs, however the settings were left (see MainActivity#onResume).
+@@ -242,6 +248,10 @@ final class Config {
+     final String weatherPlace;
+     /** c or f. */
+     final String weatherUnits;
++    /** Style E: how much the blurred All apps background is darkened, 0 to 90 percent (theme or Display page blur_dim). */
++    int blurDim = DEFAULT_BLUR_DIM;
++    /** Tiles show the app's icon instead of its banner (theme or Display page tile_icons). */
++    boolean tileIcons;
+ 
+     private Config(List<String> dockApps, boolean fillDock, List<String> hiddenApps, List<String> libraryApps, String liveTvPackage,
+                    String liveTvAction, String liveTvInputId, Map<String, String> launchActions, Map<String, String> appLabels,
+@@ -624,12 +634,12 @@ final class Config {
+             homeStyle = HOME_STYLE_CLASSIC;   // the plainest Home, and no network
+         }
+         homeStyle = homeStyle(homeStyle);
+-        // Style E lays out five tiles per row, whatever the on-TV columns choice says.
++        // Style E lays out five tiles per row unless the Display page chose 4, 5 or 6.
+         boolean styleE = HOME_STYLE_E.equals(homeStyle);
+         themeStyle = ThemeStyle.normalize(themeStyle);
+         int chosenColumns = choices.getInt("columns", columns);
+         if (chosenColumns >= 4 && chosenColumns <= 7) columns = chosenColumns;
+-        if (styleE) columns = 5;
++        if (styleE) columns = styleEColumns(choices.getInt("columns", 0));
+         int chosenRows = choices.getInt(ROWS_BELOW_DOCK_KEY, rowsBelow);
+         if (chosenRows >= 0 && chosenRows <= 3) rowsBelow = chosenRows;
+         if (styleE) {
+@@ -641,6 +651,9 @@ final class Config {
+             dockTitle = false;
+             cinematic = false;
+             showStats = false;
++            // The focused app's colour washed over the photo changed its hue on every move.
++            ambientGlow = false;
++            appGlow = false;
+         }
+         animations = choices.getBoolean("animations", animations);
+         if (!safe) advancedEffects = choices.getBoolean("advanced_effects", advancedEffects);
+@@ -651,6 +664,7 @@ final class Config {
+         if (safe) wallpaperEnabled = false;   // safe mode shows no wallpaper
+         if (!wallpaperEnabled) wallpaper = null;
+         int rotationMinutes = json == null ? 0 : integer(json, "wallpaper_rotation_minutes", 0, 0, 1440);
++        rotationMinutes = chosenRotation(choices.getInt(ROTATION_KEY, 0), rotationMinutes);
+         int wallpaperDim = json == null ? 0 : integer(json, "wallpaper_dim", 0, 0, 90);
+         int dockOpacity = json == null ? 100 : integer(json, "dock_opacity", 100, 30, 100);
+         dockOpacity = chosenDockOpacity(choices.getInt(DOCK_OPACITY_KEY, -1), dockOpacity);
+@@ -678,7 +692,11 @@ final class Config {
+         Festival festival = json == null ? Festival.NONE : Festival.parse(string(json, "festival", ""),
+                 string(json, "festival_until", ""), string(json, "greeting", ""), string(json, "accent_color", ""));
+ 
+-        return new Config(dock, fillDock, hidden, libraryApps, liveTv, liveTvAction, liveTvInputId, packageMap(launchActions), packageMap(appLabels),
++        int blurDim = json == null ? DEFAULT_BLUR_DIM : integer(json, BLUR_DIM_KEY, DEFAULT_BLUR_DIM, 0, 90);
++        blurDim = chosenBlurDim(choices.getInt(BLUR_DIM_KEY, -1), blurDim);
++        boolean tileIcons = choices.getBoolean(TILE_ICONS_KEY, json != null && bool(json, TILE_ICONS_KEY, false));
++
++        Config made = new Config(dock, fillDock, hidden, libraryApps, liveTv, liveTvAction, liveTvInputId, packageMap(launchActions), packageMap(appLabels),
+                 packageMap(appBanners), panelService,
+                 panelAction, panelExtra, coocaaSources, inputAction, inputUriScheme,
+                 Math.max(1, columns), Math.max(0, rowsBelow), animations, advancedEffects,
+@@ -690,6 +708,25 @@ final class Config {
+                 hiddenInputs, extraClocks, showSearch, showMemory, showLive, showShows, liveChannels, memoryProtect, searchProvider, searchRegion, searchKeyboard, searchExtras, keyApps, youtubePackage, autoTrim, autoTrimBelowMb, recentApps, searchMax, myServices, skyLatitude, skyLongitude, themeStyle, safe, memoryAdb,
+                 homeStyle, showWeather && styleE, weatherLatitude, weatherLongitude, weatherPlace,
+                 "f".equalsIgnoreCase(weatherUnits == null ? "" : weatherUnits.trim()) ? "f" : "c");
++        made.blurDim = blurDim;
++        made.tileIcons = tileIcons;
++        return made;
++    }
++
++    /** Style E's tiles per row: the Display page's 4, 5 or 6 (a 7 from Launcher settings becomes 6), else 5. */
++    static int styleEColumns(int chosen) {
++        if (chosen < 4) return 5;
++        return Math.min(6, chosen);
++    }
++
++    /** The Display page's minutes between photos (1 to 1440), or the theme's when none is saved. */
++    static int chosenRotation(int chosen, int theme) {
++        return chosen >= 1 && chosen <= 1440 ? chosen : theme;
++    }
++
++    /** The Display page's background darkness (0 to 90 percent), or the theme's when none is saved. */
++    static int chosenBlurDim(int chosen, int theme) {
++        return chosen >= 0 && chosen <= 90 ? chosen : theme;
+     }
+ 
+     /**
+@@ -733,12 +770,13 @@ final class Config {
+             SharedPreferences.Editor editor = choices.edit();
+             if (!"absent".equals(token)) editor.remove("columns").remove("animations")
+                     .remove("advanced_effects").remove(ROWS_BELOW_DOCK_KEY).remove(WALLPAPER_CHOICE_KEY)
+-                    .remove(DOCK_OPACITY_KEY);
++                    .remove(DOCK_OPACITY_KEY).remove(ROTATION_KEY).remove(BLUR_DIM_KEY).remove(TILE_ICONS_KEY);
+             editor.putString(THEME_SIGNATURE_KEY, signature).commit();
+             if (!"absent".equals(token)) WatchdogApp.clear(ctx);
+         } else if (!seen.equals(signature)) {
+             choices.edit().remove("columns").remove("animations").remove("advanced_effects")
+                     .remove(ROWS_BELOW_DOCK_KEY).remove(WALLPAPER_CHOICE_KEY).remove(DOCK_OPACITY_KEY)
++                    .remove(ROTATION_KEY).remove(BLUR_DIM_KEY).remove(TILE_ICONS_KEY)
+                     .putString(THEME_SIGNATURE_KEY, signature).commit();
+             WatchdogApp.clear(ctx);
+         }
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/DisplayActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/DisplayActivity.java
+new file mode 100644
+index 0000000..504d30d
+--- /dev/null
++++ b/launcher/app/src/main/java/com/gathin/tvhome/DisplayActivity.java
+@@ -0,0 +1,132 @@
++package com.gathin.tvhome;
++
++import android.app.Activity;
++import android.content.Intent;
++import android.content.SharedPreferences;
++import android.os.Bundle;
++import android.widget.TextView;
++import android.widget.Toast;
++
++import java.io.File;
++import java.util.Random;
++
++/**
++ * Style E's Display tile: tiles per row, how often the photo changes, the next photo now, how dark the All apps
++ * background is, and logo or icon tiles. Each choice is saved with the Launcher settings choices (Config reads them
++ * over the theme) and Home rebuilds with it as soon as it is back on screen.
++ */
++public final class DisplayActivity extends Activity {
++    static final int[] COLUMNS = {4, 5, 6};
++    static final int[] MINUTES = {5, 10, 20, 30, 60};
++    static final int[] DARKNESS = {30, 45, 60, 75};
++
++    private SharedPreferences choices;
++    private final TextView[] columnViews = new TextView[COLUMNS.length];
++    private final TextView[] minuteViews = new TextView[MINUTES.length];
++    private final TextView[] darkViews = new TextView[DARKNESS.length];
++    private TextView logoView, iconView;
++    private int columns, minutes, darkness;
++    private boolean icons;
++
++    @Override
++    protected void onCreate(Bundle state) {
++        super.onCreate(state);
++        Config config = Config.load(this);
++        Appearance.apply(this, config);
++        setContentView(R.layout.activity_display);
++        choices = getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE);
++        columns = config.columns;
++        minutes = config.wallpaperRotationMinutes;
++        darkness = config.blurDim;
++        icons = config.tileIcons;
++
++        int[] columnIds = {R.id.displayColumns4, R.id.displayColumns5, R.id.displayColumns6};
++        for (int i = 0; i < COLUMNS.length; i++) {
++            final int value = COLUMNS[i];
++            columnViews[i] = findViewById(columnIds[i]);
++            columnViews[i].setOnClickListener(v -> {
++                if (columns == value) return;
++                columns = value;
++                save(choices.edit().putInt("columns", value));
++            });
++        }
++        int[] minuteIds = {R.id.displayEvery5, R.id.displayEvery10, R.id.displayEvery20, R.id.displayEvery30, R.id.displayEvery60};
++        for (int i = 0; i < MINUTES.length; i++) {
++            final int value = MINUTES[i];
++            minuteViews[i] = findViewById(minuteIds[i]);
++            minuteViews[i].setOnClickListener(v -> {
++                if (minutes == value) return;
++                minutes = value;
++                save(choices.edit().putInt(Config.ROTATION_KEY, value));
++            });
++        }
++        int[] darkIds = {R.id.displayDark30, R.id.displayDark45, R.id.displayDark60, R.id.displayDark75};
++        for (int i = 0; i < DARKNESS.length; i++) {
++            final int value = DARKNESS[i];
++            darkViews[i] = findViewById(darkIds[i]);
++            darkViews[i].setOnClickListener(v -> {
++                if (darkness == value) return;
++                darkness = value;
++                save(choices.edit().putInt(Config.BLUR_DIM_KEY, value));
++            });
++        }
++        logoView = findViewById(R.id.displayTilesLogo);
++        iconView = findViewById(R.id.displayTilesIcon);
++        logoView.setOnClickListener(v -> setIcons(false));
++        iconView.setOnClickListener(v -> setIcons(true));
++        findViewById(R.id.displayNextPhoto).setOnClickListener(v -> nextPhoto(config));
++        findViewById(R.id.displayMore).setOnClickListener(v ->
++                startActivity(new Intent(this, LauncherSettingsActivity.class)));
++        refresh();
++        columnViews[Math.max(0, indexOf(COLUMNS, columns))].requestFocus();
++    }
++
++    private void setIcons(boolean value) {
++        if (icons == value) return;
++        icons = value;
++        save(choices.edit().putBoolean(Config.TILE_ICONS_KEY, value));
++    }
++
++    /**
++     * Picks the next photo the way the rotation would and marks it as the one on screen, then goes back to Home,
++     * which rebuilds (the change count moved) and opens with it. The interval starts again from now.
++     */
++    private void nextPhoto(Config config) {
++        SharedPreferences rotation = getSharedPreferences("wallpaper_rotation", MODE_PRIVATE);
++        File next = config.wallpapers.size() < 2 ? null : WallpaperRotation.pick(config.wallpapers,
++                rotation.getString("image", ""), config.wallpaperOrder, new Random());
++        if (next == null) {
++            Toast.makeText(this, R.string.display_no_photos, Toast.LENGTH_LONG).show();
++            return;
++        }
++        rotation.edit().putString("image", next.getName()).putLong("changed", System.currentTimeMillis()).commit();
++        bumpRevision();
++        finish();
++    }
++
++    private void save(SharedPreferences.Editor edit) {
++        edit.apply();
++        bumpRevision();
++        refresh();
++    }
++
++    /** Home rebuilds when it next resumes because the change count moved (as with Launcher settings). */
++    private void bumpRevision() {
++        setResult(RESULT_OK);
++        choices.edit().putLong(Config.SETTINGS_REVISION_KEY,
++                choices.getLong(Config.SETTINGS_REVISION_KEY, 0) + 1).commit();
++    }
++
++    private void refresh() {
++        for (int i = 0; i < COLUMNS.length; i++) columnViews[i].setSelected(columns == COLUMNS[i]);
++        for (int i = 0; i < MINUTES.length; i++) minuteViews[i].setSelected(minutes == MINUTES[i]);
++        for (int i = 0; i < DARKNESS.length; i++) darkViews[i].setSelected(darkness == DARKNESS[i]);
++        logoView.setSelected(!icons);
++        iconView.setSelected(icons);
++    }
++
++    static int indexOf(int[] values, int value) {
++        for (int i = 0; i < values.length; i++) if (values[i] == value) return i;
++        return -1;
++    }
++}
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/HeroArt.java b/launcher/app/src/main/java/com/gathin/tvhome/HeroArt.java
+index 60a9810..0a5e94d 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/HeroArt.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/HeroArt.java
+@@ -52,11 +52,12 @@ final class HeroArt {
+     }
+ 
+     /**
+-     * Style E's scrolled page: the wallpaper reduced to 96×54, blurred and darkened to 55%, for an ImageView to
++     * Style E's scrolled page: the wallpaper reduced to 96×54, blurred and darkened to {@code keep} percent of its
++     * brightness, for an ImageView to
+      * stretch over the screen like the shelf's artwork. Called once per picture on the decoding thread; null if
+      * there is no memory for it (the page then only dims).
+      */
+-    static Bitmap soften(Bitmap picture) {
++    static Bitmap soften(Bitmap picture, int keep) {
+         try {
+             int w = 96, h = 54;
+             Bitmap half = Bitmap.createScaledBitmap(picture, w * 4, h * 4, true);
+@@ -72,7 +73,7 @@ final class HeroArt {
+             }
+             for (int i = 0; i < px.length; i++) {
+                 int p = px[i];
+-                px[i] = Color.rgb(Color.red(p) * 55 / 100, Color.green(p) * 55 / 100, Color.blue(p) * 55 / 100);
++                px[i] = Color.rgb(Color.red(p) * keep / 100, Color.green(p) * keep / 100, Color.blue(p) * keep / 100);
+             }
+             Bitmap out = Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888);
+             small.recycle();
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/LauncherSettingsActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/LauncherSettingsActivity.java
+index c60d799..a60b853 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/LauncherSettingsActivity.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/LauncherSettingsActivity.java
+@@ -124,7 +124,8 @@ public final class LauncherSettingsActivity extends Activity {
+             if (!hasOnTvChoices()) return;
+             choices.edit().remove("columns").remove(Config.ROWS_BELOW_DOCK_KEY).remove("animations")
+                     .remove("advanced_effects").remove(Config.WALLPAPER_CHOICE_KEY)
+-                    .remove(Config.DOCK_OPACITY_KEY).commit();
++                    .remove(Config.DOCK_OPACITY_KEY).remove(Config.ROTATION_KEY).remove(Config.BLUR_DIM_KEY)
++                    .remove(Config.TILE_ICONS_KEY).commit();
+             Config current = Config.load(this);
+             columns = current.columns;
+             rowsBelowDock = current.rowsBelowDock;
+@@ -239,7 +240,9 @@ public final class LauncherSettingsActivity extends Activity {
+     private boolean hasOnTvChoices() {
+         return choices.contains("columns") || choices.contains(Config.ROWS_BELOW_DOCK_KEY)
+                 || choices.contains("animations") || choices.contains("advanced_effects")
+-                || choices.contains(Config.WALLPAPER_CHOICE_KEY) || choices.contains(Config.DOCK_OPACITY_KEY);
++                || choices.contains(Config.WALLPAPER_CHOICE_KEY) || choices.contains(Config.DOCK_OPACITY_KEY)
++                || choices.contains(Config.ROTATION_KEY) || choices.contains(Config.BLUR_DIM_KEY)
++                || choices.contains(Config.TILE_ICONS_KEY);
+     }
+ 
+     private void open(Intent intent) {
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
+index 54e154a..8c66574 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
+@@ -3088,11 +3088,16 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+                 if (!longPress) showInputs();
+                 break;
+             case AppAdapter.SYSTEM_MEMORY:
+-                if (!longPress) startActivity(new Intent(this, MemoryActivity.class));
++                // A press frees memory at once; holding opens the list to close apps one by one.
++                if (longPress) startActivity(new Intent(this, MemoryActivity.class));
++                else freeMemoryNow();
+                 break;
+             case AppAdapter.SYSTEM_BLUETOOTH:
+                 if (!longPress) openBluetoothSettings();
+                 break;
++            case AppAdapter.SYSTEM_DISPLAY:
++                if (!longPress) startActivity(new Intent(this, DisplayActivity.class));
++                break;
+             case AppAdapter.SYSTEM_SETTINGS:
+                 if (longPress) settings.performLongClick();
+                 else settings.performClick();
+@@ -3102,6 +3107,32 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+         }
+     }
+ 
++    /** A Memory tile press is running; a second press waits for it. */
++    private boolean freeingMemory;
++
++    /** Style E's Memory tile: close the other apps now (MemoryTrim.freeNow) and say how much came back. */
++    private void freeMemoryNow() {
++        if (freeingMemory) return;
++        freeingMemory = true;
++        Config cfg = Config.load(this);
++        boolean prompt = cfg.memoryAdb && !LocalAdb.authorized(this);
++        Toast.makeText(this, prompt ? R.string.memory_adb_waiting : R.string.memory_freeing,
++                prompt ? Toast.LENGTH_LONG : Toast.LENGTH_SHORT).show();
++        MemoryTrim.freeNow(this, cfg, handler, (result, freedMb) -> {
++            freeingMemory = false;
++            if (isDestroyed()) return;
++            if (result != AdbClient.Result.OK) {
++                int message = result == AdbClient.Result.ADB_OFF ? R.string.memory_adb_off
++                        : result == AdbClient.Result.NOT_ALLOWED ? R.string.memory_adb_allow : R.string.memory_adb_failed;
++                Toast.makeText(this, message, Toast.LENGTH_LONG).show();
++            } else {
++                Toast.makeText(this, freedMb > 20 ? getString(R.string.memory_freed, (int) freedMb)
++                        : getString(R.string.memory_already_free), Toast.LENGTH_LONG).show();
++            }
++            if (adapter != null) refreshMemoryTile();
++        });
++    }
++
+     private void openBluetoothSettings() {
+         Intent bluetooth = new Intent(Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+         try {
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/MemoryTrim.java b/launcher/app/src/main/java/com/gathin/tvhome/MemoryTrim.java
+index f58ff3f..d174603 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/MemoryTrim.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/MemoryTrim.java
+@@ -72,12 +72,8 @@ final class MemoryTrim {
+             }
+         }
+         if (latest != null) keep.add(latest);
+-        List<String> targets = new ArrayList<>();
+-        Intent probe = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
+-        for (ResolveInfo ri : ctx.getPackageManager().queryIntentActivities(probe, 0)) {
+-            String pkg = ri.activityInfo.packageName;
+-            if (!keep.contains(pkg)) targets.add(pkg);
+-        }
++        keep.addAll(systemRoles(ctx));
++        List<String> targets = targets(ctx, keep);
+         // Through the TV's adb only when the TV has already accepted the key: a run nobody started must never show a prompt.
+         boolean viaAdb = cfg.memoryAdb && LocalAdb.authorized(ctx)
+                 && LocalAdb.forceStop(ctx, targets, false) == AdbClient.Result.OK;
+@@ -94,6 +90,83 @@ final class MemoryTrim {
+         Log.i(TAG, (viaAdb ? "adb stopped " : "asked to close ") + closed + " apps, kept " + keep.size() + ", free memory " + before + " -> " + availMb(am) + " MB");
+     }
+ 
++    /** The Memory tile's answer: what happened and how many MB came back. */
++    interface FreeListener {
++        void freed(AdbClient.Result result, long freedMb);
++    }
++
++    /**
++     * Style E's Memory tile, pressed: close every app now, keeping only this one, memory_protect and anything playing.
++     * Unlike auto-trim it runs whatever the free memory, keeps no "app just left", needs no usage access, and may show
++     * the TV's "Allow USB debugging?" prompt the first time (memory_adb). {@code done} runs on {@code ui}.
++     */
++    static void freeNow(Context ctx, Config cfg, android.os.Handler ui, FreeListener done) {
++        final Context app = ctx.getApplicationContext();
++        ActivityManager am = (ActivityManager) app.getSystemService(Context.ACTIVITY_SERVICE);
++        new Thread(() -> {
++            long before = availMb(am);
++            Set<String> keep = new HashSet<>(cfg.memoryProtect);
++            keep.add(app.getPackageName());
++            keep.addAll(playing(app));
++            keep.addAll(systemRoles(app));
++            List<String> targets = targets(app, keep);
++            AdbClient.Result result = AdbClient.Result.OK;
++            if (cfg.memoryAdb) {
++                result = LocalAdb.forceStop(app, targets, true);
++            } else {
++                for (String pkg : targets) am.killBackgroundProcesses(pkg);
++            }
++            if (result == AdbClient.Result.OK) {
++                try {
++                    Thread.sleep(2500);   // give the system a moment to tear the processes down
++                } catch (InterruptedException e) {
++                    return;
++                }
++            }
++            long freed = Math.max(0, availMb(am) - before);
++            Log.i(TAG, "tile: " + (cfg.memoryAdb ? "adb " : "asked ") + targets.size() + " apps, " + result + ", freed " + freed + " MB");
++            AdbClient.Result outcome = result;
++            ui.post(() -> done.freed(outcome, freed));
++        }, "TvHome.FreeNow").start();
++    }
++
++    /** Every app with a TV launcher entry, minus {@code keep}. */
++    private static List<String> targets(Context ctx, Set<String> keep) {
++        List<String> targets = new ArrayList<>();
++        Intent probe = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
++        for (ResolveInfo ri : ctx.getPackageManager().queryIntentActivities(probe, 0)) {
++            String pkg = ri.activityInfo.packageName;
++            if (!keep.contains(pkg) && !targets.contains(pkg)) targets.add(pkg);
++        }
++        return targets;
++    }
++
++    /**
++     * Apps the TV is using in the background on purpose: accessibility services (key remappers, this launcher's own),
++     * the keyboard and the screensaver. Force-stopping one would switch it off until it is turned on again.
++     */
++    private static Set<String> systemRoles(Context ctx) {
++        Set<String> out = new HashSet<>();
++        android.content.ContentResolver cr = ctx.getContentResolver();
++        for (String key : new String[]{android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
++                android.provider.Settings.Secure.DEFAULT_INPUT_METHOD, "screensaver_components"}) {
++            out.addAll(packagesIn(android.provider.Settings.Secure.getString(cr, key)));
++        }
++        return out;
++    }
++
++    /** The packages in a setting such as "com.a/.Service:com.b/com.b.Other" (components split by ':' or ','). */
++    static Set<String> packagesIn(String components) {
++        Set<String> out = new HashSet<>();
++        if (components == null) return out;
++        for (String part : components.split("[:,]")) {
++            int slash = part.indexOf('/');
++            String pkg = (slash < 0 ? part : part.substring(0, slash)).trim();
++            if (!pkg.isEmpty()) out.add(pkg);
++        }
++        return out;
++    }
++
+     /** Apps with a playing media session. Needs the notification listener; without it nothing is known. */
+     private static Set<String> playing(Context ctx) {
+         Set<String> out = new HashSet<>();
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/WallpaperPlayer.java b/launcher/app/src/main/java/com/gathin/tvhome/WallpaperPlayer.java
+index 8667306..f075044 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/WallpaperPlayer.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/WallpaperPlayer.java
+@@ -51,6 +51,8 @@ final class WallpaperPlayer {
+     private final int height;
+     /** wallpaper_dim as an ARGB black, painted into each picture once instead of a full-screen shade view. */
+     private final int dimColor;
++    /** Style E: config blur_dim, how much the blurred copy is darkened (percent). */
++    private final int blurDim;
+     /** The picture on screen, released once the next one has been drawn. */
+     private Bitmap current;
+     private boolean active;
+@@ -74,6 +76,7 @@ final class WallpaperPlayer {
+         bitmapConfig = config.wallpaperTrueColor ? Bitmap.Config.ARGB_8888 : Bitmap.Config.RGB_565;
+         // The dim is painted into the picture (decode), so no full-screen shade layer is drawn on every frame.
+         dimColor = config.wallpaperDim > 0 ? (config.wallpaperDim * 255 / 100) << 24 : 0;
++        blurDim = config.blurDim;
+         order = config.wallpaperOrder;
+         preferences = context.getSharedPreferences("wallpaper_rotation", Context.MODE_PRIVATE);
+         moods = config.wallpaperMoods;
+@@ -310,7 +313,7 @@ final class WallpaperPlayer {
+             Bitmap decoded = BitmapFactory.decodeFile(file.getPath(), options);
+             if (decoded == null) return null;
+             if (dimColor != 0) new Canvas(decoded).drawColor(dimColor);
+-            Bitmap blurred = soft != null ? HeroArt.soften(decoded) : null;
++            Bitmap blurred = soft != null ? HeroArt.soften(decoded, 100 - blurDim) : null;
+             // One copy in GPU memory instead of a software bitmap plus its texture; the decode stays off the UI
+             // thread for rotations, and Home's return no longer uploads 4-8 MB to the GPU.
+             Bitmap gpu = decoded.copy(Bitmap.Config.HARDWARE, false);
+diff --git a/launcher/app/src/main/res/drawable/ic_display.xml b/launcher/app/src/main/res/drawable/ic_display.xml
+new file mode 100644
+index 0000000..cb230ac
+--- /dev/null
++++ b/launcher/app/src/main/res/drawable/ic_display.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp" android:height="24dp"
++    android:viewportWidth="24" android:viewportHeight="24">
++    <path android:fillColor="?attr/icon_tint" android:pathData="M21,3H3C1.9,3 1,3.9 1,5v12c0,1.1 0.9,2 2,2h5v2h8v-2h5c1.1,0 1.99,-0.9 1.99,-2L23,5C23,3.9 22.1,3 21,3zM21,17H3V5h18V17z" />
++</vector>
+diff --git a/launcher/app/src/main/res/layout/activity_display.xml b/launcher/app/src/main/res/layout/activity_display.xml
+new file mode 100644
+index 0000000..99f18c1
+--- /dev/null
++++ b/launcher/app/src/main/res/layout/activity_display.xml
+@@ -0,0 +1,114 @@
++<?xml version="1.0" encoding="utf-8"?>
++<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
++    android:layout_width="match_parent"
++    android:layout_height="match_parent"
++    android:background="?attr/settings_bg"
++    android:fillViewport="true">
++
++    <LinearLayout
++        android:layout_width="match_parent"
++        android:layout_height="wrap_content"
++        android:orientation="vertical"
++        android:paddingStart="72dp"
++        android:paddingEnd="72dp"
++        android:paddingTop="38dp"
++        android:paddingBottom="38dp">
++
++        <TextView
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:text="@string/display"
++            android:textColor="?attr/text_primary"
++            android:textSize="34sp" />
++
++        <TextView
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:layout_marginTop="28dp"
++            android:text="@string/columns_label"
++            android:textColor="?attr/text_primary"
++            android:textSize="20sp" />
++
++        <LinearLayout
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:layout_marginTop="10dp"
++            android:orientation="horizontal">
++
++            <TextView android:id="@+id/displayColumns4" style="@style/SettingsColumnChoice" android:text="4" />
++            <TextView android:id="@+id/displayColumns5" style="@style/SettingsColumnChoice" android:text="5" />
++            <TextView android:id="@+id/displayColumns6" style="@style/SettingsColumnChoice" android:text="6" />
++        </LinearLayout>
++
++        <TextView
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:layout_marginTop="18dp"
++            android:text="@string/display_rotation_label"
++            android:textColor="?attr/text_primary"
++            android:textSize="20sp" />
++
++        <LinearLayout
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:layout_marginTop="10dp"
++            android:orientation="horizontal">
++
++            <TextView android:id="@+id/displayEvery5" style="@style/SettingsColumnChoice" android:text="@string/display_minutes_5" />
++            <TextView android:id="@+id/displayEvery10" style="@style/SettingsColumnChoice" android:text="@string/display_minutes_10" />
++            <TextView android:id="@+id/displayEvery20" style="@style/SettingsColumnChoice" android:text="@string/display_minutes_20" />
++            <TextView android:id="@+id/displayEvery30" style="@style/SettingsColumnChoice" android:text="@string/display_minutes_30" />
++            <TextView android:id="@+id/displayEvery60" style="@style/SettingsColumnChoice" android:text="@string/display_minutes_60" />
++        </LinearLayout>
++
++        <TextView
++            android:id="@+id/displayNextPhoto"
++            style="@style/SettingsRow"
++            android:layout_marginTop="18dp"
++            android:text="@string/display_next_photo" />
++
++        <TextView
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:layout_marginTop="18dp"
++            android:text="@string/display_darkness_label"
++            android:textColor="?attr/text_primary"
++            android:textSize="20sp" />
++
++        <LinearLayout
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:layout_marginTop="10dp"
++            android:orientation="horizontal">
++
++            <TextView android:id="@+id/displayDark30" style="@style/SettingsColumnChoice" android:text="@string/display_dark_light" />
++            <TextView android:id="@+id/displayDark45" style="@style/SettingsColumnChoice" android:text="@string/display_dark_medium" />
++            <TextView android:id="@+id/displayDark60" style="@style/SettingsColumnChoice" android:text="@string/display_dark_dark" />
++            <TextView android:id="@+id/displayDark75" style="@style/SettingsColumnChoice" android:text="@string/display_dark_darker" />
++        </LinearLayout>
++
++        <TextView
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:layout_marginTop="18dp"
++            android:text="@string/display_tiles_label"
++            android:textColor="?attr/text_primary"
++            android:textSize="20sp" />
++
++        <LinearLayout
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:layout_marginTop="10dp"
++            android:orientation="horizontal">
++
++            <TextView android:id="@+id/displayTilesLogo" style="@style/SettingsColumnChoice" android:text="@string/display_tiles_logo" />
++            <TextView android:id="@+id/displayTilesIcon" style="@style/SettingsColumnChoice" android:text="@string/display_tiles_icon" />
++        </LinearLayout>
++
++        <TextView
++            android:id="@+id/displayMore"
++            style="@style/SettingsRow"
++            android:layout_marginTop="28dp"
++            android:text="@string/launcher_settings" />
++    </LinearLayout>
++</ScrollView>
+diff --git a/launcher/app/src/main/res/values/strings.xml b/launcher/app/src/main/res/values/strings.xml
+index f02197d..92d7481 100644
+--- a/launcher/app/src/main/res/values/strings.xml
++++ b/launcher/app/src/main/res/values/strings.xml
+@@ -228,4 +228,25 @@
+     <string name="bluetooth">Bluetooth</string>
+     <!-- Under Memory in the last row; %1$s is the free RAM, e.g. "1.2 GB". -->
+     <string name="style_e_memory_free">%1$s free</string>
++    <!-- Memory tile, pressed: closing the other apps now. -->
++    <string name="memory_freeing">Closing apps…</string>
++    <string name="memory_already_free">Nothing more to free: the apps were already closed.</string>
++    <!-- Style E's Display tile and its page (DisplayActivity). -->
++    <string name="display">Display</string>
++    <string name="display_rotation_label">Change photo every</string>
++    <string name="display_minutes_5">5 min</string>
++    <string name="display_minutes_10">10 min</string>
++    <string name="display_minutes_20">20 min</string>
++    <string name="display_minutes_30">30 min</string>
++    <string name="display_minutes_60">1 hour</string>
++    <string name="display_next_photo">Next photo</string>
++    <string name="display_no_photos">There is only one photo, so there is no next one.</string>
++    <string name="display_darkness_label">All apps background</string>
++    <string name="display_dark_light">Light</string>
++    <string name="display_dark_medium">Medium</string>
++    <string name="display_dark_dark">Dark</string>
++    <string name="display_dark_darker">Darker</string>
++    <string name="display_tiles_label">App tiles</string>
++    <string name="display_tiles_logo">Logo and name</string>
++    <string name="display_tiles_icon">Icon only</string>
+ </resources>
+diff --git a/launcher/app/src/test/java/com/gathin/tvhome/DisplayChoicesTest.java b/launcher/app/src/test/java/com/gathin/tvhome/DisplayChoicesTest.java
+new file mode 100644
+index 0000000..172d8d2
+--- /dev/null
++++ b/launcher/app/src/test/java/com/gathin/tvhome/DisplayChoicesTest.java
+@@ -0,0 +1,38 @@
++package com.gathin.tvhome;
++
++import static org.junit.Assert.assertEquals;
++
++import org.junit.Test;
++
++public class DisplayChoicesTest {
++    @Test
++    public void styleEKeepsFiveTilesPerRowUnlessFourToSixIsChosen() {
++        assertEquals(5, Config.styleEColumns(0));
++        assertEquals(4, Config.styleEColumns(4));
++        assertEquals(6, Config.styleEColumns(6));
++        assertEquals(6, Config.styleEColumns(7));    // the old Launcher settings choice
++    }
++
++    @Test
++    public void photoIntervalFallsBackToTheThemeWhenNotChosen() {
++        assertEquals(20, Config.chosenRotation(0, 20));
++        assertEquals(5, Config.chosenRotation(5, 20));
++        assertEquals(20, Config.chosenRotation(5000, 20));
++    }
++
++    @Test
++    public void backgroundDarknessFallsBackToTheThemeWhenNotChosen() {
++        assertEquals(45, Config.chosenBlurDim(-1, 45));
++        assertEquals(0, Config.chosenBlurDim(0, 45));
++        assertEquals(75, Config.chosenBlurDim(75, 45));
++        assertEquals(45, Config.chosenBlurDim(95, 45));
++    }
++
++    @Test
++    public void readsThePackagesOutOfASystemComponentSetting() {
++        assertEquals(new java.util.HashSet<>(java.util.Arrays.asList("com.a", "com.b")),
++                MemoryTrim.packagesIn("com.a/.Svc:com.b/com.b.Other,com.a/.Two"));
++        assertEquals(java.util.Collections.singleton("com.ime"), MemoryTrim.packagesIn("com.ime/.Keyboard"));
++        assertEquals(0, MemoryTrim.packagesIn(null).size());
++    }
++}
