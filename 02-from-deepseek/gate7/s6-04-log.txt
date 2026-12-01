@@ -1,0 +1,5 @@
+--------- beginning of system
+--------- beginning of main
+03-19 00:49:56.045  1679  1679 I HomeKeyService: redirect-only stock=com.google.android.apps.tv.launcherx activities=[com.google.android.apps.tv.launcherx.home.HomeActivity, com.google.android.apps.tv.launcherx.home.VanillaModeHomeActivity]
+03-19 00:49:59.607  1679  1679 I HomeKeyService: redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity
+12-01 11:05:43.407  1679  1679 I HomeKeyService: redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity
