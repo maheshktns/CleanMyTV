@@ -1,0 +1,3 @@
+        TOTAL   100584    73192    12004      200   100584    42789    36999     5789
+            Graphics:    34408                          34408
+           TOTAL PSS:   100584            TOTAL RSS:   204288       TOTAL SWAP PSS:      200

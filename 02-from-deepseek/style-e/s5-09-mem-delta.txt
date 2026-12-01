@@ -1,0 +1,9 @@
+Memory comparison (TOTAL PSS, kB)
+before (s1-05): 42847
+after  (s5-08): 100584
+delta: 57737 kB = 56.4 MiB
+HANDOFF expectation: no more than about 30 MB above s1-05.
+RESULT: ABOVE expectation (roughly double). Visuals otherwise match.
+Graphics before/after:
+            Graphics:    12228                          12228
+            Graphics:    34408                          34408
