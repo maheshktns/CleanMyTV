@@ -1,0 +1,4 @@
+=== display-memory status ===
+Display-memory Steps 0-4 completed (Step 0 shas OK, patch applied+build exit 0, new APK 8bb4891f51c5f1e7eb6eaf55f8e0d80cf6ea356b78f76494871f0b420004331d 418636 bytes installed, config memory_adb=true + tvcenter protect, a11y bound). Step 5 (owner tests) started but PAUSED before owner reported tests 1-2; no further tests run.
+    versionName=2.6
+    lastUpdateTime=2026-12-01 19:27:39

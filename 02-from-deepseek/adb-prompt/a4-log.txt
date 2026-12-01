@@ -1,0 +1,60 @@
+12-01 19:44:42.861   500   500 I adbd    : host-18: already offline
+12-01 19:44:42.861   500   500 I adbd    : Calling send_auth_request...
+12-01 19:44:42.946   500   500 I adbd    : adbd_auth: loading keys from /data/misc/adb/adb_keys
+12-01 19:44:42.948   500   500 I adbd    : adb client authorized
+12-01 19:44:43.206   500  4419 I adbd    : host-18: read failed: Success
+12-01 19:44:43.206   500  4419 I adbd    : host-18: connection terminated: read failed
+12-01 19:44:43.206   500   500 I adbd    : host-18: offline
+12-01 19:44:43.206   500   500 I adbd    : destroying transport host-18
+12-01 19:44:43.207   500   500 I adbd    : BlockingConnectionAdapter(host-18): stopping
+12-01 19:44:43.207   500   500 I adbd    : BlockingConnectionAdapter(host-18): stopped
+12-01 19:44:43.207   500   500 I adbd    : BlockingConnectionAdapter(host-18): destructing
+12-01 19:44:43.207   500   500 I adbd    : BlockingConnectionAdapter(host-18): already stopped
+12-01 19:44:46.339   500  4426 I adbd    : host-24: read thread spawning
+12-01 19:44:46.339   500  4427 I adbd    : host-24: write thread spawning
+12-01 19:44:46.341   500   500 I adbd    : host-24: already offline
+12-01 19:44:46.342   500   500 I adbd    : Calling send_auth_request...
+12-01 19:44:46.430   500   500 I adbd    : adbd_auth: loading keys from /data/misc/adb/adb_keys
+12-01 19:44:46.431   500   500 I adbd    : adb client authorized
+12-01 19:44:46.730   500  4426 I adbd    : host-24: read failed: Success
+12-01 19:44:46.731   500  4426 I adbd    : host-24: connection terminated: read failed
+12-01 19:44:46.731   500   500 I adbd    : host-24: offline
+12-01 19:44:46.731   500   500 I adbd    : destroying transport host-24
+12-01 19:44:46.731   500   500 I adbd    : BlockingConnectionAdapter(host-24): stopping
+12-01 19:44:46.732   500   500 I adbd    : BlockingConnectionAdapter(host-24): stopped
+12-01 19:44:46.732   500   500 I adbd    : BlockingConnectionAdapter(host-24): destructing
+12-01 19:44:46.732   500   500 I adbd    : BlockingConnectionAdapter(host-24): already stopped
+12-01 19:44:49.774   500  4433 I adbd    : host-18: read thread spawning
+12-01 19:44:49.774   500  4434 I adbd    : host-18: write thread spawning
+12-01 19:44:49.777   500   500 I adbd    : host-18: already offline
+12-01 19:44:49.777   500   500 I adbd    : Calling send_auth_request...
+12-01 19:44:49.863   500   500 I adbd    : adbd_auth: loading keys from /data/misc/adb/adb_keys
+12-01 19:44:49.865   500   500 I adbd    : adb client authorized
+12-01 19:44:50.117   500  4433 I adbd    : host-18: read failed: Success
+12-01 19:44:50.117   500  4433 I adbd    : host-18: connection terminated: read failed
+12-01 19:44:50.117   500   500 I adbd    : host-18: offline
+12-01 19:44:50.117   500   500 I adbd    : destroying transport host-18
+12-01 19:44:50.117   500   500 I adbd    : BlockingConnectionAdapter(host-18): stopping
+12-01 19:44:50.117   500   500 I adbd    : BlockingConnectionAdapter(host-18): stopped
+12-01 19:44:50.118   500   500 I adbd    : BlockingConnectionAdapter(host-18): destructing
+12-01 19:44:50.118   500   500 I adbd    : BlockingConnectionAdapter(host-18): already stopped
+12-01 19:44:53.419   500  4440 I adbd    : host-24: read thread spawning
+12-01 19:44:53.419   500  4441 I adbd    : host-24: write thread spawning
+12-01 19:44:53.421   500   500 I adbd    : host-24: already offline
+12-01 19:44:53.421   500   500 I adbd    : Calling send_auth_request...
+12-01 19:44:53.558   500   500 I adbd    : adbd_auth: loading keys from /data/misc/adb/adb_keys
+12-01 19:44:53.560   500   500 I adbd    : adb client authorized
+12-01 19:44:54.156   500  4440 I adbd    : host-24: read failed: Success
+12-01 19:44:54.156   500  4440 I adbd    : host-24: connection terminated: read failed
+12-01 19:44:54.156   500   500 I adbd    : host-24: offline
+12-01 19:44:54.156   500   500 I adbd    : destroying transport host-24
+12-01 19:44:54.156   500   500 I adbd    : BlockingConnectionAdapter(host-24): stopping
+12-01 19:44:54.157   500   500 I adbd    : BlockingConnectionAdapter(host-24): stopped
+12-01 19:44:54.157   500   500 I adbd    : BlockingConnectionAdapter(host-24): destructing
+12-01 19:44:54.157   500   500 I adbd    : BlockingConnectionAdapter(host-24): already stopped
+12-01 19:44:56.899   500  4447 I adbd    : host-18: read thread spawning
+12-01 19:44:56.900   500  4448 I adbd    : host-18: write thread spawning
+12-01 19:44:56.901   500   500 I adbd    : host-18: already offline
+12-01 19:44:56.901   500   500 I adbd    : Calling send_auth_request...
+12-01 19:44:56.991   500   500 I adbd    : adbd_auth: loading keys from /data/misc/adb/adb_keys
+12-01 19:44:56.992   500   500 I adbd    : adb client authorized

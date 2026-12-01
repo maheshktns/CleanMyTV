@@ -1,0 +1,5 @@
+No activities found
+    Wake lock USBDebuggingService realtime
+      Service com.mediatek.backgrounddetection.USBDebuggingService:
+    Wake lock USBDebuggingService realtime
+      Service com.mediatek.backgrounddetection.USBDebuggingService:

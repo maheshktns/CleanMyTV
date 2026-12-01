@@ -1,0 +1,39 @@
+ADB-PROMPT DIAGNOSTIC - OWNER ANSWERS AND FINDINGS
+Date: 2026-12-01, ~19:43-19:47 IST
+
+WHERE I WAS IN HANDOFF-display-memory.md
+- Steps 0-4 completed: Step 0 shas OK; patch applied and build exit 0; new APK
+  8bb4891f51c5f1e7eb6eaf55f8e0d80cf6ea356b78f76494871f0b420004331d (418636 bytes) installed;
+  config memory_adb=true, memory_protect includes com.mediatek.wwtv.tvcenter; a11y HomeKeyService bound.
+- Step 5 (owner tests) PAUSED before tests 1-2 were reported. No further display-memory tests run.
+
+OWNER ANSWERS
+- Step 2 (launcher: hold OK on Memory -> Close all): No "Allow USB debugging?" option/dialog
+  appeared at all. The only thing shown was the toast (owner screenshot):
+  "The TV did not accept the app's key. Press Close all again and choose Allow on the prompt."
+  Memory list on screen (RAM 508 MB free of 1.7 GB; buttons Close selected (3) / Close all).
+- Step 3 (Mac with a brand-new key): No dialog appeared to the owner. The connection timed out
+  after 40.1 s. adbd did request a prompt (see a6-log.txt), but nothing was drawn.
+
+TV FACTS (a1-props.txt, a2-dialog.txt)
+- ro.adb.secure=1; service.adb.tcp.port=5555; persist.adb.tcp.port empty;
+  adb_enabled=1; adb_wifi_enabled=0; Android 11; build SW6H_TG_NF.
+- cmd package query-activities --brief -a android.hardware.usb.action.USB_DEBUGGING -> "No activities found"
+  (same with -c android.intent.category.DEFAULT).
+- No UsbDebugging activity in com.android.systemui, com.android.settings or com.android.tv.settings.
+- MediaTek has "Service com.mediatek.backgrounddetection.USBDebuggingService" / USBDebuggingService wake lock.
+
+KEY LOG EVIDENCE (a6-log.txt)
+- "Calling send_auth_request..."
+- "prompting user to authorize key"
+- "adbd_auth: sending prompt with id 449" (then id 450)
+- "adbd_auth: prompt currently pending, skipping"
+- connection timed out 40 s; no dialog ever appeared.
+- adbd also logs "E adbd: Invalid base64 key" while loading /data/misc/adb/adb_keys, then continues.
+
+CONCLUSION
+This Skyworth/MediaTek firmware never renders the USB debugging authorization dialog: adbd asks for
+the prompt but it stays "pending", and no handler for android.hardware.usb.action.USB_DEBUGGING is
+installed. A new key (the launcher's bundled key) therefore cannot be authorized through the on-screen
+prompt, which is why "Allow USB debugging?" never appears and Close all reports the key was not accepted.
+No fixes attempted; read-only diagnostic.

@@ -1,0 +1,231 @@
+== 19:40:32 ==
+  mCurrentFocus=Window{b46272f u0 com.gathin.tvhome/com.gathin.tvhome.MainActivity}
+  mFocusedApp=ActivityRecord{85df794 u0 com.gathin.tvhome/.MainActivity t13337}
+== 19:40:35 ==
+  mCurrentFocus=Window{b46272f u0 com.gathin.tvhome/com.gathin.tvhome.MainActivity}
+  mFocusedApp=ActivityRecord{85df794 u0 com.gathin.tvhome/.MainActivity t13337}
+== 19:40:39 ==
+  mCurrentFocus=Window{b46272f u0 com.gathin.tvhome/com.gathin.tvhome.MainActivity}
+  mFocusedApp=ActivityRecord{85df794 u0 com.gathin.tvhome/.MainActivity t13337}
+== 19:40:42 ==
+  mCurrentFocus=Window{b46272f u0 com.gathin.tvhome/com.gathin.tvhome.MainActivity}
+  mFocusedApp=ActivityRecord{85df794 u0 com.gathin.tvhome/.MainActivity t13337}
+== 19:40:46 ==
+  mCurrentFocus=Window{b46272f u0 com.gathin.tvhome/com.gathin.tvhome.MainActivity}
+  mFocusedApp=ActivityRecord{85df794 u0 com.gathin.tvhome/.MainActivity t13337}
+== 19:40:49 ==
+  mCurrentFocus=Window{b46272f u0 com.gathin.tvhome/com.gathin.tvhome.MainActivity}
+  mFocusedApp=ActivityRecord{85df794 u0 com.gathin.tvhome/.MainActivity t13337}
+== 19:40:53 ==
+  mCurrentFocus=Window{b46272f u0 com.gathin.tvhome/com.gathin.tvhome.MainActivity}
+  mFocusedApp=ActivityRecord{85df794 u0 com.gathin.tvhome/.MainActivity t13337}
+== 19:40:56 ==
+  mCurrentFocus=Window{d670108 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{bfb2725 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:00 ==
+  mCurrentFocus=Window{d670108 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{bfb2725 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:03 ==
+  mCurrentFocus=Window{d670108 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{bfb2725 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:06 ==
+  mCurrentFocus=Window{d670108 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{bfb2725 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:10 ==
+  mCurrentFocus=Window{d670108 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{bfb2725 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:13 ==
+  mCurrentFocus=Window{b46272f u0 com.gathin.tvhome/com.gathin.tvhome.MainActivity}
+  mFocusedApp=ActivityRecord{85df794 u0 com.gathin.tvhome/.MainActivity t13337}
+== 19:41:17 ==
+  mCurrentFocus=Window{b46272f u0 com.gathin.tvhome/com.gathin.tvhome.MainActivity}
+  mFocusedApp=ActivityRecord{85df794 u0 com.gathin.tvhome/.MainActivity t13337}
+== 19:41:20 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:24 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:27 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:31 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:34 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:37 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:41 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:44 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:48 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:51 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:55 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:41:58 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:02 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:05 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:09 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:12 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:16 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:19 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:22 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:26 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:29 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:33 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:36 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:40 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:43 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:47 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:50 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:54 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:42:57 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:00 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:04 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:07 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:11 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:14 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:18 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:21 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:25 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:28 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:31 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:35 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:38 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:42 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:45 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:49 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:52 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:56 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:43:59 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:44:03 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:44:06 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:44:09 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:44:13 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:44:16 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:44:20 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:44:23 ==
+  mCurrentFocus=Window{608f5c8 u0 com.gathin.tvhome/com.gathin.tvhome.MemoryActivity}
+  mFocusedApp=ActivityRecord{63f00e5 u0 com.gathin.tvhome/.MemoryActivity t13337}
+== 19:44:27 ==
+  mCurrentFocus=Window{5d3b0f2 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity}
+  mFocusedApp=ActivityRecord{c51e1a8 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity t13341}
+== 19:44:30 ==
+  mCurrentFocus=Window{5d3b0f2 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity}
+  mFocusedApp=ActivityRecord{c51e1a8 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity t13341}
+== 19:44:34 ==
+  mCurrentFocus=Window{5d3b0f2 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity}
+  mFocusedApp=ActivityRecord{c51e1a8 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity t13341}
+== 19:44:37 ==
+  mCurrentFocus=Window{5d3b0f2 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity}
+  mFocusedApp=ActivityRecord{c51e1a8 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity t13341}
+== 19:44:41 ==
+  mCurrentFocus=Window{5d3b0f2 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity}
+  mFocusedApp=ActivityRecord{c51e1a8 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity t13341}
+== 19:44:44 ==
+  mCurrentFocus=Window{5d3b0f2 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity}
+  mFocusedApp=ActivityRecord{c51e1a8 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity t13341}
+== 19:44:48 ==
+  mCurrentFocus=Window{5d3b0f2 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity}
+  mFocusedApp=ActivityRecord{c51e1a8 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity t13341}
+== 19:44:51 ==
+  mCurrentFocus=Window{5d3b0f2 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity}
+  mFocusedApp=ActivityRecord{c51e1a8 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity t13341}
+== 19:44:54 ==
+  mCurrentFocus=Window{5d3b0f2 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity}
+  mFocusedApp=ActivityRecord{c51e1a8 u0 com.google.android.apps.tv.dreamx/android.service.dreams.DreamActivity t13341}
