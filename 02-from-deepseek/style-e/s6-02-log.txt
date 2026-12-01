@@ -1,0 +1,25 @@
+--------- beginning of system
+--------- beginning of main
+12-01 13:42:41.450 10854 10854 I HomeKeyService: redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity
+12-01 13:43:45.895  2009  2009 D AndroidRuntime: Shutting down VM
+--------- beginning of crash
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: FATAL EXCEPTION: main
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 2009
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@31662ad
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+12-01 13:43:45.897  2009  2009 E AndroidRuntime: 	... 8 more
+12-01 13:44:53.556 10854 10854 I HomeKeyService: redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity
+12-01 13:44:53.591 10854 10854 I HomeKeyService: redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity

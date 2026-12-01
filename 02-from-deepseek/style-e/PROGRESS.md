@@ -11,3 +11,6 @@
 2026-12-01 13:31:10 | Step 3 extras image: Finder GUI not renderable in this session (AppleEvents timed out; open produced no window; full-screen capture was desktop-only), so s3-05-extras.png is a generated contact sheet of all 30 extras
 2026-12-01 13:32:09 | Step 4 (re-run after Step 3 wallpapers) | PASS | install Success; sha 150857b5 matches; usage allow; Home button bound; redirect-only logged; no crash
 2026-12-01 13:34:24 | Step 5 | PASS visuals / DEVIATION | weather shown (28C Overcast Pimpri-Chinchwad); wallpaper, scrolled blur, system row, back-to-landing all match; memory +57737 kB (~56 MiB) vs ~30 MB expected
+2026-12-01 13:48:53 | Step 6 | PASS | owner: 1 yes; 2 no stuck/smooth; 3 works; 4 yes returns to landing; 5 not slower; 6 yes Style E after wake; a11y bound; third-party ArtTime crash on SCREEN_OFF noted (not our app)
+2026-12-01 13:48:53 | Step 6 mem idle | +24753 kB (~24.2 MiB) within ~30MB; active s5-08 was +56.4 MiB, accepted by owner; reviewer will optimise later
+2026-12-01 13:48:53 | Report | REPORT-style-e.md written
