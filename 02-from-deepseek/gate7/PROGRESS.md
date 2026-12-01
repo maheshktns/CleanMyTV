@@ -7,3 +7,4 @@
 2026-12-01 10:21:19 | Step 5 | WAITING-OWNER | cycle 1/3 (1 min): sleep+wake by remote
 2026-12-01 10:25:49 | Step 5 | cyc1 PASS | pid 818 unchanged, WAKE_REASON_POWER_BUTTON, helper on, Home->gathin; vendor dailyshortcut SCREEN_OFF crash pre-existing (no OledFunction)
 2026-12-01 10:34:06 | Step 5 | cyc2 PASS | pid 818 unchanged, WAKE_REASON_POWER_BUTTON, helper on, Home->gathin; vendor ScreenOnReceiver crash only (0 OledFunction/system FATAL)
+2026-12-01 10:35:50 | Step 5 | WAITING-OWNER | cycle 3/3 (15 min): sleep+wake by remote (NOTE: dailyshortcut noise confirmed)
