@@ -5,3 +5,4 @@
 2026-12-01 13:13:53 | Step 2 | STOP | Temurin JDK 17 downloaded+works; gradle build failed: Android SDK is empty stub (no android.jar/build-tools, empty licenses, no sdkmanager)
 2026-12-01 13:17:27 | Step 2 | PASS | patch f29cc551 applied; JDK17+SDK34 provisioned; 216 tests 0 fail; BUILD SUCCESSFUL; APK sha 150857b5 size 412820
 2026-12-01 13:18:42 | Step 3 | PASS | config written (home_style=e, rotation=20, order=shuffle/dim=10); 0 wallpapers: ambient-glass/nature-calm/aerial/stockholm all absent; scenes exists but was not requested
+2026-12-01 13:20:58 | Step 3 | PASS | owner-approved scenes set pushed: 14 jpgs as scenes-*.jpg, all md5 MATCH; TV wallpapers dir now populated

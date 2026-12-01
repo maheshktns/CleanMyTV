@@ -6,3 +6,36 @@ SKIP stockholm: themes/stockholm/wallpapers does not exist
 NOTE: themes/scenes/wallpapers exists in this repo but was not in the requested set list; not pushed.
 === TV wallpapers dir ===
 ls: /sdcard/Android/data/com.gathin.tvhome/files/wallpapers/: No such file or directory
+=== owner-approved substitute: scenes set (prefix scenes-) ===
+scenes-01-dusk-peaks.jpg
+scenes-02-golden-coast.jpg
+scenes-03-moon-lake.jpg
+scenes-04-aurora.jpg
+scenes-05-dunes.jpg
+scenes-06-above-the-clouds.jpg
+scenes-07-mirror-lake.jpg
+scenes-08-tea-hills.jpg
+scenes-09-alpenglow.jpg
+scenes-10-city-lights.jpg
+scenes-11-balloon-sunrise.jpg
+scenes-12-monsoon.jpg
+scenes-13-lighthouse-coast.jpg
+scenes-14-autumn-valley.jpg
+PUSHED 14 files from scenes
+total 1016
+drwxrwx--x 2 u0_a110 sdcard_rw   4096 2026-12-01 13:20 .
+drwxrwx--x 3 u0_a110 sdcard_rw   4096 2026-12-01 13:20 ..
+-rw-rw---- 1 u0_a110 sdcard_rw  61011 2026-12-01 13:20 scenes-01-dusk-peaks.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw  58894 2026-12-01 13:20 scenes-02-golden-coast.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw  45551 2026-12-01 13:20 scenes-03-moon-lake.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw  61773 2026-12-01 13:20 scenes-04-aurora.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw  53469 2026-12-01 13:20 scenes-05-dunes.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw  62139 2026-12-01 13:20 scenes-06-above-the-clouds.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw  69643 2026-12-01 13:20 scenes-07-mirror-lake.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw  64564 2026-12-01 13:20 scenes-08-tea-hills.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw  59177 2026-12-01 13:20 scenes-09-alpenglow.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 105335 2026-12-01 13:20 scenes-10-city-lights.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw  63816 2026-12-01 13:20 scenes-11-balloon-sunrise.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw  75503 2026-12-01 13:20 scenes-12-monsoon.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw  57409 2026-12-01 13:20 scenes-13-lighthouse-coast.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw  82881 2026-12-01 13:20 scenes-14-autumn-valley.jpg
