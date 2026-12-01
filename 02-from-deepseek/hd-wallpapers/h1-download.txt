@@ -1,0 +1,5 @@
+      40
+ 42M	/Users/maheshkotnis/Documents/Projects/CleanYourTV-baselines/wp-hd
+/Users/maheshkotnis/Documents/Projects/CleanYourTV-baselines/wp-hd/gtv-003.jpg
+  pixelWidth: 1920
+  pixelHeight: 1080

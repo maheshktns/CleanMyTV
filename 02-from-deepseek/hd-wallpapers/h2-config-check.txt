@@ -1,0 +1,3 @@
+  "home_style": "e",
+  "ambient_glow": false,
+  "app_glow": false

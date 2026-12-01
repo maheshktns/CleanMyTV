@@ -1,0 +1,2 @@
+150857b57f47f09e084a9f5e21195fd9454e9fe03068ff8ecd564369932d7edd  launcher/app/build/outputs/apk/release/app-release.apk
+      40 /Users/maheshkotnis/Documents/Projects/CleanMyTV/01-to-deepseek/hd-wallpapers.tsv
