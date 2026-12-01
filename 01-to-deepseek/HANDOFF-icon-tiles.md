@@ -23,7 +23,7 @@ shasum -a 256 "$APK" | tee "$EV/i0-apk-sha.txt"          # STOP unless it starts
 cp "$APK" "$EV/backup-app-release.apk"                    # rollback APK (the one on the TV now)
 git apply --check -R "$X/07-display-memory/display-memory.patch" && echo "display-memory present" | tee "$EV/i0-base.txt"   # STOP if this fails
 P="$X/08-icon-tiles/icon-tiles.patch"
-shasum -a 256 "$P" | tee "$EV/i0-patch-sha.txt"           # STOP unless 3f818c744798805f51f36ef30a908cbd372d0181a5609878559ff534700b00d5
+shasum -a 256 "$P" | tee "$EV/i0-patch-sha.txt"           # STOP unless 6c2de8304f13b7008dc5e57e031be4561683c543f362ef328a774a168f54e487
 ```
 
 ## 1. Apply the patch and build
