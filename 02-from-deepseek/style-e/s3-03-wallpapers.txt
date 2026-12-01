@@ -1,30 +1,130 @@
-=== requested wallpaper sets (prefix set name) ===
-SKIP ambient-glass: themes/ambient-glass/wallpapers does not exist
-SKIP nature-calm: themes/nature-calm/wallpapers does not exist
-SKIP aerial: themes/aerial/wallpapers does not exist
-SKIP stockholm: themes/stockholm/wallpapers does not exist
-NOTE: themes/scenes/wallpapers exists in this repo but was not in the requested set list; not pushed.
-=== TV wallpapers dir ===
-ls: /sdcard/Android/data/com.gathin.tvhome/files/wallpapers/: No such file or directory
-=== owner-approved substitute: scenes set (prefix scenes-) ===
-scenes-01-dusk-peaks.jpg
-scenes-02-golden-coast.jpg
-scenes-03-moon-lake.jpg
-scenes-04-aurora.jpg
-scenes-05-dunes.jpg
-scenes-06-above-the-clouds.jpg
-scenes-07-mirror-lake.jpg
-scenes-08-tea-hills.jpg
-scenes-09-alpenglow.jpg
-scenes-10-city-lights.jpg
-scenes-11-balloon-sunrise.jpg
-scenes-12-monsoon.jpg
-scenes-13-lighthouse-coast.jpg
-scenes-14-autumn-valley.jpg
-PUSHED 14 files from scenes
-total 1016
-drwxrwx--x 2 u0_a110 sdcard_rw   4096 2026-12-01 13:20 .
+SKIP missing set ambient-glass
+SKIP missing set nature-calm
+SKIP missing set aerial
+SKIP missing set stockholm
+chunk 1/9chunk 2/9chunk 3/9chunk 4/9chunk 5/9chunk 6/9chunk 7/9chunk 8/9chunk 9/9
+md5 remote: 06d4642b29e0aae6c5e6d7c56894ced7 local: 06d4642b29e0aae6c5e6d7c56894ced7 MATCH
+OK picsum-10.jpg
+chunk 1/12chunk 2/12chunk 3/12chunk 4/12chunk 5/12chunk 6/12chunk 7/12chunk 8/12chunk 9/12chunk 10/12chunk 11/12chunk 12/12
+md5 remote: ab8e1d97dd8f26acbffa9f16626ca218 local: ab8e1d97dd8f26acbffa9f16626ca218 MATCH
+OK picsum-103.jpg
+chunk 1/12chunk 2/12chunk 3/12chunk 4/12chunk 5/12chunk 6/12chunk 7/12chunk 8/12chunk 9/12chunk 10/12chunk 11/12chunk 12/12
+md5 remote: 289811aa741dd48e8b593bed9fa88b18 local: 289811aa741dd48e8b593bed9fa88b18 MATCH
+OK picsum-110.jpg
+chunk 1/7chunk 2/7chunk 3/7chunk 4/7chunk 5/7chunk 6/7chunk 7/7
+md5 remote: 2f8d23c69dd2b85a9a702a64c39c15f3 local: 2f8d23c69dd2b85a9a702a64c39c15f3 MATCH
+OK picsum-118.jpg
+chunk 1/7chunk 2/7chunk 3/7chunk 4/7chunk 5/7chunk 6/7chunk 7/7
+md5 remote: 88e33926826ebd89959d24848f8e624b local: 88e33926826ebd89959d24848f8e624b MATCH
+OK picsum-124.jpg
+chunk 1/6chunk 2/6chunk 3/6chunk 4/6chunk 5/6chunk 6/6
+md5 remote: f2fa2960d19ca725bde40b411442e105 local: f2fa2960d19ca725bde40b411442e105 MATCH
+OK picsum-129.jpg
+chunk 1/10chunk 2/10chunk 3/10chunk 4/10chunk 5/10chunk 6/10chunk 7/10chunk 8/10chunk 9/10chunk 10/10
+md5 remote: eacc0ec7364a168f1a06b7359560117c local: eacc0ec7364a168f1a06b7359560117c MATCH
+OK picsum-134.jpg
+chunk 1/3chunk 2/3chunk 3/3
+md5 remote: c96b8dca9243824bb221aa6f0f4181cc local: c96b8dca9243824bb221aa6f0f4181cc MATCH
+OK picsum-141.jpg
+chunk 1/8chunk 2/8chunk 3/8chunk 4/8chunk 5/8chunk 6/8chunk 7/8chunk 8/8
+md5 remote: d2ae5d46a3df6683149bb3aeb1aedf98 local: d2ae5d46a3df6683149bb3aeb1aedf98 MATCH
+OK picsum-142.jpg
+chunk 1/18chunk 2/18chunk 3/18chunk 4/18chunk 5/18chunk 6/18chunk 7/18chunk 8/18chunk 9/18chunk 10/18chunk 11/18chunk 12/18chunk 13/18chunk 14/18chunk 15/18chunk 16/18chunk 17/18chunk 18/18
+md5 remote: 641b14624465e56dbdeb08e758c41c17 local: 641b14624465e56dbdeb08e758c41c17 MATCH
+OK picsum-143.jpg
+chunk 1/11chunk 2/11chunk 3/11chunk 4/11chunk 5/11chunk 6/11chunk 7/11chunk 8/11chunk 9/11chunk 10/11chunk 11/11
+md5 remote: 15cf4c9906311716456046252e90e584 local: 15cf4c9906311716456046252e90e584 MATCH
+OK picsum-15.jpg
+chunk 1/4chunk 2/4chunk 3/4chunk 4/4
+md5 remote: 4629f9bf4a8f0d06db6b5bb83ad8d503 local: 4629f9bf4a8f0d06db6b5bb83ad8d503 MATCH
+OK picsum-152.jpg
+chunk 1/8chunk 2/8chunk 3/8chunk 4/8chunk 5/8chunk 6/8chunk 7/8chunk 8/8
+md5 remote: cb21ee4d0f049b582ae6c7c2ab90027c local: cb21ee4d0f049b582ae6c7c2ab90027c MATCH
+OK picsum-16.jpg
+chunk 1/5chunk 2/5chunk 3/5chunk 4/5chunk 5/5
+md5 remote: 17b3862b96808b1bda715f2c763114f2 local: 17b3862b96808b1bda715f2c763114f2 MATCH
+OK picsum-167.jpg
+chunk 1/5chunk 2/5chunk 3/5chunk 4/5chunk 5/5
+md5 remote: 125ece759f5d3040d301138e1499e496 local: 125ece759f5d3040d301138e1499e496 MATCH
+OK picsum-184.jpg
+chunk 1/6chunk 2/6chunk 3/6chunk 4/6chunk 5/6chunk 6/6
+md5 remote: 36c8a048fa581b9d7338be6e0103fd92 local: 36c8a048fa581b9d7338be6e0103fd92 MATCH
+OK picsum-189.jpg
+chunk 1/14chunk 2/14chunk 3/14chunk 4/14chunk 5/14chunk 6/14chunk 7/14chunk 8/14chunk 9/14chunk 10/14chunk 11/14chunk 12/14chunk 13/14chunk 14/14
+md5 remote: c61d4b1a9133c7bcd204c2f16bc74b88 local: c61d4b1a9133c7bcd204c2f16bc74b88 MATCH
+OK picsum-197.jpg
+chunk 1/9chunk 2/9chunk 3/9chunk 4/9chunk 5/9chunk 6/9chunk 7/9chunk 8/9chunk 9/9
+md5 remote: 2d802583fc5301bbd12a12bc0714cf6e local: 2d802583fc5301bbd12a12bc0714cf6e MATCH
+OK picsum-200.jpg
+chunk 1/10chunk 2/10chunk 3/10chunk 4/10chunk 5/10chunk 6/10chunk 7/10chunk 8/10chunk 9/10chunk 10/10
+md5 remote: 183cb24c80b7bc7701a10f583cd88300 local: 183cb24c80b7bc7701a10f583cd88300 MATCH
+OK picsum-214.jpg
+chunk 1/12chunk 2/12chunk 3/12chunk 4/12chunk 5/12chunk 6/12chunk 7/12chunk 8/12chunk 9/12chunk 10/12chunk 11/12chunk 12/12
+md5 remote: d6db78743d6747d31e04896c56cb7f01 local: d6db78743d6747d31e04896c56cb7f01 MATCH
+OK picsum-217.jpg
+chunk 1/16chunk 2/16chunk 3/16chunk 4/16chunk 5/16chunk 6/16chunk 7/16chunk 8/16chunk 9/16chunk 10/16chunk 11/16chunk 12/16chunk 13/16chunk 14/16chunk 15/16chunk 16/16
+md5 remote: c6fb03d5670639e83f1bd3cfd7cba8eb local: c6fb03d5670639e83f1bd3cfd7cba8eb MATCH
+OK picsum-28.jpg
+chunk 1/18chunk 2/18chunk 3/18chunk 4/18chunk 5/18chunk 6/18chunk 7/18chunk 8/18chunk 9/18chunk 10/18chunk 11/18chunk 12/18chunk 13/18chunk 14/18chunk 15/18chunk 16/18chunk 17/18chunk 18/18
+md5 remote: e4aefc624d672f44fea7e17ec3a3bed0 local: e4aefc624d672f44fea7e17ec3a3bed0 MATCH
+OK picsum-29.jpg
+chunk 1/6chunk 2/6chunk 3/6chunk 4/6chunk 5/6chunk 6/6
+md5 remote: 0f70c740338fda604f4cd64d55cab33e local: 0f70c740338fda604f4cd64d55cab33e MATCH
+OK picsum-37.jpg
+chunk 1/6chunk 2/6chunk 3/6chunk 4/6chunk 5/6chunk 6/6
+md5 remote: a12875fb9cbd61161e052b4a42fa6950 local: a12875fb9cbd61161e052b4a42fa6950 MATCH
+OK picsum-47.jpg
+chunk 1/4chunk 2/4chunk 3/4chunk 4/4
+md5 remote: 8c79bf4e31cb87fe59ff0b138d240a66 local: 8c79bf4e31cb87fe59ff0b138d240a66 MATCH
+OK picsum-49.jpg
+chunk 1/6chunk 2/6chunk 3/6chunk 4/6chunk 5/6chunk 6/6
+md5 remote: d8d5e55870c9b18ef35b0f6c57dc8c6c local: d8d5e55870c9b18ef35b0f6c57dc8c6c MATCH
+OK picsum-54.jpg
+chunk 1/9chunk 2/9chunk 3/9chunk 4/9chunk 5/9chunk 6/9chunk 7/9chunk 8/9chunk 9/9
+md5 remote: d5a48e51656120dab19ac540f127c8e1 local: d5a48e51656120dab19ac540f127c8e1 MATCH
+OK picsum-57.jpg
+chunk 1/6chunk 2/6chunk 3/6chunk 4/6chunk 5/6chunk 6/6
+md5 remote: aa30a1f502453fa83f7fdfbabdb8639d local: aa30a1f502453fa83f7fdfbabdb8639d MATCH
+OK picsum-58.jpg
+chunk 1/8chunk 2/8chunk 3/8chunk 4/8chunk 5/8chunk 6/8chunk 7/8chunk 8/8
+md5 remote: 6de4650f72f1a2055291c3ae04128ebe local: 6de4650f72f1a2055291c3ae04128ebe MATCH
+OK picsum-74.jpg
+chunk 1/3chunk 2/3chunk 3/3
+md5 remote: 02adb6457f3aee22cdc5014b7a05c455 local: 02adb6457f3aee22cdc5014b7a05c455 MATCH
+OK picsum-84.jpg
+total 12972
+drwxrwx--x 2 u0_a110 sdcard_rw   4096 2026-12-01 13:25 .
 drwxrwx--x 3 u0_a110 sdcard_rw   4096 2026-12-01 13:20 ..
+-rw-rw---- 1 u0_a110 sdcard_rw 432326 2026-12-01 13:24 picsum-10.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 552055 2026-12-01 13:24 picsum-103.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 546857 2026-12-01 13:24 picsum-110.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 306563 2026-12-01 13:24 picsum-118.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 296003 2026-12-01 13:24 picsum-124.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 253739 2026-12-01 13:24 picsum-129.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 480441 2026-12-01 13:24 picsum-134.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 137007 2026-12-01 13:24 picsum-141.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 360200 2026-12-01 13:24 picsum-142.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 875125 2026-12-01 13:24 picsum-143.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 519247 2026-12-01 13:24 picsum-15.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 184168 2026-12-01 13:24 picsum-152.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 384067 2026-12-01 13:25 picsum-16.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 245242 2026-12-01 13:25 picsum-167.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 215593 2026-12-01 13:25 picsum-184.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 251106 2026-12-01 13:25 picsum-189.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 651993 2026-12-01 13:25 picsum-197.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 414160 2026-12-01 13:25 picsum-200.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 482740 2026-12-01 13:25 picsum-214.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 585497 2026-12-01 13:25 picsum-217.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 761481 2026-12-01 13:25 picsum-28.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 877021 2026-12-01 13:25 picsum-29.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 276952 2026-12-01 13:25 picsum-37.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 275412 2026-12-01 13:25 picsum-47.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 195325 2026-12-01 13:25 picsum-49.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 280420 2026-12-01 13:25 picsum-54.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 427651 2026-12-01 13:25 picsum-57.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 293411 2026-12-01 13:25 picsum-58.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 348475 2026-12-01 13:25 picsum-74.jpg
+-rw-rw---- 1 u0_a110 sdcard_rw 145063 2026-12-01 13:25 picsum-84.jpg
 -rw-rw---- 1 u0_a110 sdcard_rw  61011 2026-12-01 13:20 scenes-01-dusk-peaks.jpg
 -rw-rw---- 1 u0_a110 sdcard_rw  58894 2026-12-01 13:20 scenes-02-golden-coast.jpg
 -rw-rw---- 1 u0_a110 sdcard_rw  45551 2026-12-01 13:20 scenes-03-moon-lake.jpg
@@ -39,3 +139,4 @@ drwxrwx--x 3 u0_a110 sdcard_rw   4096 2026-12-01 13:20 ..
 -rw-rw---- 1 u0_a110 sdcard_rw  75503 2026-12-01 13:20 scenes-12-monsoon.jpg
 -rw-rw---- 1 u0_a110 sdcard_rw  57409 2026-12-01 13:20 scenes-13-lighthouse-coast.jpg
 -rw-rw---- 1 u0_a110 sdcard_rw  82881 2026-12-01 13:20 scenes-14-autumn-valley.jpg
+13M	/sdcard/Android/data/com.gathin.tvhome/files/wallpapers/

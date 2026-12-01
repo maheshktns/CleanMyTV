@@ -1,0 +1,32 @@
+total 23648
+-rw-r--r--@ 1 maheshkotnis  staff  432326 Dec  1 13:23 picsum-10.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  552055 Dec  1 13:24 picsum-103.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  546857 Dec  1 13:24 picsum-110.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  306563 Dec  1 13:24 picsum-118.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  296003 Dec  1 13:24 picsum-124.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  253739 Dec  1 13:24 picsum-129.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  480441 Dec  1 13:24 picsum-134.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  137007 Dec  1 13:24 picsum-141.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  360200 Dec  1 13:24 picsum-142.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  875125 Dec  1 13:24 picsum-143.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  519247 Dec  1 13:23 picsum-15.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  184168 Dec  1 13:24 picsum-152.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  384067 Dec  1 13:23 picsum-16.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  245242 Dec  1 13:24 picsum-167.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  215593 Dec  1 13:24 picsum-184.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  251106 Dec  1 13:24 picsum-189.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  651993 Dec  1 13:24 picsum-197.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  414160 Dec  1 13:24 picsum-200.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  482740 Dec  1 13:24 picsum-214.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  585497 Dec  1 13:24 picsum-217.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  761481 Dec  1 13:23 picsum-28.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  877021 Dec  1 13:23 picsum-29.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  276952 Dec  1 13:23 picsum-37.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  275412 Dec  1 13:23 picsum-47.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  195325 Dec  1 13:23 picsum-49.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  280420 Dec  1 13:23 picsum-54.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  427651 Dec  1 13:23 picsum-57.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  293411 Dec  1 13:24 picsum-58.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  348475 Dec  1 13:24 picsum-74.jpg
+-rw-r--r--@ 1 maheshkotnis  staff  145063 Dec  1 13:24 picsum-84.jpg
+ 12M	/Users/maheshkotnis/Documents/Projects/CleanYourTV-baselines/wp-extra

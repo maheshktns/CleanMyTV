@@ -7,3 +7,4 @@
 2026-12-01 13:18:42 | Step 3 | PASS | config written (home_style=e, rotation=20, order=shuffle/dim=10); 0 wallpapers: ambient-glass/nature-calm/aerial/stockholm all absent; scenes exists but was not requested
 2026-12-01 13:20:58 | Step 3 | PASS | owner-approved scenes set pushed: 14 jpgs as scenes-*.jpg, all md5 MATCH; TV wallpapers dir now populated
 2026-12-01 13:21:40 | Step 4 | PASS | install Success; sha 150857b5 matches; usage allow; Home button bound; redirect-only logged; no crash
+2026-12-01 13:26:14 | Step 3 wallpapers: 30 pushed (0 theme-set photos: ambient-glass/nature-calm/aerial/stockholm absent; 30 extras, 0 PUSH FAIL)

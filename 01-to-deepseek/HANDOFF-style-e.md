@@ -142,8 +142,8 @@ cfg.update({
     "weather_place": "Pimpri-Chinchwad",
     "weather_units": "c",
     "wallpaper": True,
-    "wallpaper_rotation_minutes": 30,
-    "wallpaper_order": "sequential",
+    "wallpaper_rotation_minutes": 20,
+    "wallpaper_order": "shuffle",
     "wallpaper_captions": False,
     "wallpaper_dim": 10,
 })
@@ -155,19 +155,42 @@ cp "$EV/config-style-e.json" "$EV/s3-01-config-new.json.txt"
 tv 'content write --uri content://com.gathin.tvhome.theme/config.json < /data/local/tmp/cyt-config.json; rm -f /data/local/tmp/cyt-config.json; content read --uri content://com.gathin.tvhome.theme/config.json | head -c 400' > "$EV/s3-02-config-written.txt" 2>&1
 ```
 
-If `s1-07` showed no pictures in `files/wallpapers/` and no `files/wallpaper.jpg`, push the photo set from the
-repo's ambient-glass theme (Unsplash licence, see its CREDITS.md):
+If `s1-07` showed no pictures in `files/wallpapers/` and no `files/wallpaper.jpg`, push the repo theme
+sets and 30 extra photos. The extras are downloaded to the Mac only (never into the repos, never committed).
 
 ```sh
-for f in themes/ambient-glass/wallpapers/*.jpg; do
-  n=$(basename "$f")
-  "$PY" tools/b64push.py "$f" /data/local/tmp/cyt-wp.jpg
-  tv "content write --uri content://com.gathin.tvhome.theme/wallpapers/$n < /data/local/tmp/cyt-wp.jpg; rm -f /data/local/tmp/cyt-wp.jpg; echo $n" >> "$EV/s3-03-wallpapers.txt" 2>&1
-done
-tv 'ls -la /sdcard/Android/data/com.gathin.tvhome/files/wallpapers/ 2>&1' >> "$EV/s3-03-wallpapers.txt"
+WX=~/Documents/Projects/CleanYourTV-baselines/wp-extra
+mkdir -p "$WX"
+for id in 10 15 16 28 29 37 47 49 54 57 58 74 84 103 110 118 124 129 134 141 142 143 152 167 184 189 197 200 214 217; do
+  out="$WX/picsum-$id.jpg"
+  [ -s "$out" ] && continue
+  curl -sSL --max-time 60 -o "$out" "https://picsum.photos/id/$id/1920/1080" || { echo "FAIL $id"; rm -f "$out"; continue; }
+  file "$out" | grep -q JPEG || { echo "NOT JPEG $id"; rm -f "$out"; continue; }
+  sips -s formatOptions 80 "$out" >/dev/null
+done 2>&1 | tee "$EV/s3-04-download.txt"
+ls -l "$WX" >> "$EV/s3-04-download.txt"; du -sh "$WX" >> "$EV/s3-04-download.txt"
 ```
 
-If `themes/ambient-glass` does not exist in this repo, skip the wallpapers and note it. Style E still works over the plain background.
+Push the repo theme sets plus the extras through the launcher's provider (filenames prefixed by set to avoid
+clashes):
+
+```sh
+: > "$EV/s3-03-wallpapers.txt"
+push_wp() { f="$1"; n="$2"
+  "$PY" tools/b64push.py "$f" /data/local/tmp/cyt-wp.jpg >> "$EV/s3-03-wallpapers.txt" 2>&1 || { echo "PUSH FAIL $n" >> "$EV/s3-03-wallpapers.txt"; return; }
+  tv "content write --uri content://com.gathin.tvhome.theme/wallpapers/$n < /data/local/tmp/cyt-wp.jpg; rm -f /data/local/tmp/cyt-wp.jpg; echo OK $n" >> "$EV/s3-03-wallpapers.txt" 2>&1; }
+for s in ambient-glass nature-calm aerial stockholm; do
+  [ -d "themes/$s/wallpapers" ] || { echo "SKIP missing set $s" >> "$EV/s3-03-wallpapers.txt"; continue; }
+  for f in themes/$s/wallpapers/*.jpg; do [ -f "$f" ] && push_wp "$f" "$s-$(basename "$f")"; done
+done
+for f in "$WX"/*.jpg; do [ -f "$f" ] && push_wp "$f" "$(basename "$f")"; done
+tv 'ls -la /sdcard/Android/data/com.gathin.tvhome/files/wallpapers/ 2>&1; du -sh /sdcard/Android/data/com.gathin.tvhome/files/wallpapers/ 2>&1' >> "$EV/s3-03-wallpapers.txt"
+grep -c '^OK ' "$EV/s3-03-wallpapers.txt"
+```
+
+Expected: about 68 `OK` lines (38 theme photos + up to 30 extras), and a folder size around 15-25 MB.
+If any `PUSH FAIL` appears or the `OK` count is under 30, **STOP** and report; do not retry in a loop.
+If a theme set is missing, skip it and note it; the extras still apply. Style E still works over the plain background.
 
 Expected: `s3-02` shows the start of the JSON with `"home_style": "e"`.
 The running app does not change yet, because config is read at app start.
