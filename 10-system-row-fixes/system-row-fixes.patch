@@ -1,0 +1,1376 @@
+diff --git a/launcher/STYLE-E.md b/launcher/STYLE-E.md
+index 5dcd28a..7f8b4ca 100644
+--- a/launcher/STYLE-E.md
++++ b/launcher/STYLE-E.md
+@@ -11,10 +11,12 @@
+   of five. Scrolling further down fades the small clock and weather out, so the rows do not run into them. The last
+   row is **Inputs**, **Memory**, **Bluetooth**, **Display** and **Settings**: frosted tiles with a large colour icon
+   each (`res/drawable-nodpi/sys_*.png`, Bluetooth is the vector `sys_bluetooth.xml`) and the name under the tile on
+-  focus. Memory's chip sits in a ring showing how much RAM is in use, green under 60 %, amber up to 85 % and red
++  focus; Bluetooth's tile is solid Bluetooth blue. Memory's chip sits in a ring showing how much RAM is in use, green under 60 %, amber up to 85 % and red
+   above, with the free RAM written under it ("940 MB free"); it is read on resume and after a Memory press only.
+   The Inputs, Memory and Display icons are from Flaticon (www.flaticon.com, free licence with attribution).
+-  A menu from this row (the Inputs list, Settings' hold menu) opens above the tile when it does not fit below it.
++  Bluetooth opens Remotes & Accessories (config `bluetooth_target`, else the TV's add-accessory screen, else
++  Bluetooth settings). The TV's own Settings app tile is left out of the grid, since the row's Settings opens it.
++  A menu from this row (the Inputs list, Display's hold menu) opens above the tile when it does not fit below it.
+   Up from the first row, Back, or Home goes back to the landing page.
+ 
+ Focus is a solid white ring with a soft shadow, so it shows on white tiles (YouTube) too. Manrope is the UI
+@@ -34,13 +36,26 @@ the TV's own adb, and the first press shows "Allow USB debugging?", which you ac
+ A page with the everyday look choices. They are saved on the TV like Launcher settings and Home rebuilds with them
+ when you come back:
+ 
+-* **Apps per row**: 4, 5 (the default) or 6.
+-* **Change photo every**: 5, 10, 20, 30 minutes or 1 hour (over `wallpaper_rotation_minutes`). **Next photo**
+-  shows the next one now and starts the interval again.
++* **Tiles per row** (Apps per row): 4, 5 (the default) or 6.
++* **Change photo every**: 5, 10, 20 minutes, 1 hour or **Always** (over `wallpaper_rotation_minutes`). Always
++  saves -1: the photo on screen stays (the collection still loads, but the interval is 0, so it never changes by
++  itself). An older saved 30 still rotates every 30 minutes; no button is lit then. **Next photo** shows the next
++  one now and starts the interval again (with Always, the new one stays).
++* **Pin a photo**: says "On" while Always is chosen. OK opens the photos as thumbnails (Photo 1, Photo 2, ... in
++  the collection's order) with a **Keep this photo always** tick, ticked while Always is chosen. OK on a photo
++  shows it on Home now; ticked, it also sets Always, unticked it rotates on from there (a pin taken off goes back
++  to the theme's interval, else 20 minutes). Back cancels. It needs at least two photos.
+ * **All apps background**: how dark the blurred photo is, Light/Medium/Dark/Darker (30/45/60/75 % darker; the
+   `blur_dim` key, default 45).
+-* **App tiles**: the app's logo and name (its banner), or the icon only (`tile_icons`, default false).
+-* **Launcher settings** at the bottom opens the full settings page. Its "follow the theme" choice clears these too.
++* **Dock band**: Solid, Glass or Clear (`dock_opacity` 100, 60 or 30). Solid is the glass band as it always was;
++  Glass and Clear fade it so more of the photo shows through.
++* **More**: Animations (off also turns advanced effects off), Advanced effects (dimmed while animations are off),
++  **Switch Home app** (explains the choice, then opens the TV's Home app picker) and **Reset to defaults**, which
++  clears every choice above (and the older Launcher settings ones: rows below the dock, wallpaper, icon tiles) but
++  keeps the app order and the dock.
++
++App tiles are always the logo and name in Style E; an icon-only choice saved earlier is ignored. Style E never opens
++Launcher settings: the settings-key panel's row and its shortcut open this page instead.
+ 
+ ## Keys (config.xml defaults, all settable in config.json)
+ 
+@@ -74,7 +89,7 @@ Style E uses the launcher's usual wallpaper, so a photo works the same way as in
+   scaled to cover the screen). Theme pushes with `tools/theme.sh` copy it there.
+ * Or put several in `.../files/wallpapers/` and set `"wallpaper_rotation_minutes"` (for example 30) to rotate
+   them.
+-* Or pick one on the TV in Launcher settings → Wallpaper.
++* Or pin one on the TV: Display, Pin a photo.
+ * `"wallpaper": false` switches it off. `"wallpaper_dim"` (0 to 90) darkens a bright photo. The landing page
+   already has its own gradient at the bottom, so start with 0 to 15.
+ 
+@@ -112,8 +127,8 @@ before, apart from the Manrope font. Safe mode also always starts classic.
+ ## Notes
+ 
+ * The five system tiles are not apps. They cannot be moved or hidden and are not saved in the tile order.
+-  Holding OK on **Settings** opens the menu the Settings pill had on hold (Launcher settings, Reorder, ...), so
+-  those stay reachable without the pills.
++  Holding OK on **Settings** does the same as pressing it (the TV's settings); holding OK on **Display** opens the Home layout menu
++  (Reorder, Edit dock, and Module cards when `module_cards` is on), so those stay reachable without the pills.
+ * If anything in Style E's setup fails, Home logs `TvHome.StyleE` and shows the classic header instead, so Home
+   stays usable.
+ * With `app_library` on, the "App library" button stays at the very end of the grid, under the system row.
+diff --git a/launcher/app/src/main/AndroidManifest.xml b/launcher/app/src/main/AndroidManifest.xml
+index b638999..c21337f 100644
+--- a/launcher/app/src/main/AndroidManifest.xml
++++ b/launcher/app/src/main/AndroidManifest.xml
+@@ -115,6 +115,11 @@
+             android:exported="false"
+             android:excludeFromRecents="true"
+             android:screenOrientation="landscape" />
++        <activity
++            android:name=".PinPhotoActivity"
++            android:exported="false"
++            android:excludeFromRecents="true"
++            android:screenOrientation="landscape" />
+         <!-- The system input switcher (com.android.tv.action.VIEW_INPUTS), which is what the remote's Input
+              button becomes through the TV's Live TV app or InputKeyService. Disabled here and switched on by
+              MainActivity only while handle_view_inputs is true (config.xml or a theme), for sets whose stock
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java b/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java
+index 4eb6223..af96611 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java
+@@ -289,6 +289,8 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+         }
+         Map<String, Cards.Card> cardByPkg = new HashMap<>();
+         for (Cards.Card c : cards) cardByPkg.put(c.pkg, c);
++        // Style E: the system row's Settings tile already opens the TV's settings, so its app tile would be a twin.
++        String settingsPkg = systemRow ? settingsPackage(pm) : null;
+         List<Entry> fresh = new ArrayList<>();
+         // Some system apps declare two leanback entry points under one name (Sony's Timers & Clock on the
+         // BRAVIA VU31), which would show as two identical tiles: keep the first per package and label.
+@@ -296,7 +298,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+         for (ResolveInfo ri : found) {
+             if (ri.activityInfo == null) continue;
+             String pkg = ri.activityInfo.packageName;
+-            if (pkg.equals(ctx.getPackageName()) || !ri.activityInfo.exported
++            if (pkg.equals(ctx.getPackageName()) || pkg.equals(settingsPkg) || !ri.activityInfo.exported
+                     || !LibraryApps.visible(tvPackages.contains(pkg), hidden.contains(pkg), added.contains(pkg), removed.contains(pkg))) continue;
+             ComponentName component = new ComponentName(pkg, ri.activityInfo.name);
+             Cards.Card card = cardByPkg.get(pkg);
+@@ -411,6 +413,9 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+ 
+     /** Style E's frosted fill behind a SYSTEM tile; one instance, the card's outline rounds it. */
+     private android.graphics.drawable.GradientDrawable systemBackground;
++    /** The Bluetooth tile is solid Bluetooth blue with the white rune (sys_bluetooth.xml) on it. */
++    private android.graphics.drawable.GradientDrawable bluetoothBackground;
++    static final int BLUETOOTH_BLUE = 0xFF1E7BEA;
+ 
+     /**
+      * Style E: a SYSTEM tile is a frosted pane with its icon in full colour, large and centred; its name shows under
+@@ -426,7 +431,12 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+                 systemBackground.setStroke(Math.max(1, Math.round(ctx.getResources().getDisplayMetrics().density)), 0x33FFFFFF);
+             }
+             h.systemLook = true;
+-            h.card.setBackground(systemBackground);
++            boolean bluetooth = SYSTEM_BLUETOOTH.equals(e.component.getClassName());
++            if (bluetooth && bluetoothBackground == null) {
++                bluetoothBackground = new android.graphics.drawable.GradientDrawable();
++                bluetoothBackground.setColor(BLUETOOTH_BLUE);
++            }
++            h.card.setBackground(bluetooth ? bluetoothBackground : systemBackground);
+             boolean memory = SYSTEM_MEMORY.equals(e.component.getClassName());
+             if (memory) h.icon.setImageDrawable(new UsageRing(e.icon, e.used));
+             boolean text = memory && e.detail != null && !e.detail.isEmpty();
+@@ -466,8 +476,9 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+         if (!withText) {
+             h.icon.setScaleX(target / iconPx);
+             h.icon.setScaleY(target / iconPx);
+-            // Centred: undo the icon's 14dp bottom margin, which keeps it clear of a label there is none of.
+-            h.icon.setTranslationY(7 * d);
++            // Centred: FrameLayout lifts a centred child by its whole bottom margin (item_app.xml's 14dp, which keeps
++            // the icon clear of a label there is none of here), so move it back down by all of it.
++            h.icon.setTranslationY(14 * d);
+             return;
+         }
+         float block = h.label.getLineHeight() + h.label.getPaddingBottom();
+@@ -479,8 +490,8 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+             return;
+         }
+         float scale = Math.min(target, room) / iconPx;
+-        // The icon sits centred, 7dp up (its 14dp bottom margin): move its centre to the middle of the room.
+-        float center = cardH / 2f - 7 * d;
++        // The icon sits centred, 14dp up (its bottom margin, see above): move its centre to the middle of the room.
++        float center = cardH / 2f - 14 * d;
+         h.icon.setScaleX(scale);
+         h.icon.setScaleY(scale);
+         h.icon.setTranslationY(top + room / 2f - center);
+@@ -506,6 +517,12 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+         }
+     }
+ 
++    /** The package the Settings tile opens (SystemSettings), or null when nothing resolves it. */
++    private String settingsPackage(PackageManager pm) {
++        ResolveInfo ri = pm.resolveActivity(SystemSettings.intent(ctx, Settings.ACTION_SETTINGS), 0);
++        return ri == null || ri.activityInfo == null ? null : ri.activityInfo.packageName;
++    }
++
+     /** A banner_* drawable bundled with the launcher, or null for none or a name that is not one. */
+     private Drawable bundledBanner(String name) {
+         if (name == null || !name.startsWith("banner_")) return null;
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/Config.java b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
+index 04ec094..dcffbb0 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/Config.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
+@@ -43,8 +43,15 @@ final class Config {
+     static final String ROWS_BELOW_DOCK_KEY = "rows_below_dock";
+     static final String WALLPAPER_CHOICE_KEY = "wallpaper_choice";
+     static final String DOCK_OPACITY_KEY = "dock_opacity";
+-    /** Display page (DisplayActivity): minutes between photos, the All apps background's darkness, logo or icon tiles. */
++    /**
++     * Display page (DisplayActivity): minutes between photos (or {@link #ROTATION_ALWAYS}), the All apps background's
++     * darkness, logo or icon tiles (classic only).
++     */
+     static final String ROTATION_KEY = "wallpaper_rotation_minutes";
++    /** The saved ROTATION_KEY for the Display page's "Always": the photo on screen stays (Pin a photo). */
++    static final int ROTATION_ALWAYS = -1;
++    /** Minutes between photos when a pin is taken off and the theme has no interval of its own. */
++    static final int DEFAULT_ROTATION_MINUTES = 20;
+     static final String BLUR_DIM_KEY = "blur_dim";
+     static final String TILE_ICONS_KEY = "tile_icons";
+     /** Style E's blurred background is darkened this much (percent) unless blur_dim says otherwise. */
+@@ -250,8 +257,15 @@ final class Config {
+     final String weatherUnits;
+     /** Style E: how much the blurred All apps background is darkened, 0 to 90 percent (theme or Display page blur_dim). */
+     int blurDim = DEFAULT_BLUR_DIM;
+-    /** Tiles show the app's icon instead of its banner (theme or Display page tile_icons). */
++    /** Tiles show the app's icon instead of its banner (theme or Launcher settings tile_icons); never in Style E. */
+     boolean tileIcons;
++    /**
++     * The Display page's "Always": the photo on screen is pinned. The collection still loads (Next photo and Pin a
++     * photo pick from it) while {@link #wallpaperRotationMinutes} is 0, so it never changes by itself.
++     */
++    boolean wallpaperPinned;
++    /** The theme's own minutes between photos (0 when it has none), before any Display page choice. */
++    int themeRotationMinutes;
+ 
+     private Config(List<String> dockApps, boolean fillDock, List<String> hiddenApps, List<String> libraryApps, String liveTvPackage,
+                    String liveTvAction, String liveTvInputId, Map<String, String> launchActions, Map<String, String> appLabels,
+@@ -663,8 +677,10 @@ final class Config {
+         boolean wallpaperEnabled = json == null || bool(json, "wallpaper", true);
+         if (safe) wallpaperEnabled = false;   // safe mode shows no wallpaper
+         if (!wallpaperEnabled) wallpaper = null;
+-        int rotationMinutes = json == null ? 0 : integer(json, "wallpaper_rotation_minutes", 0, 0, 1440);
+-        rotationMinutes = chosenRotation(choices.getInt(ROTATION_KEY, 0), rotationMinutes);
++        int themeRotation = json == null ? 0 : integer(json, "wallpaper_rotation_minutes", 0, 0, 1440);
++        int savedRotation = choices.getInt(ROTATION_KEY, 0);
++        boolean pinned = savedRotation == ROTATION_ALWAYS;
++        int rotationMinutes = chosenRotation(savedRotation, themeRotation);
+         int wallpaperDim = json == null ? 0 : integer(json, "wallpaper_dim", 0, 0, 90);
+         int dockOpacity = json == null ? 100 : integer(json, "dock_opacity", 100, 30, 100);
+         dockOpacity = chosenDockOpacity(choices.getInt(DOCK_OPACITY_KEY, -1), dockOpacity);
+@@ -673,13 +689,14 @@ final class Config {
+         // An unknown order must not silently change how an existing collection rotates.
+         if (!WallpaperRotation.validOrder(wallpaperOrder)) wallpaperOrder = WallpaperRotation.ORDER_SHUFFLE;
+         List<File> wallpapers = new ArrayList<>();
+-        if (rotationMinutes > 0 && dir != null && wallpaperEnabled) {
++        if ((rotationMinutes > 0 || pinned) && dir != null && wallpaperEnabled) {
+             wallpapers.addAll(WallpaperRotation.images(new File(dir, "wallpapers")));
+         }
+         if (wallpapers.isEmpty() && wallpaper != null) wallpapers.add(wallpaper);
+         // An on-TV wallpaper pick overrides the theme: a filename from the wallpapers/
+         // collection, or "none". Unset means the theme decides (off by default).
+-        String wallpaperChoice = choices.getString(WALLPAPER_CHOICE_KEY, null);
++        // Style E has no such pick any more (Pin a photo replaces it), so an old one cannot narrow its collection.
++        String wallpaperChoice = styleE ? null : choices.getString(WALLPAPER_CHOICE_KEY, null);
+         List<File> chosen = WallpaperRotation.chosen(dir == null ? Collections.emptyList()
+                 : WallpaperRotation.images(new File(dir, "wallpapers")), wallpaper, wallpaperChoice);
+         if (chosen != null && !safe) {   // safe mode shows no wallpaper, whatever was picked
+@@ -694,7 +711,8 @@ final class Config {
+ 
+         int blurDim = json == null ? DEFAULT_BLUR_DIM : integer(json, BLUR_DIM_KEY, DEFAULT_BLUR_DIM, 0, 90);
+         blurDim = chosenBlurDim(choices.getInt(BLUR_DIM_KEY, -1), blurDim);
+-        boolean tileIcons = choices.getBoolean(TILE_ICONS_KEY, json != null && bool(json, TILE_ICONS_KEY, false));
++        // Style E's tiles are always the logo and name: an icon-only choice saved earlier does not carry over.
++        boolean tileIcons = !styleE && choices.getBoolean(TILE_ICONS_KEY, json != null && bool(json, TILE_ICONS_KEY, false));
+ 
+         Config made = new Config(dock, fillDock, hidden, libraryApps, liveTv, liveTvAction, liveTvInputId, packageMap(launchActions), packageMap(appLabels),
+                 packageMap(appBanners), panelService,
+@@ -710,6 +728,8 @@ final class Config {
+                 "f".equalsIgnoreCase(weatherUnits == null ? "" : weatherUnits.trim()) ? "f" : "c");
+         made.blurDim = blurDim;
+         made.tileIcons = tileIcons;
++        made.wallpaperPinned = pinned;
++        made.themeRotationMinutes = themeRotation;
+         return made;
+     }
+ 
+@@ -719,11 +739,20 @@ final class Config {
+         return Math.min(6, chosen);
+     }
+ 
+-    /** The Display page's minutes between photos (1 to 1440), or the theme's when none is saved. */
++    /**
++     * The Display page's minutes between photos (1 to 1440), 0 (never) for {@link #ROTATION_ALWAYS}, or the theme's
++     * when none is saved.
++     */
+     static int chosenRotation(int chosen, int theme) {
++        if (chosen == ROTATION_ALWAYS) return 0;
+         return chosen >= 1 && chosen <= 1440 ? chosen : theme;
+     }
+ 
++    /** The interval a photo rotates at again once its pin is taken off: the theme's, else the default. */
++    static int unpinnedRotation(int theme) {
++        return theme >= 1 && theme <= 1440 ? theme : DEFAULT_ROTATION_MINUTES;
++    }
++
+     /** The Display page's background darkness (0 to 90 percent), or the theme's when none is saved. */
+     static int chosenBlurDim(int chosen, int theme) {
+         return chosen >= 0 && chosen <= 90 ? chosen : theme;
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/DisplayActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/DisplayActivity.java
+index 7f72b72..9ba029c 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/DisplayActivity.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/DisplayActivity.java
+@@ -1,44 +1,53 @@
+ package com.gathin.tvhome;
+ 
+ import android.app.Activity;
++import android.app.AlertDialog;
++import android.content.ActivityNotFoundException;
+ import android.content.Intent;
+ import android.content.SharedPreferences;
+ import android.os.Bundle;
++import android.provider.Settings;
++import android.view.View;
+ import android.widget.TextView;
+ import android.widget.Toast;
+ 
+ import java.io.File;
++import java.util.ArrayList;
+ import java.util.Random;
+ 
+ /**
+- * Style E's Display tile: tiles per row, how often the photo changes, the next photo now, how dark the All apps
+- * background is, and logo or icon tiles. Each choice is saved with the Launcher settings choices (Config reads them
+- * over the theme) and Home rebuilds with it as soon as it is back on screen.
++ * Style E's Display tile: tiles per row, how often the photo changes (or Always, a pinned photo), the next photo now,
++ * Pin a photo, how dark the All apps background is and how much of the photo shows through the dock band; under
++ * More, animations, advanced effects, switching the Home app and a reset. Each choice is saved with the Launcher
++ * settings choices (Config reads them over the theme) and Home rebuilds with it as soon as it is back on screen.
+  */
+ public final class DisplayActivity extends Activity {
+     static final int[] COLUMNS = {4, 5, 6};
+-    static final int[] MINUTES = {5, 10, 20, 30, 60};
++    static final int[] MINUTES = {5, 10, 20, 60, Config.ROTATION_ALWAYS};
+     static final int[] DARKNESS = {30, 45, 60, 75};
++    /** Dock band Solid, Glass and Clear as dock_opacity percent; Solid is the band as Style E draws it by default. */
++    static final int[] DOCK_OPACITY = {100, 60, 30};
++    private static final int PIN_REQUEST = 1;
+ 
+     private SharedPreferences choices;
++    private Config config;
+     private final TextView[] columnViews = new TextView[COLUMNS.length];
+     private final TextView[] minuteViews = new TextView[MINUTES.length];
+     private final TextView[] darkViews = new TextView[DARKNESS.length];
+-    private TextView logoView, iconView;
+-    private int columns, minutes, darkness;
+-    private boolean icons;
++    private final TextView[] dockViews = new TextView[DOCK_OPACITY.length];
++    private TextView pinState, animationsState, advancedState;
++    private View advancedRow;
++    private int columns, minutes, darkness, dockOpacity;
++    private boolean animations, advancedEffects;
+ 
+     @Override
+     protected void onCreate(Bundle state) {
+         super.onCreate(state);
+-        Config config = Config.load(this);
++        config = Config.load(this);
+         Appearance.apply(this, config);
+         setContentView(R.layout.activity_display);
+         choices = getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE);
+-        columns = config.columns;
+-        minutes = config.wallpaperRotationMinutes;
+-        darkness = config.blurDim;
+-        icons = config.tileIcons;
++        readChoices();
+ 
+         int[] columnIds = {R.id.displayColumns4, R.id.displayColumns5, R.id.displayColumns6};
+         for (int i = 0; i < COLUMNS.length; i++) {
+@@ -50,7 +59,8 @@ public final class DisplayActivity extends Activity {
+                 save(choices.edit().putInt("columns", value));
+             });
+         }
+-        int[] minuteIds = {R.id.displayEvery5, R.id.displayEvery10, R.id.displayEvery20, R.id.displayEvery30, R.id.displayEvery60};
++        int[] minuteIds = {R.id.displayEvery5, R.id.displayEvery10, R.id.displayEvery20, R.id.displayEvery60,
++                R.id.displayEveryAlways};
+         for (int i = 0; i < MINUTES.length; i++) {
+             final int value = MINUTES[i];
+             minuteViews[i] = findViewById(minuteIds[i]);
+@@ -70,40 +80,147 @@ public final class DisplayActivity extends Activity {
+                 save(choices.edit().putInt(Config.BLUR_DIM_KEY, value));
+             });
+         }
+-        logoView = findViewById(R.id.displayTilesLogo);
+-        iconView = findViewById(R.id.displayTilesIcon);
+-        logoView.setOnClickListener(v -> setIcons(false));
+-        iconView.setOnClickListener(v -> setIcons(true));
+-        findViewById(R.id.displayNextPhoto).setOnClickListener(v -> nextPhoto(config));
+-        findViewById(R.id.displayMore).setOnClickListener(v ->
+-                startActivity(new Intent(this, LauncherSettingsActivity.class)));
++        int[] dockIds = {R.id.displayDockSolid, R.id.displayDockGlass, R.id.displayDockClear};
++        for (int i = 0; i < DOCK_OPACITY.length; i++) {
++            final int value = DOCK_OPACITY[i];
++            dockViews[i] = findViewById(dockIds[i]);
++            dockViews[i].setOnClickListener(v -> {
++                if (dockOpacity == value) return;
++                dockOpacity = value;
++                save(choices.edit().putInt(Config.DOCK_OPACITY_KEY, value));
++            });
++        }
++        findViewById(R.id.displayNextPhoto).setOnClickListener(v -> nextPhoto());
++        pinState = findViewById(R.id.displayPinState);
++        findViewById(R.id.displayPin).setOnClickListener(v -> openPinPicker());
++
++        animationsState = findViewById(R.id.displayAnimationsState);
++        findViewById(R.id.displayAnimations).setOnClickListener(v -> {
++            animations = !animations;
++            if (!animations) advancedEffects = false;
++            save(choices.edit().putBoolean("animations", animations).putBoolean("advanced_effects", advancedEffects));
++        });
++        advancedState = findViewById(R.id.displayAdvancedState);
++        advancedRow = findViewById(R.id.displayAdvanced);
++        advancedRow.setOnClickListener(v -> {
++            if (!animations) return;
++            if (advancedEffects) {
++                setAdvanced(false);
++            } else {
++                new AlertDialog.Builder(this)
++                        .setTitle(R.string.advanced_effects)
++                        .setMessage(R.string.advanced_effects_warning)
++                        .setPositiveButton(R.string.enable, (dialog, which) -> setAdvanced(true))
++                        .setNegativeButton(android.R.string.cancel, null)
++                        .show();
++            }
++        });
++        findViewById(R.id.displaySwitchHome).setOnClickListener(v -> new AlertDialog.Builder(this)
++                .setTitle(R.string.display_switch_home)
++                .setMessage(R.string.display_switch_home_message)
++                .setPositiveButton(R.string.display_switch_home_choose, (dialog, which) -> openHomeSettings())
++                .setNegativeButton(android.R.string.cancel, null)
++                .show());
++        findViewById(R.id.displayReset).setOnClickListener(v -> new AlertDialog.Builder(this)
++                .setTitle(R.string.display_reset_title)
++                .setMessage(R.string.display_reset_message)
++                .setPositiveButton(R.string.display_reset_confirm, (dialog, which) -> reset())
++                .setNegativeButton(android.R.string.cancel, null)
++                .show());
+         refresh();
+         columnViews[Math.max(0, indexOf(COLUMNS, columns))].requestFocus();
+     }
+ 
+-    private void setIcons(boolean value) {
+-        if (icons == value) return;
+-        icons = value;
+-        save(choices.edit().putBoolean(Config.TILE_ICONS_KEY, value));
++    private void readChoices() {
++        columns = config.columns;
++        minutes = config.wallpaperPinned ? Config.ROTATION_ALWAYS : config.wallpaperRotationMinutes;
++        darkness = config.blurDim;
++        dockOpacity = config.dockOpacity;
++        animations = config.animations;
++        advancedEffects = config.animations && config.advancedEffects;
++    }
++
++    private void setAdvanced(boolean enabled) {
++        advancedEffects = enabled;
++        save(choices.edit().putBoolean("advanced_effects", enabled));
+     }
+ 
+     /**
+      * Picks the next photo the way the rotation would and marks it as the one on screen, then goes back to Home,
+-     * which rebuilds (the change count moved) and opens with it. The interval starts again from now.
++     * which rebuilds (the change count moved) and opens with it. The interval starts again from now; with Always
++     * the new photo stays.
+      */
+-    private void nextPhoto(Config config) {
+-        SharedPreferences rotation = getSharedPreferences("wallpaper_rotation", MODE_PRIVATE);
++    private void nextPhoto() {
++        SharedPreferences rotation = rotation();
+         File next = config.wallpapers.size() < 2 ? null : WallpaperRotation.pick(config.wallpapers,
+                 rotation.getString("image", ""), config.wallpaperOrder, new Random());
+         if (next == null) {
+             Toast.makeText(this, R.string.display_no_photos, Toast.LENGTH_LONG).show();
+             return;
+         }
+-        rotation.edit().putString("image", next.getName()).putLong("changed", System.currentTimeMillis()).commit();
++        showOnHome(next.getName());
++    }
++
++    private void openPinPicker() {
++        if (config.wallpapers.size() < 2) {
++            Toast.makeText(this, R.string.display_pin_no_photos, Toast.LENGTH_LONG).show();
++            return;
++        }
++        ArrayList<String> paths = new ArrayList<>();
++        for (File photo : config.wallpapers) paths.add(photo.getPath());
++        startActivityForResult(new Intent(this, PinPhotoActivity.class)
++                .putStringArrayListExtra(PinPhotoActivity.EXTRA_PATHS, paths)
++                .putExtra(PinPhotoActivity.EXTRA_CURRENT, rotation().getString("image", ""))
++                .putExtra(PinPhotoActivity.EXTRA_KEEP, minutes == Config.ROTATION_ALWAYS), PIN_REQUEST);
++    }
++
++    @Override
++    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
++        super.onActivityResult(requestCode, resultCode, data);
++        if (requestCode != PIN_REQUEST || resultCode != RESULT_OK || data == null) return;
++        String picked = data.getStringExtra(PinPhotoActivity.EXTRA_PICKED);
++        if (picked == null || WallpaperRotation.find(config.wallpapers, picked) == null) return;
++        boolean keep = data.getBooleanExtra(PinPhotoActivity.EXTRA_KEEP, false);
++        if (keep) {
++            choices.edit().putInt(Config.ROTATION_KEY, Config.ROTATION_ALWAYS).apply();
++        } else if (minutes == Config.ROTATION_ALWAYS) {
++            // The tick taken off: the photo rotates again from here, at the theme's interval or the default.
++            choices.edit().putInt(Config.ROTATION_KEY, Config.unpinnedRotation(config.themeRotationMinutes)).apply();
++        }
++        showOnHome(picked);
++    }
++
++    /** Marks {@code name} as the photo on screen from now and goes back to Home, which rebuilds and opens with it. */
++    private void showOnHome(String name) {
++        rotation().edit().putString("image", name).putLong("changed", System.currentTimeMillis()).commit();
+         bumpRevision();
+         finish();
+     }
+ 
++    private SharedPreferences rotation() {
++        return getSharedPreferences("wallpaper_rotation", MODE_PRIVATE);
++    }
++
++    private void openHomeSettings() {
++        try {
++            startActivity(new Intent(Settings.ACTION_HOME_SETTINGS));
++        } catch (ActivityNotFoundException | SecurityException e) {
++            Toast.makeText(this, R.string.not_available, Toast.LENGTH_LONG).show();
++        }
++    }
++
++    /** Clears every on-TV look choice, as Launcher settings' "follow the theme" does; app order and dock stay. */
++    private void reset() {
++        choices.edit().remove("columns").remove(Config.ROWS_BELOW_DOCK_KEY).remove("animations")
++                .remove("advanced_effects").remove(Config.WALLPAPER_CHOICE_KEY)
++                .remove(Config.DOCK_OPACITY_KEY).remove(Config.ROTATION_KEY).remove(Config.BLUR_DIM_KEY)
++                .remove(Config.TILE_ICONS_KEY).commit();
++        bumpRevision();
++        config = Config.load(this);
++        readChoices();
++        refresh();
++    }
++
+     private void save(SharedPreferences.Editor edit) {
+         edit.apply();
+         bumpRevision();
+@@ -121,8 +238,12 @@ public final class DisplayActivity extends Activity {
+         for (int i = 0; i < COLUMNS.length; i++) columnViews[i].setSelected(columns == COLUMNS[i]);
+         for (int i = 0; i < MINUTES.length; i++) minuteViews[i].setSelected(minutes == MINUTES[i]);
+         for (int i = 0; i < DARKNESS.length; i++) darkViews[i].setSelected(darkness == DARKNESS[i]);
+-        logoView.setSelected(!icons);
+-        iconView.setSelected(icons);
++        for (int i = 0; i < DOCK_OPACITY.length; i++) dockViews[i].setSelected(dockOpacity == DOCK_OPACITY[i]);
++        pinState.setText(minutes == Config.ROTATION_ALWAYS ? R.string.display_pin_on : R.string.display_pin_off);
++        animationsState.setText(animations ? R.string.on : R.string.off);
++        advancedState.setText(advancedEffects ? R.string.on : R.string.off);
++        advancedRow.setEnabled(animations);
++        advancedRow.setAlpha(animations ? 1f : 0.5f);
+     }
+ 
+     static int indexOf(int[] values, int value) {
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/DockDecoration.java b/launcher/app/src/main/java/com/gathin/tvhome/DockDecoration.java
+index 53ece37..072fa53 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/DockDecoration.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/DockDecoration.java
+@@ -50,12 +50,23 @@ public class DockDecoration extends RecyclerView.ItemDecoration {
+         this.lightGlass = lightGlass;
+         this.evenPadding = evenPadding;
+         int plain = Appearance.color(ctx, R.attr.dock_band);   // the style's own band; dock_opacity below 100 fades its colour
+-        band.setColor(translucent ? 0x8C121014 : opacity >= 100 ? plain : (Math.round(opacity * 2.55f) << 24) | (plain & 0x00FFFFFF));
++        band.setColor(translucent ? 0x8C121014 : bandColor(plain, opacity, lightGlass));
+         edge.setStyle(Paint.Style.STROKE);
+         edge.setStrokeWidth(density);
+         edge.setColor(lightGlass ? 0x38FFFFFF : translucent ? 0x26FFFFFF : Appearance.color(ctx, R.attr.dock_edge));
+     }
+ 
++    /**
++     * The band paint's colour for dock_opacity percent. The plain band takes that opacity in place of its colour's
++     * own. The glass band's colour only lends its alpha to the gradient, so the opacity scales that alpha: 100 keeps
++     * the glass exactly as it was and lower values let more of the photo through (Display page, Dock band).
++     */
++    static int bandColor(int plain, int opacity, boolean lightGlass) {
++        if (opacity >= 100) return plain;
++        int alpha = lightGlass ? Math.round((plain >>> 24) * opacity / 100f) : Math.round(opacity * 2.55f);
++        return (alpha << 24) | (plain & 0x00FFFFFF);
++    }
++
+     /** Concentric corners: the band's radius is the tiles' radius plus the band's padding around them. */
+     static float radiusPx(float tileRadiusPx, float paddingPx) {
+         return tileRadiusPx + paddingPx;
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
+index 77b3537..dbf9038 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
+@@ -632,7 +632,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+             ((TextView) btnSettings).setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_home_settings_pill, 0, 0, 0);
+         }
+         btnSettings.setOnClickListener(v -> {
+-            if (launcherSettingsButton) startActivityForResult(
++            // Style E (the Settings system tile clicks this) never opens Launcher settings; the Display page has them.
++            if (launcherSettingsButton && styleE == null) startActivityForResult(
+                     new Intent(this, LauncherSettingsActivity.class), LAUNCHER_SETTINGS_REQUEST);
+             else open(systemIntent(Settings.ACTION_SETTINGS));
+         });
+@@ -807,7 +808,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+     private boolean openLauncherSettingsIfAsked(Intent intent) {
+         if (intent == null || !ACTION_LAUNCHER_SETTINGS.equals(intent.getAction())) return false;
+         setIntent(new Intent(Intent.ACTION_MAIN));
+-        startActivityForResult(new Intent(this, LauncherSettingsActivity.class), LAUNCHER_SETTINGS_REQUEST);
++        if (styleE != null) startActivity(new Intent(this, DisplayActivity.class));
++        else startActivityForResult(new Intent(this, LauncherSettingsActivity.class), LAUNCHER_SETTINGS_REQUEST);
+         return true;
+     }
+ 
+@@ -3109,11 +3111,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+                 if (!longPress) openBluetoothSettings();
+                 break;
+             case AppAdapter.SYSTEM_DISPLAY:
+-                if (!longPress) startActivity(new Intent(this, DisplayActivity.class));
++                // Holding Display offers the Home layout actions; a press opens the Display page.
++                if (longPress) showDisplayMenu();
++                else startActivity(new Intent(this, DisplayActivity.class));
+                 break;
+             case AppAdapter.SYSTEM_SETTINGS:
+-                if (longPress) settings.performLongClick();
+-                else settings.performClick();
++                // Press or hold: the TV's settings. The launcher's own choices are on the Display page.
++                settings.performClick();
+                 break;
+             default:
+                 break;
+@@ -3146,13 +3150,28 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+         });
+     }
+ 
++    /**
++     * The Bluetooth tile opens Remotes & Accessories. Tried in turn: config.xml's bluetooth_target (a component,
++     * "pkg/.Activity", for a TV whose settings app has that screen), the TV's add-accessory screen (CONNECT_INPUT,
++     * which lists and pairs remotes and accessories), the standard Bluetooth settings, then Settings itself.
++     */
+     private void openBluetoothSettings() {
+-        Intent bluetooth = new Intent(Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+-        try {
+-            startActivity(bluetooth);
+-        } catch (ActivityNotFoundException | SecurityException missing) {
+-            open(systemIntent(Settings.ACTION_SETTINGS));
++        List<Intent> tries = new ArrayList<>();
++        ComponentName target = ComponentName.unflattenFromString(getString(R.string.bluetooth_target).trim());
++        if (target != null) tries.add(new Intent().setComponent(target));
++        tries.add(new Intent("com.google.android.intent.action.CONNECT_INPUT"));
++        tries.add(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS));
++        for (Intent bluetooth : tries) {
++            bluetooth.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
++            if (bluetooth.resolveActivity(getPackageManager()) == null) continue;
++            try {
++                startActivity(bluetooth);
++                return;
++            } catch (ActivityNotFoundException | SecurityException missing) {
++                // the next one
++            }
+         }
++        open(systemIntent(Settings.ACTION_SETTINGS));
+     }
+ 
+     // ---- launcher settings and module cards -------------------------------------------------------
+@@ -3185,6 +3204,21 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+         rows.getChildAt(0).requestFocus();
+     }
+ 
++    /** Style E: hold OK on the Display tile, a glass menu with the Home layout actions (edit the dock, reorder). */
++    private void showDisplayMenu() {
++        View anchor = popupAnchor(R.id.btnSettings);
++        View panel = getLayoutInflater().inflate(R.layout.popup_inputs, root, false);
++        LinearLayout rows = panel.findViewById(R.id.rows);
++        PopupWindow popup = glassPopup(panel, (int) (200 * density));
++        addSettingsMenuRow(rows, popup, R.string.reorder, this::toggleReorder);
++        if (dockRow) addSettingsMenuRow(rows, popup, R.string.dock_edit, this::startDockEdit);
++        if (moduleCards) addSettingsMenuRow(rows, popup, R.string.module_cards, this::showModuleCards);
++        panel.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
++        popup.setWidth(Math.max((int) (200 * density), panel.getMeasuredWidth()));
++        dropIn(popup, panel, anchor, Gravity.START);
++        rows.getChildAt(0).requestFocus();
++    }
++
+     /** The header opens launcher settings directly; hold OK keeps the extra home actions available. */
+     private void showSettingsMenu() {
+         View anchor = popupAnchor(R.id.btnSettings);
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/PinPhotoActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/PinPhotoActivity.java
+new file mode 100644
+index 0000000..93de17c
+--- /dev/null
++++ b/launcher/app/src/main/java/com/gathin/tvhome/PinPhotoActivity.java
+@@ -0,0 +1,196 @@
++package com.gathin.tvhome;
++
++import android.app.Activity;
++import android.content.Intent;
++import android.graphics.Bitmap;
++import android.graphics.BitmapFactory;
++import android.os.Bundle;
++import android.view.LayoutInflater;
++import android.view.View;
++import android.view.ViewGroup;
++import android.widget.ImageView;
++import android.widget.TextView;
++
++import androidx.annotation.NonNull;
++import androidx.recyclerview.widget.GridLayoutManager;
++import androidx.recyclerview.widget.RecyclerView;
++
++import java.io.File;
++import java.util.ArrayList;
++import java.util.List;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.Executors;
++
++/**
++ * Display page, Pin a photo: the photos Home rotates through as small thumbnails ("Photo 1", "Photo 2", ... in the
++ * collection's order) and a "Keep this photo always" tick. OK on a photo returns its name and the tick to
++ * DisplayActivity, which puts it on Home; Back cancels. Only the thumbnails on screen (and the RecyclerView's few
++ * spares) hold a bitmap, each decoded small in the background and released when its view is recycled.
++ */
++public final class PinPhotoActivity extends Activity {
++    static final String EXTRA_PATHS = "com.gathin.tvhome.extra.PHOTO_PATHS";
++    static final String EXTRA_CURRENT = "com.gathin.tvhome.extra.CURRENT_PHOTO";
++    static final String EXTRA_KEEP = "com.gathin.tvhome.extra.KEEP_PHOTO";
++    static final String EXTRA_PICKED = "com.gathin.tvhome.extra.PICKED_PHOTO";
++    static final int COLUMNS = 5;
++
++    private final ExecutorService decoder = Executors.newSingleThreadExecutor();
++    private final List<File> photos = new ArrayList<>();
++    private RecyclerView grid;
++    private TextView keep;
++    private String current;
++    private int thumbWidth, thumbHeight;
++    private boolean destroyed;
++
++    @Override
++    protected void onCreate(Bundle state) {
++        super.onCreate(state);
++        Appearance.apply(this, Config.load(this));
++        setContentView(R.layout.activity_pin_photo);
++        ArrayList<String> paths = getIntent().getStringArrayListExtra(EXTRA_PATHS);
++        if (paths != null) for (String path : paths) photos.add(new File(path));
++        current = getIntent().getStringExtra(EXTRA_CURRENT);
++
++        keep = findViewById(R.id.pinKeep);
++        keep.setSelected(getIntent().getBooleanExtra(EXTRA_KEEP, false));
++        keep.setOnClickListener(v -> v.setSelected(!v.isSelected()));
++
++        float density = getResources().getDisplayMetrics().density;
++        int inner = getResources().getDisplayMetrics().widthPixels - Math.round(144 * density);
++        // A cell is a fifth of the row; the thumbnail leaves room for its ring (5dp) and a gap to the next one.
++        thumbWidth = Math.max(1, inner / COLUMNS - Math.round(26 * density));
++        thumbHeight = thumbWidth * 9 / 16;
++
++        grid = findViewById(R.id.pinGrid);
++        grid.setLayoutManager(new GridLayoutManager(this, COLUMNS));
++        grid.setItemAnimator(null);
++        grid.setAdapter(new Thumbs());
++        int start = Math.max(0, indexOf(photos, current));
++        grid.scrollToPosition(start);
++        grid.post(() -> {
++            RecyclerView.ViewHolder holder = grid.findViewHolderForAdapterPosition(start);
++            if (holder != null) holder.itemView.requestFocus();
++            else keep.requestFocus();
++        });
++    }
++
++    @Override
++    protected void onDestroy() {
++        destroyed = true;
++        grid.setAdapter(null);   // recycles the views, which releases their thumbnails
++        decoder.shutdownNow();
++        super.onDestroy();
++    }
++
++    private void pick(File photo) {
++        setResult(RESULT_OK, new Intent().putExtra(EXTRA_PICKED, photo.getName())
++                .putExtra(EXTRA_KEEP, keep.isSelected()));
++        finish();
++    }
++
++    static int indexOf(List<File> photos, String name) {
++        for (int i = 0; i < photos.size(); i++) if (photos.get(i).getName().equals(name)) return i;
++        return -1;
++    }
++
++    /** A thumbnail at least {@code width} x {@code height}, or null when the file cannot be read. */
++    static Bitmap decode(File file, int width, int height) {
++        try {
++            BitmapFactory.Options options = new BitmapFactory.Options();
++            options.inJustDecodeBounds = true;
++            BitmapFactory.decodeFile(file.getPath(), options);
++            if (options.outWidth <= 0 || options.outHeight <= 0) return null;
++            options.inJustDecodeBounds = false;
++            options.inSampleSize = WallpaperSize.sampleSize(options.outWidth, options.outHeight, width, height);
++            options.inPreferredConfig = Bitmap.Config.RGB_565;
++            Bitmap sampled = BitmapFactory.decodeFile(file.getPath(), options);
++            if (sampled == null) return null;
++            // Down to the size CENTER_CROP shows, so each thumbnail is about 100 KB, not the sample's 2-4x that.
++            float scale = Math.max(width / (float) sampled.getWidth(), height / (float) sampled.getHeight());
++            if (scale >= 1f) return sampled;
++            Bitmap small = Bitmap.createScaledBitmap(sampled, Math.max(1, Math.round(sampled.getWidth() * scale)),
++                    Math.max(1, Math.round(sampled.getHeight() * scale)), true);
++            if (small != sampled) sampled.recycle();
++            return small;
++        } catch (Exception | OutOfMemoryError failure) {
++            return null;
++        }
++    }
++
++    private static final class Holder extends RecyclerView.ViewHolder {
++        final ImageView thumb;
++        final TextView label;
++        File bound;
++        Bitmap bitmap;
++
++        Holder(View view) {
++            super(view);
++            thumb = view.findViewById(R.id.thumb);
++            label = view.findViewById(R.id.label);
++        }
++
++        void release() {
++            thumb.setImageDrawable(null);
++            if (bitmap != null) bitmap.recycle();
++            bitmap = null;
++            bound = null;
++        }
++    }
++
++    private final class Thumbs extends RecyclerView.Adapter<Holder> {
++        @NonNull
++        @Override
++        public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
++            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_pin_photo, parent, false);
++            view.setFocusable(true);
++            view.setClickable(true);
++            Holder holder = new Holder(view);
++            ViewGroup.LayoutParams size = holder.thumb.getLayoutParams();
++            size.width = thumbWidth;
++            size.height = thumbHeight;
++            holder.thumb.setLayoutParams(size);
++            holder.thumb.setClipToOutline(true);
++            view.setOnClickListener(v -> {
++                int position = holder.getBindingAdapterPosition();
++                if (position != RecyclerView.NO_POSITION) pick(photos.get(position));
++            });
++            return holder;
++        }
++
++        @Override
++        public void onBindViewHolder(@NonNull Holder holder, int position) {
++            File photo = photos.get(position);
++            holder.label.setText(getString(R.string.display_photo, position + 1));
++            holder.itemView.setSelected(photo.getName().equals(current));
++            holder.itemView.setContentDescription(holder.label.getText());
++            if (photo.equals(holder.bound)) return;
++            holder.release();
++            holder.bound = photo;
++            int width = thumbWidth, height = thumbHeight;
++            decoder.execute(() -> {
++                Bitmap decoded = decode(photo, width, height);
++                grid.post(() -> {
++                    if (decoded == null) return;
++                    if (destroyed || holder.bound != photo) {
++                        decoded.recycle();
++                        return;
++                    }
++                    Bitmap old = holder.bitmap;
++                    holder.bitmap = decoded;
++                    holder.thumb.setImageBitmap(decoded);
++                    if (old != null) old.recycle();
++                });
++            });
++        }
++
++        @Override
++        public void onViewRecycled(@NonNull Holder holder) {
++            holder.release();
++        }
++
++        @Override
++        public int getItemCount() {
++            return photos.size();
++        }
++    }
++}
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/QuickSettingsActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/QuickSettingsActivity.java
+index 8f5a1aa..195661e 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/QuickSettingsActivity.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/QuickSettingsActivity.java
+@@ -30,8 +30,8 @@ public final class QuickSettingsActivity extends Activity {
+         addRow(rows, R.drawable.ic_wifi, R.string.quick_network, 0, SystemSettings.intent(this, Settings.ACTION_WIFI_SETTINGS));
+         addRow(rows, R.drawable.ic_apps, R.string.quick_apps, R.string.quick_apps_hint,
+                 SystemSettings.intent(this, Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS));
+-        // Through Home, so it rebuilds with the new choices when Launcher settings closes.
+-        addRow(rows, R.drawable.ic_home_settings, R.string.launcher_settings, 0,
++        // Through Home, so it rebuilds with the new choices when Launcher settings closes (Style E: the Display page).
++        addRow(rows, R.drawable.ic_home_settings, Config.load(this).styleE() ? R.string.home_display : R.string.launcher_settings, 0,
+                 new Intent(this, MainActivity.class).setAction(MainActivity.ACTION_LAUNCHER_SETTINGS));
+         rows.getChildAt(0).requestFocus();
+     }
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/WallpaperPlayer.java b/launcher/app/src/main/java/com/gathin/tvhome/WallpaperPlayer.java
+index eea9f7c..6a4af2e 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/WallpaperPlayer.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/WallpaperPlayer.java
+@@ -42,6 +42,8 @@ final class WallpaperPlayer {
+     private final List<File> files;
+     private final long interval;
+     private final String order;
++    /** The Display page's "Always": the saved picture stays, even outside its wallpaper_moods group. */
++    private final boolean pinned;
+     private final SharedPreferences preferences;
+     private final ExecutorService decoder = Executors.newSingleThreadExecutor();
+     private final Random random = new Random();
+@@ -78,6 +80,7 @@ final class WallpaperPlayer {
+         dimColor = config.wallpaperDim > 0 ? (config.wallpaperDim * 255 / 100) << 24 : 0;
+         blurDim = config.blurDim;
+         order = config.wallpaperOrder;
++        pinned = config.wallpaperPinned;
+         preferences = context.getSharedPreferences("wallpaper_rotation", Context.MODE_PRIVATE);
+         moods = config.wallpaperMoods;
+         latitude = moods.isEmpty() ? "" : context.getString(R.string.latitude);
+@@ -163,7 +166,7 @@ final class WallpaperPlayer {
+ 
+     /** The pictures the rotation picks from now: wallpaper_moods' group for the time of day, or the whole collection. */
+     private List<File> playable() {
+-        if (moods.isEmpty()) return files;
++        if (moods.isEmpty() || pinned) return files;
+         LocalDateTime now = LocalDateTime.now();
+         if (!now.toLocalDate().equals(sunDay)) {
+             sunDay = now.toLocalDate();
+diff --git a/launcher/app/src/main/res/color/settings_hint_text.xml b/launcher/app/src/main/res/color/settings_hint_text.xml
+new file mode 100644
+index 0000000..6fd2955
+--- /dev/null
++++ b/launcher/app/src/main/res/color/settings_hint_text.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- A settings row's hint and state: dimmer than its title, following the title's colour on the focus fill. -->
++<selector xmlns:android="http://schemas.android.com/apk/res/android">
++    <item android:state_focused="true" android:color="?attr/choice_focus_text" android:alpha="0.72" />
++    <item android:color="?attr/text_secondary" />
++</selector>
+diff --git a/launcher/app/src/main/res/drawable/check_off.xml b/launcher/app/src/main/res/drawable/check_off.xml
+new file mode 100644
+index 0000000..11320e9
+--- /dev/null
++++ b/launcher/app/src/main/res/drawable/check_off.xml
+@@ -0,0 +1,5 @@
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="18dp" android:height="18dp" android:viewportWidth="24" android:viewportHeight="24">
++    <path android:fillColor="@android:color/transparent" android:strokeColor="#FF8E8E93"
++        android:strokeWidth="2" android:pathData="M12,2a10,10 0,1 0,0 20a10,10 0,1 0,0 -20" />
++</vector>
+diff --git a/launcher/app/src/main/res/drawable/settings_check.xml b/launcher/app/src/main/res/drawable/settings_check.xml
+new file mode 100644
+index 0000000..7ac98e5
+--- /dev/null
++++ b/launcher/app/src/main/res/drawable/settings_check.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- A tick box for a settings row: ticked while the row is selected. -->
++<selector xmlns:android="http://schemas.android.com/apk/res/android">
++    <item android:state_selected="true" android:drawable="@drawable/library_check" />
++    <item android:drawable="@drawable/check_off" />
++</selector>
+diff --git a/launcher/app/src/main/res/drawable/thumb_bg.xml b/launcher/app/src/main/res/drawable/thumb_bg.xml
+new file mode 100644
+index 0000000..ddb1762
+--- /dev/null
++++ b/launcher/app/src/main/res/drawable/thumb_bg.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- A thumbnail's rounded clip, and what shows while it is decoded. -->
++<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
++    <solid android:color="#26FFFFFF" />
++    <corners android:radius="8dp" />
++</shape>
+diff --git a/launcher/app/src/main/res/drawable/thumb_ring.xml b/launcher/app/src/main/res/drawable/thumb_ring.xml
+new file mode 100644
+index 0000000..2ce5917
+--- /dev/null
++++ b/launcher/app/src/main/res/drawable/thumb_ring.xml
+@@ -0,0 +1,19 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Pin a photo: a white ring round the focused thumbnail, a faint one round the photo on Home now. -->
++<selector xmlns:android="http://schemas.android.com/apk/res/android">
++    <item android:state_focused="true">
++        <shape android:shape="rectangle">
++            <solid android:color="@android:color/transparent" />
++            <corners android:radius="12dp" />
++            <stroke android:width="4dp" android:color="#FFFFFFFF" />
++        </shape>
++    </item>
++    <item android:state_selected="true">
++        <shape android:shape="rectangle">
++            <solid android:color="@android:color/transparent" />
++            <corners android:radius="12dp" />
++            <stroke android:width="2dp" android:color="#66FFFFFF" />
++        </shape>
++    </item>
++    <item android:drawable="@android:color/transparent" />
++</selector>
+diff --git a/launcher/app/src/main/res/layout/activity_display.xml b/launcher/app/src/main/res/layout/activity_display.xml
+index 92bc37e..2e326ab 100644
+--- a/launcher/app/src/main/res/layout/activity_display.xml
++++ b/launcher/app/src/main/res/layout/activity_display.xml
+@@ -57,8 +57,8 @@
+             <TextView android:id="@+id/displayEvery5" style="@style/SettingsColumnChoice" android:text="@string/display_minutes_5" />
+             <TextView android:id="@+id/displayEvery10" style="@style/SettingsColumnChoice" android:text="@string/display_minutes_10" />
+             <TextView android:id="@+id/displayEvery20" style="@style/SettingsColumnChoice" android:text="@string/display_minutes_20" />
+-            <TextView android:id="@+id/displayEvery30" style="@style/SettingsColumnChoice" android:text="@string/display_minutes_30" />
+             <TextView android:id="@+id/displayEvery60" style="@style/SettingsColumnChoice" android:text="@string/display_minutes_60" />
++            <TextView android:id="@+id/displayEveryAlways" style="@style/SettingsColumnChoice" android:text="@string/display_always" />
+         </LinearLayout>
+ 
+         <TextView
+@@ -67,6 +67,24 @@
+             android:layout_marginTop="18dp"
+             android:text="@string/display_next_photo" />
+ 
++        <LinearLayout
++            android:id="@+id/displayPin"
++            style="@style/SettingsCard">
++
++            <LinearLayout
++                android:layout_width="0dp"
++                android:layout_height="wrap_content"
++                android:layout_weight="1"
++                android:duplicateParentState="true"
++                android:orientation="vertical">
++
++                <TextView style="@style/SettingsCardTitle" android:text="@string/display_pin" />
++                <TextView style="@style/SettingsCardHint" android:text="@string/display_pin_hint" />
++            </LinearLayout>
++
++            <TextView android:id="@+id/displayPinState" style="@style/SettingsCardState" />
++        </LinearLayout>
++
+         <TextView
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+@@ -91,24 +109,84 @@
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+             android:layout_marginTop="18dp"
+-            android:text="@string/display_tiles_label"
++            android:text="@string/display_dock_label"
+             android:textColor="?attr/text_primary"
+             android:textSize="20sp" />
+ 
++        <TextView style="@style/SettingsSectionHint" android:text="@string/display_dock_hint" />
++
+         <LinearLayout
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+             android:layout_marginTop="10dp"
+             android:orientation="horizontal">
+ 
+-            <TextView android:id="@+id/displayTilesLogo" style="@style/SettingsColumnChoice" android:text="@string/display_tiles_logo" />
+-            <TextView android:id="@+id/displayTilesIcon" style="@style/SettingsColumnChoice" android:text="@string/display_tiles_icon" />
++            <TextView android:id="@+id/displayDockSolid" style="@style/SettingsColumnChoice" android:text="@string/display_dock_solid" />
++            <TextView android:id="@+id/displayDockGlass" style="@style/SettingsColumnChoice" android:text="@string/display_dock_glass" />
++            <TextView android:id="@+id/displayDockClear" style="@style/SettingsColumnChoice" android:text="@string/display_dock_clear" />
+         </LinearLayout>
+ 
++        <View
++            android:layout_width="match_parent"
++            android:layout_height="1dp"
++            android:layout_marginTop="30dp"
++            android:background="?attr/divider_strong" />
++
+         <TextView
+-            android:id="@+id/displayMore"
+-            style="@style/SettingsRow"
+-            android:layout_marginTop="28dp"
+-            android:text="@string/launcher_settings" />
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:layout_marginTop="22dp"
++            android:text="@string/display_more"
++            android:textColor="?attr/text_secondary"
++            android:textSize="24sp" />
++
++        <LinearLayout
++            android:id="@+id/displayAnimations"
++            style="@style/SettingsCard">
++
++            <TextView
++                style="@style/SettingsCardTitle"
++                android:layout_width="0dp"
++                android:layout_weight="1"
++                android:text="@string/display_animations" />
++
++            <TextView android:id="@+id/displayAnimationsState" style="@style/SettingsCardState" />
++        </LinearLayout>
++
++        <LinearLayout
++            android:id="@+id/displayAdvanced"
++            style="@style/SettingsCard">
++
++            <LinearLayout
++                android:layout_width="0dp"
++                android:layout_height="wrap_content"
++                android:layout_weight="1"
++                android:duplicateParentState="true"
++                android:orientation="vertical">
++
++                <TextView style="@style/SettingsCardTitle" android:text="@string/advanced_effects" />
++                <TextView style="@style/SettingsCardHint" android:text="@string/display_advanced_hint" />
++            </LinearLayout>
++
++            <TextView android:id="@+id/displayAdvancedState" style="@style/SettingsCardState" />
++        </LinearLayout>
++
++        <LinearLayout
++            android:id="@+id/displaySwitchHome"
++            style="@style/SettingsCard"
++            android:orientation="vertical">
++
++            <TextView style="@style/SettingsCardTitle" android:text="@string/display_switch_home" />
++            <TextView style="@style/SettingsCardHint" android:text="@string/display_switch_home_hint" />
++        </LinearLayout>
++
++        <LinearLayout
++            android:id="@+id/displayReset"
++            style="@style/SettingsCard"
++            android:orientation="vertical">
++
++            <TextView style="@style/SettingsCardTitle" android:text="@string/display_reset" />
++            <TextView style="@style/SettingsCardHint" android:text="@string/display_reset_hint" />
++        </LinearLayout>
+     </LinearLayout>
+ </ScrollView>
+diff --git a/launcher/app/src/main/res/layout/activity_pin_photo.xml b/launcher/app/src/main/res/layout/activity_pin_photo.xml
+new file mode 100644
+index 0000000..78157a5
+--- /dev/null
++++ b/launcher/app/src/main/res/layout/activity_pin_photo.xml
+@@ -0,0 +1,41 @@
++<?xml version="1.0" encoding="utf-8"?>
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    android:layout_width="match_parent"
++    android:layout_height="match_parent"
++    android:background="?attr/settings_bg"
++    android:orientation="vertical"
++    android:paddingStart="72dp"
++    android:paddingEnd="72dp"
++    android:paddingTop="38dp">
++
++    <TextView
++        android:layout_width="match_parent"
++        android:layout_height="wrap_content"
++        android:text="@string/display_pin"
++        android:textColor="?attr/text_primary"
++        android:textSize="34sp" />
++
++    <TextView
++        style="@style/SettingsSectionHint"
++        android:layout_marginTop="6dp"
++        android:text="@string/display_pin_pick"
++        android:textSize="16sp" />
++
++    <TextView
++        android:id="@+id/pinKeep"
++        style="@style/SettingsRow"
++        android:layout_marginTop="18dp"
++        android:drawableStart="@drawable/settings_check"
++        android:drawablePadding="14dp"
++        android:text="@string/display_pin_keep" />
++
++    <androidx.recyclerview.widget.RecyclerView
++        android:id="@+id/pinGrid"
++        android:layout_width="match_parent"
++        android:layout_height="0dp"
++        android:layout_weight="1"
++        android:layout_marginTop="14dp"
++        android:clipToPadding="false"
++        android:paddingBottom="30dp"
++        android:scrollbars="none" />
++</LinearLayout>
+diff --git a/launcher/app/src/main/res/layout/item_pin_photo.xml b/launcher/app/src/main/res/layout/item_pin_photo.xml
+new file mode 100644
+index 0000000..f8e18db
+--- /dev/null
++++ b/launcher/app/src/main/res/layout/item_pin_photo.xml
+@@ -0,0 +1,35 @@
++<?xml version="1.0" encoding="utf-8"?>
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    android:layout_width="match_parent"
++    android:layout_height="wrap_content"
++    android:gravity="center_horizontal"
++    android:orientation="vertical"
++    android:paddingTop="8dp"
++    android:paddingBottom="10dp">
++
++    <FrameLayout
++        android:id="@+id/ring"
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:background="@drawable/thumb_ring"
++        android:duplicateParentState="true"
++        android:padding="5dp">
++
++        <ImageView
++            android:id="@+id/thumb"
++            android:layout_width="160dp"
++            android:layout_height="90dp"
++            android:background="@drawable/thumb_bg"
++            android:importantForAccessibility="no"
++            android:scaleType="centerCrop" />
++    </FrameLayout>
++
++    <TextView
++        android:id="@+id/label"
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:layout_marginTop="6dp"
++        android:duplicateParentState="true"
++        android:textColor="?attr/text_primary"
++        android:textSize="16sp" />
++</LinearLayout>
+diff --git a/launcher/app/src/main/res/values/config.xml b/launcher/app/src/main/res/values/config.xml
+index 042120f..e4faeb6 100644
+--- a/launcher/app/src/main/res/values/config.xml
++++ b/launcher/app/src/main/res/values/config.xml
+@@ -59,6 +59,9 @@
+     <!-- The YouTube app to follow for "Last on YouTube" on the Shows screen: its package name, empty = off. It saves the
+          title and channel of videos watched for about 30 seconds, and needs the Shows notification listener
+          (docs/SHOWS.md). Android TV: com.google.android.youtube.tv. Fire TV: com.amazon.firetv.youtube. -->
++    <!-- Style E's Bluetooth tile: the screen it opens, as a component ("pkg/.Activity"). Empty: the TV's
++         add-accessory screen, else Bluetooth settings, else Settings. -->
++    <string name="bluetooth_target" translatable="false"></string>
+     <string name="youtube_package"></string>
+     <bool name="show_shows">false</bool>
+ 
+@@ -355,7 +358,7 @@
+ 
+     <!-- Module cards: an app that declares a card (docs/specs/card.md) can stand in for its tile with its own
+          label, caption and glow colour, once you answer Show on the prompt. false: never look for cards or ask. -->
+-    <bool name="module_cards">true</bool>
++    <bool name="module_cards">false</bool>
+ 
+     <!-- Reduced motion: for TVs whose GPU cannot keep up (MediaTek MT5895 on Android 10 is the known case).
+          true keeps the GPU drawing path but calms the movement and draws far fewer frames: the highlight
+diff --git a/launcher/app/src/main/res/values/strings.xml b/launcher/app/src/main/res/values/strings.xml
+index 0aaa707..e8bfc5b 100644
+--- a/launcher/app/src/main/res/values/strings.xml
++++ b/launcher/app/src/main/res/values/strings.xml
+@@ -237,16 +237,41 @@
+     <string name="display_minutes_5">5 min</string>
+     <string name="display_minutes_10">10 min</string>
+     <string name="display_minutes_20">20 min</string>
+-    <string name="display_minutes_30">30 min</string>
+     <string name="display_minutes_60">1 hour</string>
++    <string name="display_always">Always</string>
+     <string name="display_next_photo">Next photo</string>
+     <string name="display_no_photos">There is only one photo, so there is no next one.</string>
++    <string name="display_pin">Pin a photo</string>
++    <string name="display_pin_hint">Keep one photo on Home instead of rotating</string>
++    <string name="display_pin_off">Off – photos rotate</string>
++    <string name="display_pin_on">On – this photo stays</string>
++    <string name="display_pin_pick">Pick a photo for Home. OK shows it now; Back cancels.</string>
++    <string name="display_pin_keep">Keep this photo always</string>
++    <string name="display_pin_no_photos">There is only one photo, so there is nothing to pick.</string>
++    <!-- %1$d: the photo's place in the rotation, from 1. -->
++    <string name="display_photo">Photo %1$d</string>
+     <string name="display_darkness_label">All apps background</string>
+     <string name="display_dark_light">Light</string>
+     <string name="display_dark_medium">Medium</string>
+     <string name="display_dark_dark">Dark</string>
+     <string name="display_dark_darker">Darker</string>
+-    <string name="display_tiles_label">App tiles</string>
+-    <string name="display_tiles_logo">Logo and name</string>
+-    <string name="display_tiles_icon">Icon only</string>
++    <string name="display_dock_label">Dock band</string>
++    <string name="display_dock_hint">How much of the photo shows through behind the dock row</string>
++    <string name="display_dock_solid">Solid</string>
++    <string name="display_dock_glass">Glass</string>
++    <string name="display_dock_clear">Clear</string>
++    <string name="display_more">More</string>
++    <string name="display_animations">Animations</string>
++    <string name="display_advanced_hint">Lifted tiles, icon zoom, colour fades. Uses more memory</string>
++    <string name="display_switch_home">Switch Home app</string>
++    <string name="display_switch_home_hint">Go back to the TV\'s original Home (Google TV), or return to CleanYourTV</string>
++    <string name="display_switch_home_message">Choose what the Home button opens:\n• Google TV: the TV\'s original home screen\n• CleanYourTV: this home screen\nYou can switch back the same way at any time.</string>
++    <string name="display_switch_home_choose">Choose…</string>
++    <string name="display_reset">Reset to defaults</string>
++    <string name="display_reset_hint">Undo every choice on this page</string>
++    <string name="display_reset_title">Reset to defaults?</string>
++    <string name="display_reset_message">Tiles per row, photo timing, pinned photo, background, dock band, animations and advanced effects go back to how they started. Your app order and dock are kept.</string>
++    <string name="display_reset_confirm">Reset</string>
++    <!-- Style E: the settings-key panel's row that opens the Display page. -->
++    <string name="home_display">Home display</string>
+ </resources>
+diff --git a/launcher/app/src/main/res/values/styles.xml b/launcher/app/src/main/res/values/styles.xml
+index e10221a..110c8cc 100644
+--- a/launcher/app/src/main/res/values/styles.xml
++++ b/launcher/app/src/main/res/values/styles.xml
+@@ -145,4 +145,47 @@
+         <item name="android:layout_marginEnd">10dp</item>
+         <item name="android:gravity">center</item>
+     </style>
++
++    <!-- A settings row with a title, a hint line under it and a state at the end (Display page). -->
++    <style name="SettingsCard">
++        <item name="android:layout_width">match_parent</item>
++        <item name="android:layout_height">wrap_content</item>
++        <item name="android:layout_marginTop">12dp</item>
++        <item name="android:minHeight">52dp</item>
++        <item name="android:orientation">horizontal</item>
++        <item name="android:gravity">center_vertical</item>
++        <item name="android:paddingStart">18dp</item>
++        <item name="android:paddingEnd">18dp</item>
++        <item name="android:paddingTop">9dp</item>
++        <item name="android:paddingBottom">9dp</item>
++        <item name="android:background">@drawable/settings_choice_bg</item>
++        <item name="android:focusable">true</item>
++        <item name="android:clickable">true</item>
++    </style>
++    <style name="SettingsCardTitle">
++        <item name="android:layout_width">match_parent</item>
++        <item name="android:layout_height">wrap_content</item>
++        <item name="android:duplicateParentState">true</item>
++        <item name="android:textColor">@drawable/settings_choice_text</item>
++        <item name="android:textSize">18sp</item>
++    </style>
++    <style name="SettingsCardHint" parent="SettingsCardTitle">
++        <item name="android:layout_marginTop">2dp</item>
++        <item name="android:textColor">@color/settings_hint_text</item>
++        <item name="android:textSize">14sp</item>
++    </style>
++    <style name="SettingsCardState" parent="SettingsCardTitle">
++        <item name="android:layout_width">wrap_content</item>
++        <item name="android:layout_marginStart">16dp</item>
++        <item name="android:textColor">@color/settings_hint_text</item>
++        <item name="android:textSize">17sp</item>
++    </style>
++    <!-- Hint under a settings section's label (Dock band). -->
++    <style name="SettingsSectionHint">
++        <item name="android:layout_width">match_parent</item>
++        <item name="android:layout_height">wrap_content</item>
++        <item name="android:layout_marginTop">2dp</item>
++        <item name="android:textColor">?attr/text_secondary</item>
++        <item name="android:textSize">14sp</item>
++    </style>
+ </resources>
+diff --git a/launcher/app/src/test/java/com/gathin/tvhome/DisplayChoicesTest.java b/launcher/app/src/test/java/com/gathin/tvhome/DisplayChoicesTest.java
+index cd080d6..51b3599 100644
+--- a/launcher/app/src/test/java/com/gathin/tvhome/DisplayChoicesTest.java
++++ b/launcher/app/src/test/java/com/gathin/tvhome/DisplayChoicesTest.java
+@@ -17,9 +17,24 @@ public class DisplayChoicesTest {
+     public void photoIntervalFallsBackToTheThemeWhenNotChosen() {
+         assertEquals(20, Config.chosenRotation(0, 20));
+         assertEquals(5, Config.chosenRotation(5, 20));
++        assertEquals(30, Config.chosenRotation(30, 20));    // the old 30 min choice still rotates at 30
+         assertEquals(20, Config.chosenRotation(5000, 20));
+     }
+ 
++    @Test
++    public void alwaysKeepsThePhotoWhateverTheThemeInterval() {
++        // 0 minutes: WallpaperRotation.due never fires, so the pinned photo stays.
++        assertEquals(0, Config.chosenRotation(Config.ROTATION_ALWAYS, 20));
++        assertEquals(0, Config.chosenRotation(Config.ROTATION_ALWAYS, 0));
++        assertEquals(20, Config.chosenRotation(-2, 20));
++    }
++
++    @Test
++    public void unpinningRotatesAtTheThemeIntervalOrTheDefault() {
++        assertEquals(30, Config.unpinnedRotation(30));
++        assertEquals(Config.DEFAULT_ROTATION_MINUTES, Config.unpinnedRotation(0));
++    }
++
+     @Test
+     public void backgroundDarknessFallsBackToTheThemeWhenNotChosen() {
+         assertEquals(45, Config.chosenBlurDim(-1, 45));
+diff --git a/launcher/app/src/test/java/com/gathin/tvhome/DockOpacityTest.java b/launcher/app/src/test/java/com/gathin/tvhome/DockOpacityTest.java
+index 07db364..c9b91e6 100644
+--- a/launcher/app/src/test/java/com/gathin/tvhome/DockOpacityTest.java
++++ b/launcher/app/src/test/java/com/gathin/tvhome/DockOpacityTest.java
+@@ -22,4 +22,17 @@ public class DockOpacityTest {
+         assertEquals(80, Config.chosenDockOpacity(29, 80));
+         assertEquals(80, Config.chosenDockOpacity(101, 80));
+     }
++
++    @Test public void theGlassBandFadesFromItsOwnAlpha() {
++        // Abyss's glass band colour is #14FFFFFF: Solid keeps it, Glass and Clear only ever let more photo through.
++        assertEquals(0x14FFFFFF, DockDecoration.bandColor(0x14FFFFFF, 100, true));
++        assertEquals(0x0CFFFFFF, DockDecoration.bandColor(0x14FFFFFF, 60, true));
++        assertEquals(0x06FFFFFF, DockDecoration.bandColor(0x14FFFFFF, 30, true));
++        assertEquals(0x99141416, DockDecoration.bandColor(0xFF141416, 60, true));
++    }
++
++    @Test public void thePlainBandTakesTheOpacityItself() {
++        assertEquals(0xFF141416, DockDecoration.bandColor(0xFF141416, 100, false));
++        assertEquals(0x99141416, DockDecoration.bandColor(0xFF141416, 60, false));
++    }
+ }
