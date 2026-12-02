@@ -1,0 +1,38 @@
+12-02 13:39:19.037 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.gathin.tvhome activity=com.gathin.tvhome.MainActivity isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:21.046 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.gathin.tvhome activity=com.gathin.tvhome.MainActivity isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:23.056 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.gathin.tvhome activity=com.gathin.tvhome.MainActivity isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:25.065 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.gathin.tvhome activity=com.gathin.tvhome.MainActivity isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:27.075 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.gathin.tvhome activity=com.gathin.tvhome.MainActivity isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:29.085 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.gathin.tvhome activity=com.gathin.tvhome.MainActivity isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:31.093 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.gathin.tvhome activity=com.gathin.tvhome.MainActivity isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:33.101 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.gathin.tvhome activity=com.gathin.tvhome.MainActivity isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:35.110 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.gathin.tvhome activity=com.gathin.tvhome.MainActivity isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:36.008 I/ActivityTaskManager(  828): START u0 {act=com.google.android.intent.action.CONNECT_INPUT flg=0x10000000 cmp=com.android.tv.settings/.accessories.AddAccessoryActivity} from uid 10110
+12-02 13:39:36.008 W/ActivityTaskManager(  828): Permission Denial: starting Intent { act=com.google.android.intent.action.CONNECT_INPUT flg=0x10000000 cmp=com.android.tv.settings/.accessories.AddAccessoryActivity } from ProcessRecord{f2e7fb4 31694:com.gathin.tvhome/u0a110} (pid=31694, uid=10110) requires android.permission.BLUETOOTH_ADMIN
+12-02 13:39:36.047 I/ActivityTaskManager(  828): START u0 {act=android.settings.BLUETOOTH_SETTINGS flg=0x10000000} from uid 10110
+12-02 13:39:36.049 I/ActivityTaskManager(  828): START u0 {act=android.settings.SETTINGS flg=0x10000000 cmp=com.android.tv.settings/.MainSettings} from uid 10110
+12-02 13:39:36.050 D/MonitorActivityController( 1366): ** Activity starting: Intent { act=android.settings.SETTINGS cmp=com.android.tv.settings/.MainSettings } : com.android.tv.settings
+12-02 13:39:36.057 I/LiveTVLauncher( 1366): start pkg:com.android.tv.settingsmEnabled:0 mCompleted:false
+12-02 13:39:36.065 W/ActivityTaskManager(  828): Tried to set launchTime (0) < mLastActivityLaunchTime (33002141)
+12-02 13:39:36.088 I/ActivityTaskManager(  828): START u0 {act=com.google.android.apps.tv.ACTIVE_ACCOUNT_REAUTH pkg=com.google.android.apps.tv.launcherx cmp=com.google.android.apps.tv.launcherx/.profile.core.AccountVerificationActivity} from uid 1000
+12-02 13:39:36.096 D/agent.tvmenusettingsservice( 1366): Current running package name = com.android.tv.settings
+12-02 13:39:36.096 D/agent.tvmenusettingsservice( 1366): isNetFlix = com.android.tv.settings   isPreNetflix = com.google.android.apps.tv.dreamx
+12-02 13:39:36.127 W/ActivityTaskManager(  828): Tried to set launchTime (0) < mLastActivityLaunchTime (33002556)
+12-02 13:39:36.137 D/agent.tvmenusettingsservice( 1366): isNetFlix = com.google.android.apps.tv.launcherx   isPreNetflix = com.android.tv.settings
+12-02 13:39:36.213 D/MonitorActivityController( 1366): ** Activity resuming: com.android.tv.settings
+12-02 13:39:36.428 E/BufferQueueProducer(  425): [com.android.tv.settings/com.android.tv.settings.MainSettings#0](id:1a90000016a,api:0,p:-1,c:425) disconnect: not connected (req=1)
+12-02 13:39:36.574 I/GoogleInputMethodService( 1663): GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.android.tv.settings, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-02 13:39:36.978 D/SkyUtils(31839): top activity com.gathin.tvhome.MainActivity
+12-02 13:39:37.121 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:39.121 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:41.122 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:43.129 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:45.136 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:47.145 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:49.150 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:51.156 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:53.165 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:55.174 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:57.182 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:39:59.182 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:40:01.189 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false

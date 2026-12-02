@@ -1,0 +1,89 @@
+    mResumedActivity: ActivityRecord{752656c u0 com.android.tv.settings/.MainSettings t13386}
+Failed to write while dumping service activity: Broken pipe
+  ACTIVITY com.android.vending/com.google.android.finsky.tvmainactivity.TvMainActivity 351f48 pid=28867
+    Local Activity 8c39135 State:
+      Active Fragments in 2bec219:
+        #0: gog{2b272de #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+          mFragmentId=#0 mContainerId=#0 mTag=androidx.lifecycle.LifecycleDispatcher.report_fragment_tag
+          mState=3 mIndex=0 mWho=android:fragment:0 mBackStackNesting=0
+          mFragmentManager=FragmentManager{2bec219 in HostCallbacks{aaebcbf}}
+          Child FragmentManager{4a2bf8c in gog{2b272de}}:
+            FragmentManager misc state:
+              mContainer=android.app.Fragment$1@1f066d5
+              mParent=gog{2b272de #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+      Added Fragments:
+        #0: gog{2b272de #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+      FragmentManager misc state:
+                    com.google.android.finsky.tvaggregatedhomefragment.view.TvAggregatedHomeView{7e13548 V.E...... .......D 0,0-1920,1080 #7f0b0887 app:id/0_resource_name_obfuscated}
+                        com.google.android.finsky.tvaggregatedhomefragment.view.TvTabLayout{d84106 V.E...... .......D 1424,60-1808,156 #7f0b0c4f app:id/0_resource_name_obfuscated}
+                          com.google.android.finsky.tvbrowsefragment.view.BrowseView{c30a9c1 V.E...... .......D 0,0-1920,1080 #7f0b0887 app:id/0_resource_name_obfuscated}
+    Local FragmentActivity 8c39135 State:
+      mCreated=true mResumed=false mStopped=true    Active Fragments:
+        mFragmentId=#7f0b02d9 mContainerId=#7f0b02d9 mTag=null
+        mFragmentManager=FragmentManager{5d67347 in aw{358e774}}}
+        mArguments=Bundle[{finsky.PageFragment.toc=nsv@b18149d, finsky.UrlBasedPageFragment.url=androidTvHome, finsky.loggingcontextsource.ARGUMENT_KEY_LOGGING_CONTEXT=Bundle[{com.google.android.finsky.analytics.LoggingContext.KEY_LAST_EVENT_ID=1480507301, com.google.android.finsky.analytics.LoggingContext.KEY_ACCOUNT=null, com.google.android.finsky.analytics.LoggingContext.KEY_USE_DEFAULT_LOGGER=true}]}]
+        mSavedViewState={2131427428=android.view.AbsSavedState$1@df6cd12, 2131427560=android.view.AbsSavedState$1@df6cd12, 2131427689=android.view.AbsSavedState$1@df6cd12, 2131427809=android.view.AbsSavedState$1@df6cd12, 2131428010=android.view.AbsSavedState$1@df6cd12, 2131428235=android.view.AbsSavedState$1@df6cd12, 2131428383=android.view.AbsSavedState$1@df6cd12, 2131428386=android.view.AbsSavedState$1@df6cd12, 2131428389=android.view.AbsSavedState$1@df6cd12, 2131428603=android.view.AbsSavedState$1@df6cd12, 2131428725=android.view.View$BaseSavedState@27cfce3, 2131428785=android.view.AbsSavedState$1@df6cd12, 2131428823=android.view.AbsSavedState$1@df6cd12, 2131429024=android.view.AbsSavedState$1@df6cd12, 2131429281=android.view.AbsSavedState$1@df6cd12, 2131429403=android.view.AbsSavedState$1@df6cd12, 2131429511=android.view.AbsSavedState$1@df6cd12, 2131429602=android.view.AbsSavedState$1@df6cd12, 2131430012=android.view.AbsSavedState$1@df6cd12, 2131430101=android.view.View$BaseSavedState@ed706e0, 2131430164=android.view.AbsSavedState$1@df6cd12, 2131430479=android.view.AbsSavedState$1@df6cd12, 2131430691=FragmentPager.SavedState{6e65d99 position=0}}
+        Child FragmentManager{df0a85e in xvw{5f00e75}}}:
+          Active Fragments:
+              mFragmentId=#7f0b0d23 mContainerId=#7f0b0d23 mTag=android:switcher:2131430691:1
+              mFragmentManager=FragmentManager{df0a85e in xvw{5f00e75}}}
+              mParentFragment=xvw{5f00e75} (f815ecbd-a309-4f59-9300-73bf1a85dd0e id=0x7f0b02d9)
+              mArguments=Bundle[{finsky.PageFragment.toc=nsv@b18149d, xxh:serverLogsCookie=[8, 1, 18, 19, 8, 22, 16, 3, 26, 11, 65, 80, 80, 76, 73, 67, 65, 84, 73, 79, 78, 104, 1, -86, 2, 56, 10, 54, 10, 14, 65, 80, 80, 83, 95, 72, 79, 77, 69, 95, 80, 65, 71, 69, 34, 36, 8, 1, 18, 11, 65, 80, 80, 76, 73, 67, 65, 84, 73, 79, 78, 34, 19, 8, -57, -97, -59, -22, -65, -78, -104, 3, 21, 34, -34, 27, 0, 29, 73, 87, 51, -23], xxh:pageTypeId=1, finsky.UrlBasedPageFragment.url=getAndroidTvHomeStream?n=10&cat=APPLICATION, xxh:shouldUseHardCodedMyAppsResponse=false, xxh:layoutResArg=2131625287, finsky.loggingcontextsource.ARGUMENT_KEY_LOGGING_CONTEXT=Bundle[{com.google.android.finsky.analytics.LoggingContext.KEY_LAST_EVENT_ID=1480507301, com.google.android.finsky.analytics.LoggingContext.KEY_ACCOUNT=null, com.google.android.finsky.analytics.LoggingContext.KEY_USE_DEFAULT_LOGGER=true}]}]
+              Child FragmentManager{855b10c in xxh{86eb03e}}}:
+                FragmentManager misc state:
+              mFragmentId=#7f0b0d23 mContainerId=#7f0b0d23 mTag=android:switcher:2131430691:2
+              mFragmentManager=FragmentManager{df0a85e in xvw{5f00e75}}}
+              mParentFragment=xvw{5f00e75} (f815ecbd-a309-4f59-9300-73bf1a85dd0e id=0x7f0b02d9)
+              mArguments=Bundle[{finsky.PageFragment.toc=nsv@b18149d, xxh:serverLogsCookie=[8, 1, 18, 12, 8, 22, 16, 3, 26, 4, 71, 65, 77, 69, 104, 1, -86, 2, 50, 10, 48, 10, 15, 71, 65, 77, 69, 83, 95, 72, 79, 77, 69, 95, 80, 65, 71, 69, 34, 29, 8, 1, 18, 4, 71, 65, 77, 69, 34, 19, 8, -57, -97, -59, -22, -65, -78, -104, 3, 21, 34, -34, 27, 0, 29, 73, 87, 51, -23], xxh:pageTypeId=11, finsky.UrlBasedPageFragment.url=getAndroidTvHomeStream?n=10&cat=GAME, xxh:shouldUseHardCodedMyAppsResponse=false, xxh:layoutResArg=2131625287, finsky.loggingcontextsource.ARGUMENT_KEY_LOGGING_CONTEXT=Bundle[{com.google.android.finsky.analytics.LoggingContext.KEY_LAST_EVENT_ID=1480507301, com.google.android.finsky.analytics.LoggingContext.KEY_ACCOUNT=null, com.google.android.finsky.analytics.LoggingContext.KEY_USE_DEFAULT_LOGGER=true}]}]
+              Child FragmentManager{c7b255b in xxh{d41dd0e}}}:
+                FragmentManager misc state:
+              mFragmentId=#7f0b0d23 mContainerId=#7f0b0d23 mTag=android:switcher:2131430691:0
+              mFragmentManager=FragmentManager{df0a85e in xvw{5f00e75}}}
+              mParentFragment=xvw{5f00e75} (f815ecbd-a309-4f59-9300-73bf1a85dd0e id=0x7f0b02d9)
+--- dumpsys window focus ---
+  mCurrentFocus=Window{9006622 u0 com.android.tv.settings/com.android.tv.settings.MainSettings}
+  mFocusedApp=ActivityRecord{752656c u0 com.android.tv.settings/.MainSettings t13386}
+--- settings task activities ---
+    mResumedActivity: ActivityRecord{752656c u0 com.android.tv.settings/.MainSettings t13386}
+      intent={act=android.settings.SETTINGS flg=0x10800000 cmp=com.android.tv.settings/.MainSettings}
+      mActivityComponent=com.android.tv.settings/.MainSettings
+      Activities=[ActivityRecord{752656c u0 com.android.tv.settings/.MainSettings t13386}]
+      * Hist #0: ActivityRecord{752656c u0 com.android.tv.settings/.MainSettings t13386}
+          Intent { act=android.settings.SETTINGS flg=0x10800000 cmp=com.android.tv.settings/.MainSettings }
+          mActivityComponent=com.android.tv.settings/.MainSettings
+          windows=[Window{9006622 u0 com.android.tv.settings/com.android.tv.settings.MainSettings}]
+    Resumed: ActivityRecord{752656c u0 com.android.tv.settings/.MainSettings t13386}
+  ResumedActivity: ActivityRecord{752656c u0 com.android.tv.settings/.MainSettings t13386}
+  mCurrentFocus=Window{9006622 u0 com.android.tv.settings/com.android.tv.settings.MainSettings}
+  mFocusedApp=ActivityRecord{752656c u0 com.android.tv.settings/.MainSettings t13386}
+        * ActivityRecord{752656c u0 com.android.tv.settings/.MainSettings t13386}
+    mFocusedWindow=Window{9006622 u0 com.android.tv.settings/com.android.tv.settings.MainSettings}
+    mTopFullscreenOpaqueWindowState=Window{9006622 u0 com.android.tv.settings/com.android.tv.settings.MainSettings}
+    mTopFullscreenOpaqueOrDimmingWindowState=Window{9006622 u0 com.android.tv.settings/com.android.tv.settings.MainSettings}
+    ITYPE_IME -> Window{9006622 u0 com.android.tv.settings/com.android.tv.settings.MainSettings}
+    WindowStateAnimator{8995423 com.android.tv.settings/com.android.tv.settings.MainSettings}:
+--- activity top settings/accessory fragments ---
+TASK 1000:com.android.tv.settings id=13386 userId=0
+  ACTIVITY com.android.tv.settings/.MainSettings 752656c pid=31839
+      context: com.android.tv.settings.MainSettings@1a9ff60
+      client: com.android.tv.settings.MainSettings@1a9ff60 (android.os.BinderProxy@8428f48)
+      mCreated=true mResumed=true mStopped=false    Active Fragments:    SettingsFragment{c930598} (ed0d6d5f-9263-490c-b809-6d16941e2dc7) id=0x1020002 com.android.tv.settings.MainSettings.SETTINGS_FRAGMENT}
+        mFragmentId=#1020002 mContainerId=#1020002 mTag=com.android.tv.settings.MainSettings.SETTINGS_FRAGMENT
+        mArguments=Bundle[{fragmentClassName=com.android.tv.settings.MainFragment}]
+          Active Fragments:          MainFragment{6062e1c} (24545145-f6ac-4b7a-b18f-3bb277a94244) id=0x7f0a010c com.android.tv.settings.TwoPanelSettingsFragment.PREFERENCE_FRAGMENT}
+              mFragmentId=#7f0a010c mContainerId=#7f0a010c mTag=com.android.tv.settings.TwoPanelSettingsFragment.PREFERENCE_FRAGMENT
+              mParentFragment=SettingsFragment{c930598} (ed0d6d5f-9263-490c-b809-6d16941e2dc7) id=0x1020002 com.android.tv.settings.MainSettings.SETTINGS_FRAGMENT}
+              mArguments=Bundle[{fragmentClassName=com.android.tv.settings.MainFragment}]
+                  mParent=MainFragment{6062e1c} (24545145-f6ac-4b7a-b18f-3bb277a94244) id=0x7f0a010c com.android.tv.settings.TwoPanelSettingsFragment.PREFERENCE_FRAGMENT}
+              mParentFragment=SettingsFragment{c930598} (ed0d6d5f-9263-490c-b809-6d16941e2dc7) id=0x1020002 com.android.tv.settings.MainSettings.SETTINGS_FRAGMENT}
+              mArguments=Bundle[{TAG_TARGET_URI=content://com.android.tv.settings.accessories.sliceprovider/general, TAG_SCREEN_TITLE=Remotes & Accessories}]
+          DummyFragment{a8533e5} (325852b3-86ee-4a80-8c20-6d6ddac7bec1) id=0x7f0a010f com.android.tv.settings.TwoPanelSettingsFragment.PREVIEW_FRAGMENT}
+              mFragmentId=#7f0a010f mContainerId=#7f0a010f mTag=com.android.tv.settings.TwoPanelSettingsFragment.PREVIEW_FRAGMENT
+              mParentFragment=SettingsFragment{c930598} (ed0d6d5f-9263-490c-b809-6d16941e2dc7) id=0x1020002 com.android.tv.settings.MainSettings.SETTINGS_FRAGMENT}
+                  mParent=DummyFragment{a8533e5} (325852b3-86ee-4a80-8c20-6d6ddac7bec1) id=0x7f0a010f com.android.tv.settings.TwoPanelSettingsFragment.PREVIEW_FRAGMENT}
+            #1: DummyFragment{a8533e5} (325852b3-86ee-4a80-8c20-6d6ddac7bec1) id=0x7f0a010f com.android.tv.settings.TwoPanelSettingsFragment.PREVIEW_FRAGMENT}
+            #0: BackStackEntry{1f04c8 #0 remove com.android.tv.settings.MainFragment}
+              mName=remove com.android.tv.settings.MainFragment mIndex=0 mCommitted=true
+                Op #0: REMOVE MainFragment{6062e1c} (24545145-f6ac-4b7a-b18f-3bb277a94244) id=0x7f0a010c com.android.tv.settings.TwoPanelSettingsFragment.PREFERENCE_FRAGMENT}
+            mParent=SettingsFragment{c930598} (ed0d6d5f-9263-490c-b809-6d16941e2dc7) id=0x1020002 com.android.tv.settings.MainSettings.SETTINGS_FRAGMENT}
+      #0: SettingsFragment{c930598} (ed0d6d5f-9263-490c-b809-6d16941e2dc7) id=0x1020002 com.android.tv.settings.MainSettings.SETTINGS_FRAGMENT}

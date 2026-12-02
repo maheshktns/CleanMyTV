@@ -1,0 +1,24 @@
+        7776ebf com.gathin.tvhome/.HomeKeyService filter 852898c permission android.permission.BIND_ACCESSIBILITY_SERVICE
+        77a419 com.gathin.tvhome/.MediaWatcher filter b46acde permission android.permission.BIND_NOTIFICATION_LISTENER_SERVICE
+        android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ REVOKE_WHEN_REQUESTED]
+        android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        f5568d5 com.gathin.tvhome/.ClockDream filter 70cb8ea permission android.permission.BIND_DREAM_SERVICE
+        fbe37db com.gathin.tvhome/.InputKeyService filter 764b278 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+      android.permission.ACCESS_COARSE_LOCATION
+      android.permission.ACCESS_FINE_LOCATION
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      android.permission.INTERNET
+      android.permission.INTERNET: granted=true
+      android.permission.KILL_BACKGROUND_PROCESSES
+      android.permission.KILL_BACKGROUND_PROCESSES: granted=true
+      android.permission.PACKAGE_USAGE_STATS
+      android.permission.WRITE_SECURE_SETTINGS
+      runtime permissions:
+      yandex.tv.permission.ACCESS_TV_SOURCE
+    install permissions:
+    installPermissionsFixed=true
+    requested permissions:

@@ -1,0 +1,99 @@
+          Action: "android.bluetooth.adapter.action.REQUEST_DISCOVERABLE"
+          Action: "android.bluetooth.adapter.action.REQUEST_ENABLE"
+          Action: "android.bluetooth.device.action.ACL_CONNECTED"
+          Action: "android.bluetooth.device.action.BOND_STATE_CHANGED"
+          Action: "android.bluetooth.device.action.PAIRING_REQUEST"
+          Action: "android.bluetooth.devicepicker.action.LAUNCH"
+        40c827a com.android.tv.settings/.accessories.BluetoothPairingDialog filter d70ea2b
+        635349c com.android.tv.settings/.accessories.AddAccessoryActivity filter 7571ea5
+        660a882 com.android.tv.settings/.accessories.BluetoothRequestPermissionActivity filter 10b8b93
+        8aefe88 com.android.tv.settings/.accessories.BluetoothDevicePickerActivity filter 9400021
+        8b239eb com.android.tv.settings/.accessories.BluetoothPairingRequest filter 84a7348
+        8b744d5 com.android.tv.settings/.accessories.ConnectedDevicesSliceProvider filter ebf64ea
+        [com.smartdevice.bleconnectservice,com.mediatek.tv.service,com.android.inputdevices,com.android.providers.settings,com.android.location.fused,com.smartdevice.factory,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.smartdevice.dailymanage,com.smartdevice.aftersale,com.android.wallpaperbackup,com.android.networkstack.inprocess,com.tianci.localmedia,com.android.networkstack.tethering.inprocess,com.mediatek.android.boot.appsplashscreen,com.google.android.tv.assistant,com.android.tv.settings,com.android.localtransport,com.mediatek.OledFuctionService,com.smartdevice.duplebluetooth,fusion.android.tv.demo,com.coocaa.demonow.lightining,com.smartdevice.setupwraith,com.smartdevice.myapp,com.mstar.android.tv.disclaimercustomization,com.mediatek.androidbox,com.android.keychain,com.smartdevice.livetv,com.smartdevice.dtv.icast,com.android.dynsystem,android,mediatek.factorymenu.ui]
+        a1e7865 com.android.tv.settings/.accessories.BluetoothDeviceConnected filter ac6393a
+        com.android.bluetooth
+        com.google.android.tv.remote.service
+      PackageSetting{98402a2 com.smartdevice.duplebluetooth/1000}
+      [com.smartdevice.bleconnectservice,com.mediatek.tv.service,com.android.inputdevices,com.android.providers.settings,com.android.location.fused,com.smartdevice.factory,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.smartdevice.dailymanage,com.smartdevice.aftersale,com.android.wallpaperbackup,com.android.networkstack.inprocess,com.tianci.localmedia,com.android.networkstack.tethering.inprocess,com.mediatek.android.boot.appsplashscreen,com.google.android.tv.assistant,com.android.tv.settings,com.android.localtransport,com.mediatek.OledFuctionService,com.smartdevice.duplebluetooth,fusion.android.tv.demo,com.coocaa.demonow.lightining,com.smartdevice.setupwraith,com.smartdevice.myapp,com.mstar.android.tv.disclaimercustomization,com.mediatek.androidbox,com.android.keychain,com.smartdevice.livetv,com.smartdevice.dtv.icast,com.android.dynsystem,android,mediatek.factorymenu.ui]:
+      android.bluetooth.adapter.action.REQUEST_DISCOVERABLE:
+      android.bluetooth.adapter.action.REQUEST_ENABLE:
+      android.bluetooth.device.action.ACL_CONNECTED:
+      android.bluetooth.device.action.BOND_STATE_CHANGED:
+      android.bluetooth.device.action.PAIRING_REQUEST:
+      android.bluetooth.devicepicker.action.LAUNCH:
+      android.permission.BLUETOOTH
+      android.permission.BLUETOOTH: granted=true
+      android.permission.BLUETOOTH_ADMIN
+      android.permission.BLUETOOTH_ADMIN: granted=true
+      android.permission.BLUETOOTH_CONNECT
+      android.permission.BLUETOOTH_PRIVILEGED: granted=true
+      com.android.bluetooth:
+      com.google.android.tv.remote.service:
+      com.smartdevice.duplebluetooth.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.tv.bluetooth.receiver: granted=true
+    Provider{8b744d5 com.android.tv.settings/.accessories.ConnectedDevicesSliceProvider}
+    [com.smartdevice.bleconnectservice,com.mediatek.tv.service,com.android.inputdevices,com.android.providers.settings,com.android.location.fused,com.smartdevice.factory,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.smartdevice.dailymanage,com.smartdevice.aftersale,com.android.wallpaperbackup,com.android.networkstack.inprocess,com.tianci.localmedia,com.android.networkstack.tethering.inprocess,com.mediatek.android.boot.appsplashscreen,com.google.android.tv.assistant,com.android.tv.settings,com.android.localtransport,com.mediatek.OledFuctionService,com.smartdevice.duplebluetooth,fusion.android.tv.demo,com.coocaa.demonow.lightining,com.smartdevice.setupwraith,com.smartdevice.myapp,com.mstar.android.tv.disclaimercustomization,com.mediatek.androidbox,com.android.keychain,com.smartdevice.livetv,com.smartdevice.dtv.icast,com.android.dynsystem,android,mediatek.factorymenu.ui]
+    [com.smartdevice.bleconnectservice,com.mediatek.tv.service,com.android.inputdevices,com.android.providers.settings,com.android.location.fused,com.smartdevice.factory,com.smartdevice.dailyshortcut,com.smartdevice.leanbacklauncher.customizer,com.smartdevice.dailymanage,com.smartdevice.aftersale,com.android.wallpaperbackup,com.android.networkstack.inprocess,com.tianci.localmedia,com.android.networkstack.tethering.inprocess,com.mediatek.android.boot.appsplashscreen,com.google.android.tv.assistant,com.android.tv.settings,com.android.localtransport,com.mediatek.OledFuctionService,com.smartdevice.duplebluetooth,fusion.android.tv.demo,com.coocaa.demonow.lightining,com.smartdevice.setupwraith,com.smartdevice.myapp,com.mstar.android.tv.disclaimercustomization,com.mediatek.androidbox,com.android.keychain,com.smartdevice.livetv,com.smartdevice.dtv.icast,com.android.dynsystem,android,mediatek.factorymenu.ui]:
+  [com.android.tv.settings.accessories.sliceprovider]:
+  com.android.tv.settings/.accessories.ConnectedDevicesSliceProvider:
+        android.permission.ACCESS_BACKGROUND_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.CAMERA: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.CAMERA: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.GET_ACCOUNTS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.PROCESS_OUTGOING_CALLS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.PROCESS_OUTGOING_CALLS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_CONTACTS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT]
+        android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_PHONE_STATE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_PHONE_STATE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_TV_LISTINGS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        com.google.android.permissioncontroller
+      android.intent.category.MASTER_CLEAR.permission.C2D_MESSAGE: granted=true
+      android.permission.ACCESS_CONTEXT_HUB: granted=true
+      android.permission.ACCESS_INSTANT_APPS: granted=true
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      android.permission.BACKUP
+      android.permission.BACKUP: granted=true
+      android.permission.BIND_ATTENTION_SERVICE: granted=true
+      android.permission.BIND_JOB_SERVICE: granted=true
+      android.permission.BIND_NETWORK_RECOMMENDATION_SERVICE: granted=true
+      android.permission.BLUETOOTH
+      android.permission.BLUETOOTH: granted=true
+      android.permission.BLUETOOTH_ADMIN
+      android.permission.BLUETOOTH_ADMIN: granted=true
+      android.permission.BLUETOOTH_CONNECT
+      android.permission.BLUETOOTH_PRIVILEGED: granted=true
+      android.permission.BROADCAST_STICKY: granted=true
+      android.permission.CHANGE_CONFIGURATION: granted=true
+      android.permission.CHANGE_NETWORK_STATE: granted=true
+      android.permission.CHANGE_OVERLAY_PACKAGES: granted=true
+      android.permission.CHANGE_WIFI_MULTICAST_STATE: granted=true
+      android.permission.CHANGE_WIFI_STATE
+      android.permission.CHANGE_WIFI_STATE: granted=true
+      android.permission.CLEAR_APP_CACHE: granted=true
+      android.permission.CLEAR_APP_USER_DATA
+      android.permission.CLEAR_APP_USER_DATA: granted=true
+      android.permission.CONFIGURE_WIFI_DISPLAY: granted=true
+      android.permission.CONFIRM_FULL_BACKUP: granted=true
+      android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS: granted=true
+      android.permission.CONTROL_DEVICE_LIGHTS: granted=true
+      android.permission.CONTROL_VPN: granted=true
+      android.permission.DELETE_CACHE_FILES
+      android.permission.DELETE_CACHE_FILES: granted=true
+      android.permission.DEVICE_POWER
+      android.permission.DEVICE_POWER: granted=true
+      android.permission.DIAGNOSTIC: granted=true
+      android.permission.DISABLE_KEYGUARD: granted=true
+      android.permission.DUMP
+      android.permission.DUMP: granted=true
+      android.permission.FORCE_STOP_PACKAGES
+      android.permission.FORCE_STOP_PACKAGES: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true

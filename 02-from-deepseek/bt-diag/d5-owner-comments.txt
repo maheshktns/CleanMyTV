@@ -1,0 +1,21 @@
+BT-DIAG - OWNER COMMENTS (steps 1 to 3)
+Date: 2026-12-02
+
+Step 1 (press the Bluetooth tile):
+Owner put focus on Bluetooth and said "ok". After the log was cleared, the owner pressed OK and said "pressed".
+The tile again opened the main TV Settings (mResumedActivity com.android.tv.settings/.MainSettings).
+No owner comment beyond that; d1-press-log.txt shows the reason (see below).
+
+Step 2 (accessories screen started by ADB):
+Owner had no separate comment. The screenshot d2-connect-input.png shows the "Searching for accessories..."
+screen, and mResumedActivity was com.android.tv.settings/.accessories.AddAccessoryActivity.
+So this screen does exist and opens when started from the shell.
+
+Step 3 (the screen the owner actually wants):
+Owner said "done" with the TV's own Settings open on "Remotes & Accessories". Screenshot d3-wanted.png shows
+the Bluetooth toggle, "Pair accessory", and the ACCESSORIES list (TV BLE Remote - Connected,
+Aavante Bar 610 - Disconnected).
+d3-wanted.txt shows this page is NOT a separate activity: mResumedActivity is com.android.tv.settings/.MainSettings,
+and the visible page is a two-panel Settings fragment with
+TAG_TARGET_URI=content://com.android.tv.settings.accessories.sliceprovider/general and
+TAG_SCREEN_TITLE=Remotes & Accessories (ConnectedDevicesSliceProvider).
