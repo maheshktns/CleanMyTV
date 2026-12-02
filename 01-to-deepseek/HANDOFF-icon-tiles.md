@@ -1,3 +1,5 @@
+> **SUPERSEDED - do not run.** The owner dropped icon tiles. Run `HANDOFF-system-row.md` instead (it reverts this patch if it was applied).
+
 # Handoff: HD "Icon only" tiles (code change + 9 bundled images, one rebuild)
 
 What changes for the owner: with Display -> **Icon only**, each app tile fills the whole card instead of a small
