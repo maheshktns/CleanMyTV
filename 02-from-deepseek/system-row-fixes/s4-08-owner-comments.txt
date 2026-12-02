@@ -1,0 +1,15 @@
+SYSTEM-ROW-FIXES - OWNER COMMENTS, STOPPED AT 4b
+Date: 2026-12-02
+
+4a (last row, screenshot s4-01-last-row.png): OK.
+Owner said "Done". Icons are centred, the Memory ring has space above it, Bluetooth is a solid blue tile.
+
+4b (Bluetooth press, screenshot s4-02-bluetooth.png): FAILED.
+Owner said "This is not it.." Pressing OK on the Bluetooth tile opened the main TV Settings, not
+Remotes & Accessories / "Searching for accessories".
+- mResumedActivity: com.android.tv.settings/.MainSettings (s4-03-bt-activity.txt)
+- Step 1 diagnostic said com.google.android.intent.action.CONNECT_INPUT resolves to
+  com.android.tv.settings.accessories.AddAccessoryActivity, so the intended target exists on this TV.
+- The screen shown is the normal Settings root (Channels & Inputs, Display & Sound, etc.).
+
+4c, 4d, 4e, 4f, 4g: NOT RUN. Stopped at 4b because a check failed, as instructed. Do not retry.

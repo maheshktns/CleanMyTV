@@ -1,0 +1,1 @@
+8881c9b275353f08d9ddab8ac0e361a8c5e0b560a5e38550b16104b98fa6daa0  /Users/maheshkotnis/Documents/Projects/CleanMyTV/10-system-row-fixes/system-row-fixes.patch

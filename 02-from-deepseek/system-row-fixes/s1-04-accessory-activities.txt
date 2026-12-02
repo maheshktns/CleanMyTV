@@ -1,0 +1,3 @@
+        635349c com.android.tv.settings/.accessories.AddAccessoryActivity filter 7571ea5
+        660a882 com.android.tv.settings/.accessories.BluetoothRequestPermissionActivity filter 10b8b93
+        8aefe88 com.android.tv.settings/.accessories.BluetoothDevicePickerActivity filter 9400021
