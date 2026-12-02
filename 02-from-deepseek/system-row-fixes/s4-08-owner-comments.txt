@@ -1,5 +1,6 @@
-SYSTEM-ROW-FIXES - OWNER COMMENTS, STOPPED AT 4b
+SYSTEM-ROW-FIXES - OWNER COMMENTS (a to g)
 Date: 2026-12-02
+Continued from 4c per 01-to-deepseek/CONTINUE-system-row-fixes.md. 4b is a known launcher bug; its fix comes later.
 
 4a (last row, screenshot s4-01-last-row.png): OK.
 Owner said "Done". Icons are centred, the Memory ring has space above it, Bluetooth is a solid blue tile.
@@ -12,4 +13,36 @@ Remotes & Accessories / "Searching for accessories".
   com.android.tv.settings.accessories.AddAccessoryActivity, so the intended target exists on this TV.
 - The screen shown is the normal Settings root (Channels & Inputs, Display & Sound, etc.).
 
-4c, 4d, 4e, 4f, 4g: NOT RUN. Stopped at 4b because a check failed, as instructed. Do not retry.
+4c (Display hold OK, screenshot s4-04-display-menu.png): PASS.
+Owner said "done". Hold OK on Display opened a small menu with Reorder apps and Edit dock, fully on screen.
+
+4d (Settings hold OK, screenshot s4-05-settings-hold.png): PASS.
+Owner said "done". Hold OK on Settings opened the TV's own Settings directly, same as a press, no menu.
+
+4e (All apps, screenshots s4-06-all-apps.png, s4-07-crash.txt): PASS.
+Owner said "done". No Settings gear tile in All apps; the top clock and weather are still visible.
+Crash log: 20 lines, 0 lines mentioning com.gathin.tvhome (s4-07b-gathin.txt is empty).
+
+4f (Display page, screenshots s4-09-display-top.png, s4-10-display-more.png): PASS.
+Owner said "done". Top: Apps per row 4/5/6; Change photo every 5 min, 10 min, 20 min, 1 hour, Always;
+Next photo; Pin a photo; All apps background; no Logo/Icon choice. Bottom: Dock band Solid/Glass/Clear;
+More section = Animations, Advanced effects, Switch Home app, Reset to defaults; no Launcher settings.
+
+4g (Pin a photo, screenshots s4-11-pin-photo.png, s4-12-always.png, s4-12b-20min.png): PASS, with owner note.
+Owner said: "done.. Glass/Clear/Solid... Looked very close. Hardly distinquishable".
+- s4-11: grid of photo thumbnails "Photo 1".."Photo 40" with a "Keep this photo always" tick (unchecked).
+- Owner ticked "Keep this photo always" and picked a photo (Home showed it), then reopened Display.
+- s4-12: Change photo every shows Always selected; Pin a photo shows "On - this photo stays".
+- Owner then picked 20 min: Pin a photo is Off again (config wallpaper_rotation_minutes = 20, no pin;
+  s4-12b-20min.png shows Home with the photo still up, rotation resumes at 20 min).
+- Dock band Glass then Clear: owner could hardly tell Solid/Glass/Clear apart.
+- Switch Home app: owner pressed OK, read the explanation
+  ("Choose what the Home button opens: Google TV ... or CleanYourTV ... You can switch back the same way
+  at any time."), then pressed Cancel.
+- Reset to defaults: owner pressed OK, read the explanation
+  ("Tiles per row, photo timing, pinned photo, background, dock band, animations and advanced effects go
+  back to how they started. Your app order and dock are kept."), then pressed Cancel.
+- Crash log after 4g: 20 lines, 0 lines mentioning com.gathin.tvhome (s4-13-crash.txt).
+
+Config read after 4g: home_style=e, wallpaper=true, wallpaper_rotation_minutes=20, wallpaper_order=shuffle,
+ambient_glow=false, app_glow=false, memory_adb=true, memory_protect=[com.mediatek.wwtv.tvcenter].
