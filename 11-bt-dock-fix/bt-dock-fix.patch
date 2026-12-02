@@ -1,0 +1,163 @@
+diff --git a/launcher/STYLE-E.md b/launcher/STYLE-E.md
+index 7f8b4ca..9b5db23 100644
+--- a/launcher/STYLE-E.md
++++ b/launcher/STYLE-E.md
+@@ -47,8 +47,9 @@ when you come back:
+   to the theme's interval, else 20 minutes). Back cancels. It needs at least two photos.
+ * **All apps background**: how dark the blurred photo is, Light/Medium/Dark/Darker (30/45/60/75 % darker; the
+   `blur_dim` key, default 45).
+-* **Dock band**: Solid, Glass or Clear (`dock_opacity` 100, 60 or 30). Solid is the glass band as it always was;
+-  Glass and Clear fade it so more of the photo shows through.
++* **Dock band**: Solid, Glass or Clear (`dock_opacity` 100, 60 or 30). Glass, the default, is the glass band as it
++  always was; Solid is dark smoke so the names stay readable over a bright photo; Clear has no band, only a faint
++  outline.
+ * **More**: Animations (off also turns advanced effects off), Advanced effects (dimmed while animations are off),
+   **Switch Home app** (explains the choice, then opens the TV's Home app picker) and **Reset to defaults**, which
+   clears every choice above (and the older Launcher settings ones: rows below the dock, wallpaper, icon tiles) but
+diff --git a/launcher/app/src/main/AndroidManifest.xml b/launcher/app/src/main/AndroidManifest.xml
+index c21337f..410212a 100644
+--- a/launcher/app/src/main/AndroidManifest.xml
++++ b/launcher/app/src/main/AndroidManifest.xml
+@@ -48,6 +48,13 @@
+         <intent>
+             <action android:name="android.settings.MANAGE_APPLICATIONS_SETTINGS" />
+         </intent>
++        <!-- The Bluetooth tile: Remotes & Accessories on Google TV, else the Bluetooth settings page. -->
++        <intent>
++            <action android:name="com.google.android.intent.action.CONNECT_INPUT" />
++        </intent>
++        <intent>
++            <action android:name="android.settings.BLUETOOTH_SETTINGS" />
++        </intent>
+         <intent>
+             <action android:name="android.intent.action.MAIN" />
+             <category android:name="android.intent.category.LAUNCHER" />
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/Config.java b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
+index dcffbb0..2f03d0e 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/Config.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/Config.java
+@@ -684,6 +684,8 @@ final class Config {
+         int wallpaperDim = json == null ? 0 : integer(json, "wallpaper_dim", 0, 0, 90);
+         int dockOpacity = json == null ? 100 : integer(json, "dock_opacity", 100, 30, 100);
+         dockOpacity = chosenDockOpacity(choices.getInt(DOCK_OPACITY_KEY, -1), dockOpacity);
++        // Style E starts on Glass, its band as it always was (DockDecoration.styleEBand).
++        if (styleE) dockOpacity = chosenDockOpacity(choices.getInt(DOCK_OPACITY_KEY, -1), STYLE_E_DOCK_GLASS);
+         String wallpaperOrder = json == null ? WallpaperRotation.ORDER_SHUFFLE
+                 : string(json, "wallpaper_order", WallpaperRotation.ORDER_SHUFFLE);
+         // An unknown order must not silently change how an existing collection rotates.
+@@ -812,6 +814,8 @@ final class Config {
+     }
+ 
+     /** The dock band opacity chosen in Launcher settings, or the theme's when none (or an out-of-range one) is saved. */
++    static final int STYLE_E_DOCK_GLASS = 60;
++
+     static int chosenDockOpacity(int chosen, int theme) {
+         return chosen >= 30 && chosen <= 100 ? chosen : theme;
+     }
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/DockDecoration.java b/launcher/app/src/main/java/com/gathin/tvhome/DockDecoration.java
+index 072fa53..4797300 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/DockDecoration.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/DockDecoration.java
+@@ -30,6 +30,8 @@ public class DockDecoration extends RecyclerView.ItemDecoration {
+     private final boolean lightGlass;
+     /** Padding all round the tiles equal to the gap between them (config.xml dock_even_padding). */
+     private final boolean evenPadding;
++    /** Style E's Display page Dock band (bandStyle): no band, only a faint outline; the glass is skipped. */
++    private final boolean clear;
+     /** The band's top and bottom the glass gradient was made for; it is remade when they move. */
+     private float shaderTop = Float.NaN, shaderBottom = Float.NaN;
+ 
+@@ -39,21 +41,38 @@ public class DockDecoration extends RecyclerView.ItemDecoration {
+      * @param opacity     the plain band's opacity in percent (dock_opacity), so a wallpaper can show through it.
+      * @param lightGlass  a light frosted band like the pills, for a sky or wallpaper behind it.
+      * @param evenPadding the band's padding is the gap between the tiles on all four sides (dock_even_padding).
++     * @param styleE      Style E: dock_opacity is the Display page's Dock band choice (see {@link #styleEBand}).
+      */
+     DockDecoration(Context ctx, int dockSize, float density, boolean translucent, boolean names, int opacity, boolean lightGlass,
+-                   boolean evenPadding) {
++                   boolean evenPadding, boolean styleE) {
+         this.dockSize = dockSize;
+         this.density = density;
+         this.radius = Appearance.dimension(ctx, R.attr.radius_dock);
+         this.tileRadius = Appearance.dimension(ctx, R.attr.radius_tile);
+         this.namesRoom = names ? 22 * density : 0;
+-        this.lightGlass = lightGlass;
+         this.evenPadding = evenPadding;
+         int plain = Appearance.color(ctx, R.attr.dock_band);   // the style's own band; dock_opacity below 100 fades its colour
+-        band.setColor(translucent ? 0x8C121014 : bandColor(plain, opacity, lightGlass));
++        int style = styleE && lightGlass && !translucent ? styleEBand(opacity) : BAND_GLASS;
++        this.clear = style == BAND_CLEAR;
++        this.lightGlass = lightGlass && style == BAND_GLASS;
++        band.setColor(translucent ? 0x8C121014 : style == BAND_SOLID ? SOLID_BAND
++                : style == BAND_CLEAR ? 0 : styleE && lightGlass ? plain : bandColor(plain, opacity, lightGlass));
+         edge.setStyle(Paint.Style.STROKE);
+         edge.setStrokeWidth(density);
+-        edge.setColor(lightGlass ? 0x38FFFFFF : translucent ? 0x26FFFFFF : Appearance.color(ctx, R.attr.dock_edge));
++        edge.setColor(style == BAND_CLEAR ? 0x1FFFFFFF
++                : lightGlass ? 0x38FFFFFF : translucent ? 0x26FFFFFF : Appearance.color(ctx, R.attr.dock_edge));
++    }
++
++    static final int BAND_SOLID = 0, BAND_GLASS = 1, BAND_CLEAR = 2;
++    /** Style E's Solid band: dark smoke, so the names stay readable over a bright photo. */
++    static final int SOLID_BAND = 0xB3101216;
++
++    /**
++     * Style E's Dock band for its dock_opacity (Display page: Solid 100, Glass 60, Clear 30). Scaling the faint
++     * white glass made the three look the same on the TV, so each is its own look: Glass is the band as it was.
++     */
++    static int styleEBand(int opacity) {
++        return opacity >= 100 ? BAND_SOLID : opacity >= 50 ? BAND_GLASS : BAND_CLEAR;
+     }
+ 
+     /**
+@@ -144,7 +163,7 @@ public class DockDecoration extends RecyclerView.ItemDecoration {
+             shaderTop = rect.top;
+             shaderBottom = rect.bottom;
+         }
+-        c.drawRoundRect(rect, corner, corner, band);
++        if (!clear) c.drawRoundRect(rect, corner, corner, band);
+         c.drawRoundRect(rect, corner, corner, edge);
+     }
+ }
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
+index dbf9038..c0517be 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
+@@ -531,7 +531,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+             public void onChildViewDetachedFromWindow(@NonNull View v) {
+             }
+         });
+-        if (dockRow) grid.addItemDecoration(new DockDecoration(this, COLUMNS, density, cinematic, cfg.alwaysShowNames, cfg.dockOpacity, cfg.dockGlass, cfg.dockEvenPadding));
++        if (dockRow) grid.addItemDecoration(new DockDecoration(this, COLUMNS, density, cinematic, cfg.alwaysShowNames, cfg.dockOpacity, cfg.dockGlass, cfg.dockEvenPadding, cfg.styleE()));
+         if (cfg.fadeRows) TopFade.attach(grid, 48 * density);
+         // Reduced motion: the tiles are simply there, with no entrance (reloadApps skips it there too).
+         if (animations && !reducedMotion) {
+@@ -3163,7 +3163,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+         tries.add(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS));
+         for (Intent bluetooth : tries) {
+             bluetooth.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+-            if (bluetooth.resolveActivity(getPackageManager()) == null) continue;
++            // No resolveActivity() check: package visibility can hide a target that would still start.
+             try {
+                 startActivity(bluetooth);
+                 return;
+diff --git a/launcher/app/src/test/java/com/gathin/tvhome/DockOpacityTest.java b/launcher/app/src/test/java/com/gathin/tvhome/DockOpacityTest.java
+index c9b91e6..4f1c8e7 100644
+--- a/launcher/app/src/test/java/com/gathin/tvhome/DockOpacityTest.java
++++ b/launcher/app/src/test/java/com/gathin/tvhome/DockOpacityTest.java
+@@ -31,6 +31,15 @@ public class DockOpacityTest {
+         assertEquals(0x99141416, DockDecoration.bandColor(0xFF141416, 60, true));
+     }
+ 
++    @Test public void styleEsThreeBandsAreEachTheirOwnLook() {
++        // The owner could not tell scaled-down glass apart (Display page, 2 Dec): Solid is dark smoke, Glass the
++        // band as it was, Clear none at all.
++        assertEquals(DockDecoration.BAND_SOLID, DockDecoration.styleEBand(100));
++        assertEquals(DockDecoration.BAND_GLASS, DockDecoration.styleEBand(60));
++        assertEquals(DockDecoration.BAND_CLEAR, DockDecoration.styleEBand(30));
++        assertEquals(DockDecoration.BAND_GLASS, DockDecoration.styleEBand(Config.STYLE_E_DOCK_GLASS));
++    }
++
+     @Test public void thePlainBandTakesTheOpacityItself() {
+         assertEquals(0xFF141416, DockDecoration.bandColor(0xFF141416, 100, false));
+         assertEquals(0x99141416, DockDecoration.bandColor(0xFF141416, 60, false));
