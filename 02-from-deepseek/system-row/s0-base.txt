@@ -1,0 +1,1 @@
+display-memory present (verified after icon-tiles revert)

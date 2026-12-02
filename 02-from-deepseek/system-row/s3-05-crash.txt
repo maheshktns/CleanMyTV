@@ -1,0 +1,20 @@
+12-01 22:39:06.222  1974  1974 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+12-01 22:39:06.222  1974  1974 E AndroidRuntime: 	... 8 more
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: FATAL EXCEPTION: main
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: Process: com.smartdevice.dailyshortcut, PID: 12010
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.SCREEN_OFF flg=0x50200010 } in com.smartdevice.tv.art.boot.ScreenOnReceiver@31662ad
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1566)
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	at android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA.run(Unknown Source:2)
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: Caused by: kotlin.UninitializedPropertyAccessException: lateinit property mExoPlayer has not been initialized
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.getMExoPlayer(ArtTimeVideoPlayManager.kt:21)
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	at com.smartdevice.tv.art.utils.ArtTimeVideoPlayManager.release(ArtTimeVideoPlayManager.kt:92)
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	at com.smartdevice.tv.art.boot.ScreenOnReceiver.onReceive(ScreenOnReceiver.java:55)
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1556)
+12-02 07:11:04.241 12010 12010 E AndroidRuntime: 	... 8 more

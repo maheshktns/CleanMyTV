@@ -1,0 +1,21 @@
+SYSTEM-ROW HANDOFF - OWNER COMMENTS ON SCREENSHOTS (a, b, c)
+Recorded verbatim by the implementer from the owner (Mahesh), 2026-12-02.
+
+1. LAST ROW / TILE CENTRING (screenshot a, s3-01-last-row.png)
+"The icons in the last row (Setting, Input, Bluetooth, etc) are shifted a bit to the top and not
+exactly centered. I understand for Memory as it has text below but others look a bit strange. Even
+for memory, the circular ring is touching the top and could benefit moving a teeny bit down."
+
+2. BLUETOOTH BUTTON + DISPLAY TILE COLOUR (screenshot c, s3-03-settings-menu.png / last row)
+"Bluetooth button still opens Settings. Ideally it should open Remotes and Accessories inside. If it
+is just Settings, I have a separate button. Why is this button required? Also for display, can we fill
+the button background with same blue as the icon?"
+
+3. SETTINGS IN ALL APPS (screenshot, All apps list)
+"Why is the Settings in the 'All Apps' sections as well? Remove it from there. We have it in the
+bottom (system row)."
+
+No other issues reported. The three expected checks themselves were seen as correct:
+- a: five frosted icons, Memory ring with "698 MB free", "Memory" label under the focused tile, clock/weather hidden.
+- b: Inputs list opened above the tile and fully visible (HDMI 1, HDMI 2, HDMI 3, AV; no Live TV row on this TV).
+- c: Settings hold menu fully on screen above the tile; first row brings back clock 10:41 and 24 degrees.

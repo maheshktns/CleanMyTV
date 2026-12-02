@@ -1,0 +1,1 @@
+b80a27da912f23b0d97100f1ea56e5df2fb1fcd3821535cada8e2092f39ea4cf  /Users/maheshkotnis/Documents/Projects/CleanMyTV/09-system-row/system-row.patch
