@@ -1,0 +1,1 @@
+f56694deaaf6e49ef4271d8675d5d3291ab5cd7ccbde5c6cb6ca1412d3995dde  /Users/maheshkotnis/Documents/Projects/CleanMyTV/11-bt-dock-fix/bt-dock-fix.patch

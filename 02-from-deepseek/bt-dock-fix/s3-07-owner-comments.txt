@@ -1,0 +1,22 @@
+BT-DOCK-FIX - OWNER COMMENTS (a to d)
+Date: 2026-12-02
+
+3a (Bluetooth press, screenshots s3-01-bluetooth.png, s3-02-bt-activity.txt): STILL FAILING.
+Owner said "Nope. Take a screenshot". Pressing OK on the Bluetooth tile still opened the main TV Settings:
+- mResumedActivity: com.android.tv.settings/.MainSettings
+Not the accessories screen. The 4b fix did not take on this TV. Noted and carried on as the handoff says.
+
+3b (Dock band Solid, screenshot s3-03-dock-solid.png): CHANGED.
+Owner said "OK its too dark.. But changed!" The dock now has a dark smoked band behind the apps,
+clearly different from the old look.
+
+3c (Dock band Glass, screenshot s3-04-dock-glass.png): CHANGED.
+Owner said "Glass is set... Take screenshot." The dock has the light frosted band (today's look).
+
+3d (Dock band Clear, screenshot s3-05-dock-clear.png): CHANGED.
+Owner said "done". The band is gone; only a faint outline is left.
+
+The three bands are now clearly distinguishable. Owner's choice: "I like Glass the most.. Keeping it. Done!"
+Dock band left on Glass.
+
+Crash count after the checks (s3-06-crash-count.txt): 0 lines mentioning com.gathin.tvhome.

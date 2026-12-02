@@ -1,0 +1,2 @@
+    mResumedActivity: ActivityRecord{cb25156 u0 com.android.tv.settings/.MainSettings t13380}
+Failed to write while dumping service activity: Broken pipe
