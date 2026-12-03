@@ -1,0 +1,80 @@
+12-02 13:52:52.510 D/ConnectedDevices(31839): Slice unpinned: content://com.android.tv.settings.accessories.sliceprovider/general
+12-02 13:52:52.547 I/GoogleInputMethodService( 1663): GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.gathin.tvhome, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=2131296315, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-02 13:52:52.576 I/atom_zhou(31839): MainSettings onDestroy
+12-02 13:52:52.591 E/BufferQueueProducer(  425): [com.android.tv.settings/com.android.tv.settings.MainSettings#0](id:1a90000017f,api:0,p:-1,c:425) disconnect: not connected (req=1)
+12-02 13:52:53.668 I/ActivityTaskManager(  828): START u0 {act=android.settings.SETTINGS flg=0x10000000 cmp=com.android.tv.settings/.MainSettings (has extras)} from uid 10110
+12-02 13:52:53.669 D/MonitorActivityController( 1366): ** Activity starting: Intent { act=android.settings.SETTINGS cmp=com.android.tv.settings/.MainSettings } : com.android.tv.settings
+12-02 13:52:53.685 W/ActivityTaskManager(  828): Tried to set launchTime (0) < mLastActivityLaunchTime (35647726)
+12-02 13:52:53.705 I/ActivityTaskManager(  828): START u0 {act=com.google.android.apps.tv.ACTIVE_ACCOUNT_REAUTH pkg=com.google.android.apps.tv.launcherx cmp=com.google.android.apps.tv.launcherx/.profile.core.AccountVerificationActivity} from uid 1000
+12-02 13:52:53.740 W/ActivityTaskManager(  828): Tried to set launchTime (0) < mLastActivityLaunchTime (35647790)
+12-02 13:52:54.125 E/BufferQueueProducer(  425): [com.android.tv.settings/com.android.tv.settings.MainSettings#0](id:1a900000180,api:0,p:-1,c:425) disconnect: not connected (req=1)
+12-02 13:52:54.294 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:52:54.498 D/SkyUtils(31839): top activity com.gathin.tvhome.MainActivity
+12-02 13:52:56.308 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:52:57.367 E/SliceFragment(31839): onCreate() mUriString = content://com.android.tv.settings.accessories.sliceprovider/general
+12-02 13:52:57.379 D/ConnectedDevices(31839): onBindSlice: content://com.android.tv.settings.accessories.sliceprovider/general
+12-02 13:52:57.393 D/SliceFragment(31839): update mUriString = content://com.android.tv.settings.accessories.sliceprovider/general
+12-02 13:52:57.394 E/SliceFragment(31839): onResume() mUriString = content://com.android.tv.settings.accessories.sliceprovider/general
+12-02 13:52:57.408 D/ConnectedDevices(31839): Slice pinned: content://com.android.tv.settings.accessories.sliceprovider/general
+12-02 13:52:57.408 W/ContextImpl(31839): Calling a method in the system process without a qualified user: android.app.ContextImpl.bindService:1748 android.content.ContextWrapper.bindService:756 com.android.tv.settings.accessories.ConnectedDevicesSliceProvider.lambda$onSlicePinned$0:163 com.android.tv.settings.accessories.ConnectedDevicesSliceProvider.lambda$onSlicePinned$0$ConnectedDevicesSliceProvider:0 com.android.tv.settings.accessories.-$$Lambda$ConnectedDevicesSliceProvider$DPWxle2IPG6_BbwR74jILvhbpEk.run:4 
+12-02 13:52:57.494 D/SliceFragment(31839): update mUriString = content://com.android.tv.settings.accessories.sliceprovider/general
+12-02 13:52:57.512 D/ConnectedDevices(31839): onBindSlice: content://com.android.tv.settings.accessories.sliceprovider/general
+12-02 13:52:57.569 D/SliceFragment(31839): update mUriString = content://com.android.tv.settings.accessories.sliceprovider/general
+12-02 13:52:58.314 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:52:58.514 D/ConnectedDevices(31839): onBindSlice: content://com.android.tv.settings.accessories.sliceprovider/general
+12-02 13:52:58.544 D/SliceFragment(31839): update mUriString = content://com.android.tv.settings.accessories.sliceprovider/general
+12-02 13:53:00.318 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:02.327 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:04.337 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:06.346 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:08.353 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:10.363 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:12.370 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:14.378 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:16.386 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:18.395 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:20.331 D/SkyUtils(31839): top activity com.gathin.tvhome.MainActivity
+12-02 13:53:20.361 D/ConnectedDevices(31839): Slice unpinned: content://com.android.tv.settings.accessories.sliceprovider/general
+12-02 13:53:20.406 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:22.414 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:24.422 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:26.429 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:28.438 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:30.447 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:32.456 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:34.466 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:36.474 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:38.483 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:40.492 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:42.502 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:44.511 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:46.521 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:48.530 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:50.538 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:52.546 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:54.554 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:56.564 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:53:58.574 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:00.572 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:02.580 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:04.590 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:06.594 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:08.597 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:10.605 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:12.613 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:14.621 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:16.628 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:18.636 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:20.645 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:22.654 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:24.658 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:26.661 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:28.660 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:30.670 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:32.681 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:33.489 W/FastPrintWriter(  828): 	at com.android.server.wm.ActivityTaskManagerService.dumpActivitiesLocked(ActivityTaskManagerService.java:5017)
+12-02 13:54:33.489 W/FastPrintWriter(  828): 	at com.android.server.wm.ActivityTaskManagerService.dumpActivitiesLocked(ActivityTaskManagerService.java:5009)
+12-02 13:54:33.489 W/FastPrintWriter(  828): 	at com.android.server.wm.ActivityTaskManagerService$LocalService.dump(ActivityTaskManagerService.java:7046)
+12-02 13:54:34.690 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:36.697 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false
+12-02 13:54:38.704 D/DragonLastInputHelper(27463): getTopRunningTask: package=com.android.tv.settings activity=com.android.tv.settings.MainSettings isDragonTopWhenScreenOn=false shortcutTop=false

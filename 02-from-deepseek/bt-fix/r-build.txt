@@ -1,0 +1,10 @@
+--- build (BLUETOOTH_ADMIN) ---
+
+BUILD SUCCESSFUL in 19s
+49 actionable tasks: 19 executed, 30 up-to-date
+exit 0
+--- build (slice attempt, superseded) ---
+
+BUILD SUCCESSFUL in 22s
+49 actionable tasks: 19 executed, 30 up-to-date
+exit 0
