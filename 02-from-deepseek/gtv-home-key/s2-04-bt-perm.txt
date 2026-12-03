@@ -1,0 +1,2 @@
+      android.permission.BLUETOOTH_ADMIN
+      android.permission.BLUETOOTH_ADMIN: granted=true

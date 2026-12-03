@@ -1,0 +1,2 @@
+12-03 10:55:43.460 I/HomeKeyService( 5901): Google TV pass closed by com.amazon.amazonvideo.livingroom/com.amazon.ignitionshared.MainActivity
+12-03 10:56:04.304 I/HomeKeyService( 5901): redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity

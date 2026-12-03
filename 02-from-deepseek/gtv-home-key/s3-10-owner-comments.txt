@@ -1,0 +1,20 @@
+Owner checks - gtv-home-key (2026-12-03)
+
+a. The fix. Owner: Home -> OK on the Google TV tile -> waited 10 s (Google TV stayed up) -> pressed Home once ->
+   waited 5 s.
+   Owner: "done."
+   Result: back on CleanYourTV; log shows "Google TV pass closed by the Home key".
+
+b. Still works: an app from Google TV. Owner: Google TV tile -> waited 10 s -> opened an app from Google TV
+   (Prime Video) -> waited 5 s -> pressed Home.
+   Owner: "done."
+   Result: Prime Video opened normally (not bounced away); Home then brought back CleanYourTV.
+
+c. Still works: Google TV stays up. Owner: Google TV tile -> did nothing for 30 s.
+   Owner: "done."
+   Result: Google TV (launcherx) stayed up. Owner then pressed Home.
+
+d. Owner: Home -> last row -> Bluetooth -> OK -> Back.
+   Owner: "done."
+   Result: accessories screen opened ("Searching for accessories..."). The first Back left the accessories screen
+   showing, so the owner pressed Back once more to return to CleanYourTV. Crash count 0.

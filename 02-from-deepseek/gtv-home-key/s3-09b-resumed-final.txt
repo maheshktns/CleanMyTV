@@ -1,0 +1,2 @@
+    mResumedActivity: ActivityRecord{c8aa57d u0 com.gathin.tvhome/.MainActivity t13465}
+Failed to write while dumping service activity: Broken pipe

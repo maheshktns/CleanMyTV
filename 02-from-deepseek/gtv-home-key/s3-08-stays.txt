@@ -1,0 +1,2 @@
+    mResumedActivity: ActivityRecord{ddf12d6 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t13403}
+Failed to write while dumping service activity: Broken pipe
