@@ -1,0 +1,20 @@
+Owner's usage list (2026-12-03) — recorded verbatim
+
+The owner was asked which apps and features he actually uses. His words:
+
+"Daily: Wholphin (rarely Jellyfin), YT, Jio, Prime, Apple, Screensaver ;
+Occassionally: Sony, Zee, Liongate, Tata Play, HDMI, Voice Assistant, Playstore,
+Google Home, Casting (want to; cant so far) ; Did I miss anything?"
+
+Mapping to the list offered:
+- Daily: Wholphin (com.github.damontecres.wholphin), Jellyfin only rarely
+  (org.jellyfin.androidtv); YouTube (com.google.android.youtube.tv); Jio
+  (JioHotstar, com.graymatrix.did); Prime Video; Apple TV
+  (com.apple.atve.androidtv.appletv); Screensaver / wallpapers.
+- Occasionally: Sony (SonyLIV, com.sonyliv); Zee (Z5 / Zee5); Lionsgate
+  (com.lionsgateplay.videoapp); Tata Play (com.tataskymore.open.uat); HDMI inputs;
+  Voice Assistant (Google Assistant); Play Store; Google TV home via the new tile;
+  Casting / Chromecast (wants to use, but has not been able to so far).
+
+Not mentioned: VLC (org.videolan.vlc), ProtonVPN (ch.protonvpn.android), the stock
+Live TV app (com.smartdevice.livetv).

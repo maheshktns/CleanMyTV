@@ -1,0 +1,16 @@
+system-excidle,com.google.android.apps.mediashell,10042
+system-excidle,com.android.providers.calendar,10029
+system-excidle,com.google.android.apps.tv.launcherx,10045
+system-excidle,com.android.providers.downloads,10019
+system-excidle,com.android.vending,10052
+system-excidle,com.google.android.gms,10048
+system-excidle,com.android.proxyhandler,10027
+system-excidle,com.android.shell,2000
+system-excidle,com.netflix.ninja,10054
+system-excidle,com.android.providers.contacts,10022
+system,com.google.android.apps.mediashell,10042
+system,com.google.android.apps.tv.launcherx,10045
+system,com.android.providers.downloads,10019
+system,com.google.android.gms,10048
+system,com.android.shell,2000
+system,com.netflix.ninja,10054

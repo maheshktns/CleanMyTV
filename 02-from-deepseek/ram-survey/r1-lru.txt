@@ -1,0 +1,33 @@
+ACTIVITY MANAGER LRU PROCESSES (dumpsys activity lru)
+  Activities:
+  #29: fg     TOP  LCM 2631:com.gathin.tvhome/u0a110 act:activities
+  #28: cch    CAC  --- 16532:com.google.android.apps.tv.launcherx/u0a45 act:activities
+  #27: cch+10 CACC --- 27797:com.google.android.apps.tv.launcherx:coreservices/u0a45 act:client
+  #26: prev   LAST --- 1662:com.google.android.youtube.tv/u0a56 act:activities|recents
+  #25: prcp   IMPB --- 1636:com.google.android.inputmethod.latin/u0a63 act:treated
+  #24: vis    FGS  LCM 21591:com.google.android.gms/u0a48 act:client
+  Other:
+  #23: vis    FGS  LCM 1799:com.google.android.katniss:interactor/u0a47
+  #22: vis    FGS  --- 2776:com.google.android.apps.mediashell/u0a42
+  #21: vis    FGS  --- 1571:com.google.android.tv.remote.service/u0a50
+  #20: cch+ 5 CEM  --- 2232:com.google.android.youtube.tv.recommendations/u0a56
+  #19: cch+15 CEM  --- 3246:com.android.tv.settings/1000
+  #18: vis    BFGS --- 850:com.smartdevice.livetv/1000
+  #17: psvc   PER  LCM 1866:com.android.providers.media.module/u0a81
+  #16: vis    BFGS --- 2505:com.smartdevice.bleconnectservice/1000
+  #15: psvc   PER  LCM 30273:com.android.bluetooth/1002
+  #14: cch+25 CEM  --- 1907:com.google.android.gms.unstable/u0a48
+  #13: vis    BFGS --- 1522:com.google.android.ext.services/u0a80
+  #12: prcp   FGS  --- 3662:com.mediatek.androidbox/1000
+  #11: vis    IMPF --- 2722:com.mediatek.OledFuctionService:remote/1000
+  #10: prcp   FGS  --- 2531:com.dolby.android.audio.service/u0a40
+  # 9: pers   PER  LCM 1819:com.mediatek.tvinput/u0a72
+  # 8: pers   PER  LCM 2034:com.smartdevice.leanbacklauncher.customizer/1000
+  # 7: pers   PER  LCM 18988:com.smartdevice.dailyshortcut/1000 act:recents
+  # 6: pers   PER  LCM 1946:com.mediatek.OledFuctionService/1000
+  # 5: pers   PER  LCM 1919:com.android.providers.tv/u0a20
+  # 4: pers   PER  LCM 1739:com.mediatek.network/u0a61
+  # 3: pers   PER  LCM 1384:com.android.se/1068
+  # 2: pers   PER  LCM 1310:com.mediatek.tv.service/1000
+  # 1: pers   PER  LCM 1206:com.android.systemui/u0a71
+  # 0: sys    PER  LCM 828:system/1000

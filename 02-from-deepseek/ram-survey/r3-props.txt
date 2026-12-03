@@ -1,0 +1,7 @@
+
+SW-22AE NF
+11
+192m
+cat: /proc/swaps: Permission denied
+com.gathin.tvhome/com.gathin.tvhome.HomeKeyService
+

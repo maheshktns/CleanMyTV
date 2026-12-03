@@ -1,0 +1,45 @@
+225868   1662 u0_a56       com.google.android.youtube.tv
+189840   2631 u0_a110      com.gathin.tvhome
+182632  16532 u0_a45       com.google.android.apps.tv.launcherx
+172772  21591 u0_a48       com.google.android.gms
+155296    828 system       system_server
+124884   2232 u0_a56       com.google.android.youtube.tv.recommendations
+120984   3246 system       com.android.tv.settings
+108988   1907 u0_a48       com.google.android.gms.unstable
+ 83416  18988 system       com.smartdevice.dailyshortcut
+ 80480   1799 u0_a47       com.google.android.katniss:interactor
+ 76180    850 system       com.smartdevice.livetv
+ 69588  27797 u0_a45       com.google.android.apps.tv.launcherx:coreservices
+ 64004   1206 u0_a71       com.android.systemui
+ 57720  30273 bluetooth    com.android.bluetooth
+ 56980   1636 u0_a63       com.google.android.inputmethod.latin
+ 55680   2776 u0_a42       com.google.android.apps.mediashell
+ 41056   1310 system       com.mediatek.tv.service
+ 41000   1919 u0_a20       com.android.providers.tv
+ 37440   1866 u0_a81       com.android.providers.media.module
+ 36892   1571 u0_a50       com.google.android.tv.remote.service
+ 32192   1819 u0_a72       com.mediatek.tvinput
+ 31220   1522 u0_a80       com.google.android.ext.services
+ 30940   2505 system       com.smartdevice.bleconnectservice
+ 30792   3662 system       com.mediatek.androidbox
+ 28952   1739 u0_a61       com.mediatek.network
+ 27584   2722 system       com.mediatek.OledFuctionService:remote
+ 26308   2034 system       com.smartdevice.leanbacklauncher.customizer
+ 26260    300 root         zygote
+ 26064   1384 secure_element com.android.se
+ 25156   1946 system       com.mediatek.OledFuctionService
+ 24988   2531 u0_a40       com.dolby.android.audio.service
+ 20784   1348 webview_zygote webview_zygote
+ 11788    418 system       surfaceflinger
+  8628    572 mediacodec   media.codec
+  7572    380 system       android.hardware.graphics.composer@2.4-service
+  6564    390 system       mstar.hardware.mmdisp@1.0-service
+  6328    389 audioserver  mstar.hardware.audio.service
+  5960    191 logd         logd
+  5788    410 audioserver  audioserver
+  5664   1517 root         vendor.mediatek.tv.mtktvfactory@1.0-service
+  5576    393 system       mediatek.hardware.power-service
+  5376    388 system       android.hardware.lights-service.mediatek
+  5312    387 system       android.hardware.tv.input@1.0-service
+  4672    298 statsd       statsd
+  4624    299 root         netd

@@ -1,0 +1,11 @@
+package:ch.protonvpn.android
+package:com.apple.atve.androidtv.appletv
+package:com.gathin.tvhome
+package:com.github.damontecres.wholphin
+package:com.graymatrix.did
+package:com.lionsgateplay.videoapp
+package:com.sonyliv
+package:com.tataskymore.open.uat
+package:in.startv.hotstar
+package:org.jellyfin.androidtv
+package:org.videolan.vlc
