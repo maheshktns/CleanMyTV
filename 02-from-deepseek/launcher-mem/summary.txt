@@ -1,0 +1,45 @@
+== m1-meminfo.txt
+  Native Heap    38595    38484        0       17    39424    42956    41468     1487
+           Java Heap:     8984                          18844
+         Native Heap:    38484                          39424
+            Graphics:    22752                          22752
+           TOTAL PSS:   104999            TOTAL RSS:   194664       TOTAL SWAP PSS:      281
+               Views:      458         ViewRootImpl:        2
+         AppContexts:        9           Activities:        2
+            WebViews:        0
+== m2-meminfo.txt
+  Native Heap    29887    29776        0       17    30716    34160    32203     1956
+           Java Heap:     5768                          17764
+         Native Heap:    29776                          30716
+            Graphics:    27428                          27428
+           TOTAL PSS:    81190            TOTAL RSS:   169720       TOTAL SWAP PSS:      196
+               Views:      476         ViewRootImpl:        2
+         AppContexts:        9           Activities:        2
+            WebViews:        0
+== m3-meminfo.txt
+  Native Heap    21671    21184      412    12549    22440    38740    35623     3116
+           Java Heap:     4636                          16588
+         Native Heap:    21184                          22440
+            Graphics:    18188                          18188
+           TOTAL PSS:    75431            TOTAL RSS:   145868       TOTAL SWAP PSS:    13805
+               Views:      452         ViewRootImpl:        2
+         AppContexts:        9           Activities:        2
+            WebViews:        0
+== m4-meminfo.txt
+  Native Heap    17273    16832      412    12545    17924    34248    31461     2786
+           Java Heap:     4192                          16160
+         Native Heap:    16832                          17924
+            Graphics:    26928                          26928
+           TOTAL PSS:    79146            TOTAL RSS:   149484       TOTAL SWAP PSS:    13801
+               Views:      476         ViewRootImpl:        2
+         AppContexts:        9           Activities:        2
+            WebViews:        0
+== m5-meminfo.txt
+  Native Heap    18654    18180      444    12638    19316    35644    33646     1997
+           Java Heap:     5368                          17376
+         Native Heap:    18180                          19316
+            Graphics:    26784                          26784
+           TOTAL PSS:    82268            TOTAL RSS:   152564       TOTAL SWAP PSS:    13842
+               Views:      529         ViewRootImpl:        3
+         AppContexts:       11           Activities:        3
+            WebViews:        0

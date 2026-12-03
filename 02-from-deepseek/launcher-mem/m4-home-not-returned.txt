@@ -1,0 +1,17 @@
+m4 anomaly — Home did NOT return to CleanYourTV
+
+Owner, at step 4: "doesnt return to Home.. Stuck on Google TV".
+
+Evidence (from logcat on the TV):
+- Owner pressed the Google TV tile at ~10:32:19 (START ... cat=[HOME] pkg=launcherx from uid 10110 = com.gathin.tvhome).
+- Home presses from uid 0 at 10:32:39, 10:32:41, 10:32:43 ... 10:33:42 all STARTed
+  com.google.android.apps.tv.launcherx/.home.HomeActivity (Google TV), never CleanYourTV.
+- No new HomeKeyService "redirecting from" line after 10:29:43; the Google TV pass stayed active.
+- At snapshot time: mResumedActivity = com.google.android.apps.tv.launcherx/.home.HomeActivity.
+
+So with the tile-opened Google TV pass active and no app opened, Home keeps Google TV up. This contradicts this
+handoff's "press Home (it must come back to CleanYourTV)".
+
+m4 was therefore snapshotted in this state (Google TV foreground, gathin in the background), not on Home.
+
+Recovery used (documented release condition): opened an app from Google TV, then Home -> back on CleanYourTV.
