@@ -1,0 +1,84 @@
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java b/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
+index 0d5e301..21e2c12 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
+@@ -62,11 +62,23 @@ public class HomeKeyService extends AccessibilityService {
+     /** The stock launcher's HOME activities (stock_home_redirect), disabled ones included. */
+     private final Set<String> stockHome = new HashSet<>();
+ 
+-    /** Ends the Google TV tile's pass when the screen goes off (StockPass): the TV wakes on this launcher again. */
++    /**
++     * Ends the Google TV tile's pass (StockPass) when the screen goes off, so the TV wakes on this launcher again,
++     * and when the remote's Home is pressed on Google TV: the system announces that press as "homekey", and the
++     * owner expects it to come back here. This build does not filter keys, so the broadcast is how it is seen.
++     */
+     private final BroadcastReceiver screenOff = new BroadcastReceiver() {
+         @Override
+         public void onReceive(Context context, Intent intent) {
++            if (!Intent.ACTION_CLOSE_SYSTEM_DIALOGS.equals(intent.getAction())) {
++                StockPass.close();
++                return;
++            }
++            if (!StockPass.homeKeyCloses(StockPass.isOpen(), intent.getStringExtra("reason"))) return;
+             StockPass.close();
++            Log.i(TAG, "Google TV pass closed by the Home key");
++            startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(getPackageName())
++                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED));
+         }
+     };
+     private boolean screenOffRegistered;
+@@ -75,7 +87,9 @@ public class HomeKeyService extends AccessibilityService {
+     protected void onServiceConnected() {
+         super.onServiceConnected();
+         if (!screenOffRegistered) {
+-            registerReceiver(screenOff, new IntentFilter(Intent.ACTION_SCREEN_OFF));
++            IntentFilter passEnds = new IntentFilter(Intent.ACTION_SCREEN_OFF);
++            passEnds.addAction(Intent.ACTION_CLOSE_SYSTEM_DIALOGS);
++            registerReceiver(screenOff, passEnds);
+             screenOffRegistered = true;
+         }
+         settingsScancodes = getResources().getIntArray(R.array.settings_key_scancodes);
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/StockPass.java b/launcher/app/src/main/java/com/gathin/tvhome/StockPass.java
+index 3c021d6..9f153a2 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/StockPass.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/StockPass.java
+@@ -3,8 +3,8 @@ package com.gathin.tvhome;
+ /**
+  * Style E's Google TV tile: the owner asked for the stock home screen, so HomeKeyService's stock_home_redirect must
+  * not send it straight back. The tile opens a pass; the redirect skips while it is open. It closes when the owner
+- * moves on: a real activity of any other package comes up (an app opened from Google TV, or this launcher), or the
+- * screen goes off. Window events in the first GRACE_MS are the tile's own hand-over and never close it.
++ * moves on: a real activity of any other package comes up (an app opened from Google TV, or this launcher), the
++ * remote's Home is pressed, or the screen goes off. Window events in the first GRACE_MS are the tile's own hand-over and never close it.
+  */
+ final class StockPass {
+     private StockPass() {
+@@ -40,6 +40,11 @@ final class StockPass {
+                 || windowClass.startsWith("android.");
+     }
+ 
++    /** Whether a close-system-dialogs broadcast closes the pass: the Home key's ("homekey") while it is open. */
++    static boolean homeKeyCloses(boolean open, String reason) {
++        return open && "homekey".equals(reason);
++    }
++
+     /**
+      * Whether a window that came up closes the pass: an activity (not a keyboard, dialog or overlay) of a package
+      * other than the stock home's, after the grace time.
+diff --git a/launcher/app/src/test/java/com/gathin/tvhome/StockPassTest.java b/launcher/app/src/test/java/com/gathin/tvhome/StockPassTest.java
+index 7502e98..deadda1 100644
+--- a/launcher/app/src/test/java/com/gathin/tvhome/StockPassTest.java
++++ b/launcher/app/src/test/java/com/gathin/tvhome/StockPassTest.java
+@@ -41,4 +41,12 @@ public class StockPassTest {
+     public void nothingToCloseWithoutAPass() {
+         assertFalse(StockPass.closes("com.netflix.ninja", true, GTV, 0, 5000));
+     }
++
++    @Test
++    public void onlyTheHomeKeyClosesAnOpenPass() {
++        assertTrue(StockPass.homeKeyCloses(true, "homekey"));
++        assertFalse(StockPass.homeKeyCloses(true, "recentapps"));
++        assertFalse(StockPass.homeKeyCloses(true, null));
++        assertFalse(StockPass.homeKeyCloses(false, "homekey"));
++    }
+ }
