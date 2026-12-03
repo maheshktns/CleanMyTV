@@ -1,7 +1,7 @@
 # Handoff: Google TV tile (+ the Bluetooth permission, made permanent)
 
 The owner wants a way to reach the **Google TV home screen** (the "Switch Home app" button does nothing, which is
-fine). This adds a **Google TV** tile among the apps, with the Google TV logo. It can be moved, docked or hidden
+fine). This adds a **Google TV** tile among the apps, with the Google TV logo on a white background. It can be moved, docked or hidden
 like any app. Pressing it opens Google TV, and Google TV stays up: the Home-key helper no longer bounces it back.
 The helper resumes its normal job as soon as the owner opens an app from Google TV, comes back to CleanYourTV, or
 the TV screen goes off.
@@ -29,7 +29,7 @@ APK=launcher/app/build/outputs/apk/release/app-release.apk
 cp "$APK" "$EV/backup-app-release.apk"                    # rollback APK (the one on the TV now, Bluetooth working)
 git apply --check -R "$X/11-bt-dock-fix/bt-dock-fix.patch" && echo "bt-dock-fix present" | tee "$EV/s0-base.txt"   # STOP if this fails
 P="$X/13-google-tv/google-tv.patch"
-shasum -a 256 "$P" | tee "$EV/s0-patch-sha.txt"           # STOP unless 8a1e6a481c2864b1002bd7c73fe8871ab9049aa725d010f47ca47305073485d2
+shasum -a 256 "$P" | tee "$EV/s0-patch-sha.txt"           # STOP unless a42afd46b9c71d2645ce410450b850ce2f6c11904d41abf3a4c15e1a182059ff
 git diff launcher/app/src/main/AndroidManifest.xml > "$EV/s0-manual-bt-line.diff"   # your manual fix, kept for the record
 ```
 
