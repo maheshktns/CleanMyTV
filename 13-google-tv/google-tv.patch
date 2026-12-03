@@ -1,0 +1,521 @@
+diff --git a/launcher/STYLE-E.md b/launcher/STYLE-E.md
+index 9b5db23..f1f50dd 100644
+--- a/launcher/STYLE-E.md
++++ b/launcher/STYLE-E.md
+@@ -18,6 +18,10 @@
+   Bluetooth settings). The TV's own Settings app tile is left out of the grid, since the row's Settings opens it.
+   A menu from this row (the Inputs list, Display's hold menu) opens above the tile when it does not fit below it.
+   Up from the first row, Back, or Home goes back to the landing page.
++- Where Google TV (`com.google.android.apps.tv.launcherx`) is installed, a **Google TV** tile sits among the apps
++  (sorted, moved and hidden like one) and opens Google TV's home screen. With the stock-home redirect on
++  (HomeKeyService), a pass (`StockPass`) keeps Google TV up until an app is opened from it, this launcher comes back,
++  or the screen goes off; Home then returns here as before.
+ 
+ Focus is a solid white ring with a soft shadow, so it shows on white tiles (YouTube) too. Manrope is the UI
+ font in both styles.
+diff --git a/launcher/app/src/main/AndroidManifest.xml b/launcher/app/src/main/AndroidManifest.xml
+index 410212a..a8ffe03 100644
+--- a/launcher/app/src/main/AndroidManifest.xml
++++ b/launcher/app/src/main/AndroidManifest.xml
+@@ -32,6 +32,10 @@
+          this permission (protection level normal, so it is granted at install). Ignored on other TVs. -->
+     <uses-permission android:name="yandex.tv.permission.ACCESS_TV_SOURCE" />
+ 
++    <!-- The Bluetooth tile: TV Settings' AddAccessoryActivity (CONNECT_INPUT) refuses callers without it. Normal
++         protection level, so it is granted at install; the launcher never touches Bluetooth itself. -->
++    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
++
+     <!-- Android 11+ package visibility: lets the launcher list the TV apps it shows as tiles, and the
+          apps that declare a module card (docs/specs/card.md). -->
+     <queries>
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java b/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java
+index af96611..0dd6d2e 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/AppAdapter.java
+@@ -224,6 +224,8 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+     /** The SYSTEM tiles' ids (their pseudo component's class name), in row order. */
+     static final String SYSTEM_INPUTS = "system-inputs", SYSTEM_MEMORY = "system-memory",
+             SYSTEM_BLUETOOTH = "system-bluetooth", SYSTEM_DISPLAY = "system-display", SYSTEM_SETTINGS = "system-settings";
++    /** The stock Google TV home Style E's Google TV tile opens; the tile is left out where it is not installed. */
++    static final String GOOGLE_TV_PACKAGE = "com.google.android.apps.tv.launcherx";
+     /** The Memory tile's free-RAM line, kept across reloads; set by the activity (setMemoryDetail). */
+     private String memoryDetail;
+     /** The Memory tile's share of RAM in use, kept across reloads with memoryDetail; -1 while unknown. */
+@@ -319,6 +321,13 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+                 fresh.add(new Entry(label, component, banner, icon));
+             }
+         }
++        ResolveInfo googleTv = systemRow && !hidden.contains(GOOGLE_TV_PACKAGE) ? googleTvHome(pm) : null;
++        if (googleTv != null && seen.add(GOOGLE_TV_PACKAGE + '\n' + ctx.getString(R.string.google_tv))) {
++            Drawable banner = tileIcons ? null : ctx.getDrawable(R.drawable.banner_google_tv);
++            fresh.add(new Entry(ctx.getString(R.string.google_tv),
++                    new ComponentName(GOOGLE_TV_PACKAGE, googleTv.activityInfo.name), banner,
++                    banner == null ? ctx.getDrawable(R.drawable.sys_google_tv) : null));
++        }
+         // The Shows tile sits with the module cards: right after the dock, before the alphabetical grid.
+         if (showShows) {
+             fresh.add(new Entry(Entry.SHOWS, ctx.getString(R.string.shows),
+@@ -406,6 +415,17 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+         fresh.add(systemEntry(SYSTEM_SETTINGS, R.string.settings, R.drawable.sys_settings));
+     }
+ 
++    /**
++     * Style E: a Google TV tile among the apps, which opens the stock Google TV home screen (launch, StockPass). Its
++     * HOME activity, best match first (the HOME intent is in the manifest's queries); null where it is not installed
++     * or turned off.
++     */
++    private ResolveInfo googleTvHome(PackageManager pm) {
++        Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(GOOGLE_TV_PACKAGE);
++        List<ResolveInfo> found = pm.queryIntentActivities(home, 0);
++        return found.isEmpty() || found.get(0).activityInfo == null ? null : found.get(0);
++    }
++
+     private Entry systemEntry(String id, int label, int icon) {
+         // A soft grey, so the glow behind a focused system tile stays quiet (ambientColorAt never samples it).
+         return new Entry(Entry.SYSTEM, ctx.getString(label), new ComponentName(ctx, id), null, ctx.getDrawable(icon), null, 0xFF8A94A6);
+@@ -701,6 +721,10 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+             ctx.startActivity(new Intent(ctx, ShowsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+             return;
+         }
++        if (GOOGLE_TV_PACKAGE.equals(e.pkg)) {
++            openGoogleTv(e);
++            return;
++        }
+         Intent i = new Intent(Intent.ACTION_MAIN)
+                 .setComponent(e.component)
+                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+@@ -725,6 +749,22 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+         }
+     }
+ 
++    /**
++     * The Google TV tile: the stock home screen. HomeKeyService would send it straight back here (stock_home_redirect),
++     * so a StockPass keeps it up until the owner opens an app from it, comes back to this launcher or the screen goes
++     * off; Home from that app then returns here as before.
++     */
++    private void openGoogleTv(Entry e) {
++        StockPass.open(android.os.SystemClock.uptimeMillis());
++        try {
++            ctx.startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setComponent(e.component)
++                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
++        } catch (Exception ex) {
++            StockPass.close();
++            Toast.makeText(ctx, ctx.getString(R.string.cant_open, e.label), Toast.LENGTH_SHORT).show();
++        }
++    }
++
+     @Override
+     public int getItemCount() {
+         return items.size() + (showLibrary ? 1 : 0);
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java b/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
+index 6674434..0d5e301 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/HomeKeyService.java
+@@ -12,6 +12,7 @@ import android.os.UserManager;
+ import android.content.pm.PackageManager;
+ import android.content.pm.ResolveInfo;
+ import android.content.pm.ServiceInfo;
++import android.os.SystemClock;
+ import android.provider.Settings;
+ import android.util.Log;
+ import android.view.KeyEvent;
+@@ -61,9 +62,22 @@ public class HomeKeyService extends AccessibilityService {
+     /** The stock launcher's HOME activities (stock_home_redirect), disabled ones included. */
+     private final Set<String> stockHome = new HashSet<>();
+ 
++    /** Ends the Google TV tile's pass when the screen goes off (StockPass): the TV wakes on this launcher again. */
++    private final BroadcastReceiver screenOff = new BroadcastReceiver() {
++        @Override
++        public void onReceive(Context context, Intent intent) {
++            StockPass.close();
++        }
++    };
++    private boolean screenOffRegistered;
++
+     @Override
+     protected void onServiceConnected() {
+         super.onServiceConnected();
++        if (!screenOffRegistered) {
++            registerReceiver(screenOff, new IntentFilter(Intent.ACTION_SCREEN_OFF));
++            screenOffRegistered = true;
++        }
+         settingsScancodes = getResources().getIntArray(R.array.settings_key_scancodes);
+         redirectOnlyStock = redirectOnlyStock();
+         // The service is directBootAware: Android 11 skips a service that is not while the user is still
+@@ -98,6 +112,10 @@ public class HomeKeyService extends AccessibilityService {
+     @Override
+     public void onDestroy() {
+         stopWaitingForUnlock();
++        if (screenOffRegistered) {
++            unregisterReceiver(screenOff);
++            screenOffRegistered = false;
++        }
+         super.onDestroy();
+     }
+ 
+@@ -209,6 +227,16 @@ public class HomeKeyService extends AccessibilityService {
+         // stock_home_redirect: the firmware turned the stock launcher back on and its home screen came up.
+         if (stockHome.isEmpty() || event.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
+         CharSequence cls = event.getClassName();
++        // Style E's Google TV tile asked for the stock home: leave it up until the owner moves on (StockPass).
++        if (StockPass.isOpen()) {
++            CharSequence pkg = event.getPackageName();
++            String p = pkg == null ? null : pkg.toString(), c = cls == null ? null : cls.toString();
++            boolean other = p != null && !p.equals(AppAdapter.GOOGLE_TV_PACKAGE);
++            if (!StockPass.closes(p, other && isActivity(p, c), AppAdapter.GOOGLE_TV_PACKAGE,
++                    StockPass.openedAt(), SystemClock.uptimeMillis())) return;
++            StockPass.close();
++            Log.i(TAG, "Google TV pass closed by " + p + "/" + c);
++        }
+         if (cls != null && stockHome.contains(cls.toString())) {
+             Log.i(TAG, "redirecting from " + cls);
+             startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(getPackageName())
+@@ -216,6 +244,26 @@ public class HomeKeyService extends AccessibilityService {
+         }
+     }
+ 
++    /**
++     * A window that is an activity: one PackageManager knows, or, in a package Android 11 hides from this app, one
++     * whose class is not the framework's (StockPass.notAnApp).
++     */
++    private boolean isActivity(String pkg, String cls) {
++        if (StockPass.notAnApp(pkg, cls)) return false;
++        PackageManager pm = getPackageManager();
++        try {
++            pm.getActivityInfo(new ComponentName(pkg, cls), 0);
++            return true;
++        } catch (PackageManager.NameNotFoundException notActivity) {
++            try {
++                pm.getPackageInfo(pkg, 0);
++                return false;   // a package this app sees: the class is a view or window, not an activity
++            } catch (PackageManager.NameNotFoundException hidden) {
++                return true;
++            }
++        }
++    }
++
+     @Override
+     public void onInterrupt() {
+     }
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
+index c0517be..9fdfa30 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
+@@ -854,6 +854,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+     @Override
+     protected void onResume() {
+         super.onResume();
++        StockPass.close();   // back from the Google TV tile's home screen: Home comes here again
+         InputKeyService.resume(this);   // in case Search was closed without giving it back
+         // A festival that started or ended while Home was in the background: rebuild with or without it.
+         if (festive != festival.active(LocalDate.now())) {
+@@ -3168,7 +3169,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+                 startActivity(bluetooth);
+                 return;
+             } catch (ActivityNotFoundException | SecurityException missing) {
+-                // the next one
++                android.util.Log.w("TvHome", "Bluetooth tile: " + bluetooth + " refused, trying the next one", missing);
+             }
+         }
+         open(systemIntent(Settings.ACTION_SETTINGS));
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/StockPass.java b/launcher/app/src/main/java/com/gathin/tvhome/StockPass.java
+new file mode 100644
+index 0000000..3c021d6
+--- /dev/null
++++ b/launcher/app/src/main/java/com/gathin/tvhome/StockPass.java
+@@ -0,0 +1,52 @@
++package com.gathin.tvhome;
++
++/**
++ * Style E's Google TV tile: the owner asked for the stock home screen, so HomeKeyService's stock_home_redirect must
++ * not send it straight back. The tile opens a pass; the redirect skips while it is open. It closes when the owner
++ * moves on: a real activity of any other package comes up (an app opened from Google TV, or this launcher), or the
++ * screen goes off. Window events in the first GRACE_MS are the tile's own hand-over and never close it.
++ */
++final class StockPass {
++    private StockPass() {
++    }
++
++    static final long GRACE_MS = 1500;
++
++    /** When the pass opened (SystemClock.uptimeMillis), or 0 when there is none. */
++    private static volatile long openedAt;
++
++    static void open(long now) {
++        openedAt = Math.max(1, now);
++    }
++
++    static void close() {
++        openedAt = 0;
++    }
++
++    static boolean isOpen() {
++        return openedAt != 0;
++    }
++
++    static long openedAt() {
++        return openedAt;
++    }
++
++    /**
++     * A window that is never an app's screen: SystemUI (volume, notices) and framework classes (the keyboard's
++     * SoftInputWindow, dialogs, popups), for packages Android 11 hides from this app, where only the name tells.
++     */
++    static boolean notAnApp(String windowPackage, String windowClass) {
++        return windowPackage == null || windowClass == null || "com.android.systemui".equals(windowPackage)
++                || windowClass.startsWith("android.");
++    }
++
++    /**
++     * Whether a window that came up closes the pass: an activity (not a keyboard, dialog or overlay) of a package
++     * other than the stock home's, after the grace time.
++     */
++    static boolean closes(String windowPackage, boolean isActivity, String stockPackage, long openedAt, long now) {
++        if (openedAt == 0 || !isActivity || windowPackage == null) return false;
++        if (now - openedAt < GRACE_MS) return false;
++        return !windowPackage.equals(stockPackage);
++    }
++}
+diff --git a/launcher/app/src/main/res/drawable-nodpi/banner_google_tv.png b/launcher/app/src/main/res/drawable-nodpi/banner_google_tv.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..d313d6d2ae1609ec7adab74289796b1604a34fa9
+GIT binary patch
+literal 4913
+zcmd^DX;4#Xmkwa7qaf}J2x&mUe1Jeph=7PK$SR;gML`Wp8zC6B2pAv<+6tm9(rn85
+z34}!;K_Ng0BnXPK3kgKFggpiftB^oQGMDL|`hHAL)l|)|si`_YZryX<^PczI=bZDr
+zH|Bz~t<pA?Z6FXx$==Qy4g$$Xf<SWKTjhZ_b{B>>gFw4Q_SU~%dN3duCVaoa!+lxk
+zTFS)CN~G^36t7R$b`Q3U8Q;iyQRyL%hM81e9{A_JFRwNK5htf`d3{Ym1HEVK+n9%s
+z|FQ3(_9pLjqe`RT*c~gjy{P<|0*VLhY(_rHZot?l?Q0C-h;%^`JZHhfikez1DIR+V
+zh0P&1$;V^^J(z?p@u@CsrzxLAOV|u5zuLbO6bVuQ1SGGxAzKYM<mZMB`BU-#S@%~`
+z{x&cF(zRdo-CDDdpA2Wg5wvGRC#K^|E2G^822+>9(%c4&9TGA5B_dr^{B>VWtOha5
+ze4t~_r+UtJt;uLGi%Ckh!9P9+2|hSoZt*>H2Ig`efkpBrb+mPIzQdgBLi8rIQDu~a
+z5Wl(;{Wn6v&}~B}x7^E5K3)Kuo3#;=6S!|_^%!D*FHyS}K64?D<?hQW5t(cDB6T|k
+zrW$EBJVMc{IxV&Z1ezFSN9@xejk)j~j@JY^7u!>vOnc!-k3yY7#=GV9yC&J;_rIE9
+zjhZN_Mfd}o4o(G@PqBLjhpOt<CE`!YrJ>@~=?ks*i*Uung3R0kyTC~dH(g5^T9uCB
+zn&T&}^7xWOS10qtsG{X%OW3OZeoN)}wE;q+CM>VO!@=o%XU;&xY;~8#sxH%wzUCg)
+z=2^bevu0(v!*{q<>~|w<;!MRris0I-l&9%%x=F?%)SeFK_S%IuOH+=hn>CSMl}k6#
+zS=n<PG1Eh_DWj^v#))`w<El&?;|3NhH?8oKGu)pY-R8HoV~vBec{mdx_lst3v*>kw
+zIDT<<QY=j2UkF(%N=#1<s<jEchpI@a+EH3J-_@KXw4v=Ydj5Gjyna^xGi0);$#B@d
+z_?r2T`RP#E*K%yoV(W<mWVZ1^xu}vPSC)#?!18-5nzZM&H?!Q-k*^XWTu$L3&Haby
+zD`Q>N%Xa8aTl9UQ4J6R|khXb8Pxi2|-ZD<;$CzI&vg+~NbddChPAupR>2evaSo|!N
+zHX0x2e5<dzQ)-&-GeEzyEb4*=dN^fd@2J@o>eKs+Zbb`8D<Re&$LoXP$v-?GP?cCv
+zQ_9efIQY`6pF~R-pD?S^=?qUoc*N72Uy*~0bPc5UJZ8&$v~rC^Fz?5%txcVMJ!Qh<
+z+=c88o~0{Nb?W_tU0do#D}3rt3MJ;Yw$X0lr6g}2rnIl1c}g^a5FnNNB7VjBixdj^
+zNY%S(%IY+UL<TVslu@jMQmrCKl}>$E?am)2NJ!m@z0&m~P>k6H47zHm88^NiT-1TQ
+zv|N8pr4AdiI`VdqBlOn{g%GKFnUNrj>l-2oKN3IbC0@fMu{xKI={NQ0T4pmH9;Ea*
+z!IU|{!f+u&T<A-!(b&G}pp;RK_l;G*iV$O}J343EE9j<+Ar)9e^%4&1zg8Wv1bt8&
+zi07Kinp=nGO77V8FK(7s<OVKK`|NZD1Bkkc^U<bV9`G_;=;#(#y$mU*G@5BRNL{X%
+z<zI78aM!oiYM9SbpN@5R!%vKS8wq-)xMbl~aJnNTbWqtQdo4O3N!{7$)oiSAm@55Z
+zi_+hpyUSDLY@U-L8BYlXe}ff3x+>_<bLl3`CaUFCCd(Y=$9eJ%Sw*3Wzed+u*rMKQ
+zsmMk7%bHt=;FDiUgM*7Oez)HgcO`|xZ>(f~>%cuLA<kV1nZu6gXrkV2ivu;?2|dlD
+zgz(?jA3&Ix3J22Cb-4Q=5lyp5ZeLn-%gTTSfqsp{^RVA)c%38qnmwCJ>`7Y%zl5SP
+zqU(3{t}QtcQgtQw>v#>*iC~lcfYr^=doF^Rvwe?!^E18N9!t9XV|)VigC~#6*+h;8
+zrCZzx_olY5{Uo@ef3XA4{Y5!VnaLORi3fWXY!u|89OWY(5Qi;D&#w}u%Br_noUcuh
+zjC+8M0nZU7v-2nvT))bC7lz9FVmz)uXtn#fA)rN3Gy<;|Q4vplWmigzf-C3HHu8X{
+z_>c8@W~?Il_UrWW%WYp~YlkmvSih|qur3ZcXGCVlrqR{rjCKPt2kFHJmC3iS-;BAO
+z>tV7JcoSxbG<fn`Hp<UEFA`*R9hsqca(pyk6KK=H4cY0rA!j1x00GHuj)cVt8|V8j
+z`xaBkMvvVBK4vUUr6iLAcDz8<iyrZwBUJPt*re_9im>y9!ESfe@pPNcVgF}vufm+0
+z{a@HD#bU@sR|hmC?-!r8Qk#FYyiu1|WDBX53C)F;LUL;iX$tNXd7#AJh*d*-o-;Uj
+z-ZB426e04DPlLtgCpd(N<<Au~j<n;3ZI`}4;Bajgrgb)ImuC&0$nvWfZD|S=;FyZo
+zwZfUTkVA|6hAr)OnK~4|WyZSb4KI9s7)n^F0*8ljtxS6y7)JT`ZUJAR#+ebvEK99Z
+zYtbLMx<1vlyE~3;GT1AClkV51qpY8OrVLRr>)AZQvV^e6Wt7V-7}8;axY$G8eWn_7
+z==>94cfaaeN{~YLy$`x)lqr3eTuDdSLCcAmQ{B!LEbG<RNjbQQAK-|wd4!nkFAm35
+z7^_q{qGDm{R`M^IQPTq~4U`2}K%$CcczFH+`h4PY)}Fy(chc_*zedVUl@wc9TbS2Q
+z-r&(iWZ8V->`7sJ2(8cCP+qYdgcfv#hR?pFuN$a~w^aL`VlYV)?utPA%Oi^e7~Q4A
+zMp*t`u#E3lWi(;Z?;8zL(DPOwn#Io#B@t$d6VOn{mT}Hj!-htc2)|09!~j1wns%Dz
+zW3?afU<lRZt&iT7d9nT75{_szfVP``>V4N+$|0;QM7v05ku=nqot}|D(U<jjVEjTg
+z{M8|#t#}3|jbtHLzxM0wxFM?T22iuV&_$5lzv^|D?s*Kbzd8@wnUIAWItg%~=Se7m
+zYq<9e*6JY;8C;)Qe@C4EaAVCXHUC&*YTE|@$DrqUE!#9jh5wF1{U=qpxAk8z1(5nT
+z`27>Y|5Kgc5y2OBa;(D74doYnjdWi(M1q=btKAD(OV@n!8t}fK$GIO;zFBFjq25<v
+zybJI4+IHZvuPKkYrKe91s{J0YA3J;yEqOIdEbBp5Ka`V;`l$BY6c@0rq^u<;uecqm
+zE1;#iNcv|*PX_+9zs-8e$|uw;rcB;4J5u3!Ci2#=pKfQRtO#_;(qSSwQ()_~*GnGQ
+zrszHHJ^>?S5?)K1U)8dF41p+rrr2~c%B7zYJ~-aJUEI5|S`Pl<!V=02A2`S3s_Hni
+zC$)QjbJ-8rzQ}lwbz#fIIEHL=g<sL+z28Z-w@MFKB2^+$eaCX<aNqNEa|RLBova1D
+zpgmAsqX1WLB{??wcgHxD;VmJumhe<($-q>%%&30m$-7jH9`SWtP>Ml&>&1*qjwFaJ
+z<wN~dr)Nb_+8<{lHArmnd&qSDeQ|9+7a?1WzKalNwS?l3VPZF=xbs6#rHLDU8@Zb`
+z)p%tvW$)w|;^Ua&u3h}b)J<9q0Tx}Uxhv3=Zz~}cV6cTStqnu|(bgsO<?8wBv@IgJ
+zD{e2kR7`mS@JVQ$nSF~o`6I%e*pvFZhhxQo&={aj*vpqh6h-#&bKmC*#57lKn)A81
+zuziB_;Cs3D7lC#|%D<{IRzh=L9}@_UT?c721StG=QWFX7{Wg6$htg)_6mlQvbDZwV
+zqykk^1VF3g=9CbU9Oi`KYFLtdCfqe#`PNRLn*RoJ8(@=*YCHDvpdrtzeJ9YBi}7|X
+z8UGezN<UL(a5Ewb)O6HD2Xc4Ga|$Z#fS~yX@``C;!CHlfPscZ88bfZXUFQPv#Q0}_
+z&y7LFpKYHMJE9#7IyY-Q1T|HMO+QH-PoyqaPuU@|UdaKuiZM8C9{)<~52_u+$q{?I
+z5Vm(?ni$}45z{HBRQjXOU0+hWI-YzpJH=o-keR?&PFFi**pT9Qi_+Eo7c<iLW8~jZ
+zjzd>t><OJ-cEEJ#(*b+fn>N}n>IXQQ5MSOiCR*p8Tjx0C+rkPrs{=<9XMJ*WR`)k6
+z`Qjgkak1c@vj+xR=PI@3yRaH*qXt-XTnwr&&mxRtN;(|&CMa-!U`AA$_>-q(Tq>)!
+z1dX3*{4I~wTmwW;JrU#pk+$X0y0SXaZcdN<r}wz1X=6{m{UhCs9ZF7qda+YSy8>a!
+zNE#YC6FEBAeo3?N!RkG6jwOY5<2n5NBY%!+16tsspW@oqokG3xmQ~9!VMK)RE+H@u
+z$ESCCidK|57aSS&JYR(GrxHpiz0Oo26Yi$%G8ZE-Sv<Tn$gVB%p;wx&_AVu5=00ds
+z0VvNX-SgSk?0mvnn^;SeIPo?y!=*L2w*P!i4Us=pBfYMfo{ajyI8{$^oqlBE@jD1J
+zuHs-!m3E(S1dBy$59)XP{^VPRqrH#MS8R|!&IfAKwBDB!ts<taaI-n<W6s>id;@kK
+z5;u1`uVJ~$x_@Hr$=%ch&M)R6_ssgw$8G<ZF*WPIry>ivv?ml+5rSvSDt2%ABp{g6
+zmb*_3s_WTCYH+@q-HEqlR4#sb-C|)Iu0;1aUUr*mDJ!;GV9_g$+kGV1E8~5E;%}>2
+zIaq9-&7}>361VSUF1V*qDr{AV*0!A!6na23|M-co%6_p(!jC@}Yv-8t98bfts;w0%
+z>W716GwYp}Vf@DYDBA>}1RnLaeuf~e)+WGZ9BLt9M2&fCw^dx}dzd%QP252yqjBrr
+zY0OgvbgME`qC(#6IN49q-V)~%cbKCa4{Ew>Tw}mzCX_i>_0Z<HhYUX6|8z-YBi`rR
+z>MNPT_^L93Dl;e)YBQ7jd=GaRouqj>47KESx5}{yC=fT?iZdiA-V%@GFClJ9v#prs
+zJCvN__<Fs+nM4fBB92aK-=;F=C+KAeS~cK?mb$ElN-lCVof8Zgpq*q3j;cAF%&FwY
+z))PQ;m|h*xW{;CA84KaQyiS-u4O1&T<D-SFICd_E%)I9BkeC*YAIKE{P^)lJ=LgkZ
+z!EiNlS?*d_(vkJP30+ZyP^6gW;zu{$y9eR-^TyR*<tM)vWax(rnwl%59pJV1ag0UD
+zfp~R(Ud+o6hH=-h=$R`==B__js#Q%)|BNn1A1V+`rLhZh>Md@%`&@~F&wS+aw#i1=
+zGJjVUUL9+K-d7lklr1$*z`C4{<G;ZQC$I?M21$XMF|tQ5dT_<@0x*`>*CZ4iKK&&j
+zO$%-vb4=YL2F4?vrrNN~I+!QMTiiljz>K46+}=uPtp=)g3~_{LmzciSl<4l|bueBy
+z`Boqeh2168SY-7+eX31-j=8<l^Cj<MhGwBzos<$4=r%{ggvmzvgL9dOPa6)s<B;PW
+zlE@EgKdQ>kq0;@TlH6>TCxT>+?wMC(;z)c{?3(-1<(rC1y9Ozl>SG`25$GOEC_g7F
+zwPl8azR4Jq2O47|?Vo?q%KvDSe>bxKQvB^W|39YtlTZIwO1*K6|AmfoNv6CkG>W4h
+TWg>xJVIcc+&eo)}o{#<=WkLJx
+
+literal 0
+HcmV?d00001
+
+diff --git a/launcher/app/src/main/res/drawable-nodpi/sys_google_tv.png b/launcher/app/src/main/res/drawable-nodpi/sys_google_tv.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..f33bec9621118cfea92a890587495f1c93142199
+GIT binary patch
+literal 4278
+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
+SKJm{#0?^knLR4y@!v6#Ar5!{7
+
+literal 0
+HcmV?d00001
+
+diff --git a/launcher/app/src/main/res/values/strings.xml b/launcher/app/src/main/res/values/strings.xml
+index e8bfc5b..f1afd27 100644
+--- a/launcher/app/src/main/res/values/strings.xml
++++ b/launcher/app/src/main/res/values/strings.xml
+@@ -233,6 +233,7 @@
+     <string name="memory_already_free">Nothing more to free: the apps were already closed.</string>
+     <!-- Style E's Display tile and its page (DisplayActivity). -->
+     <string name="display">Display</string>
++    <string name="google_tv" translatable="false">Google TV</string>
+     <string name="display_rotation_label">Change photo every</string>
+     <string name="display_minutes_5">5 min</string>
+     <string name="display_minutes_10">10 min</string>
+diff --git a/launcher/app/src/test/java/com/gathin/tvhome/StockPassTest.java b/launcher/app/src/test/java/com/gathin/tvhome/StockPassTest.java
+new file mode 100644
+index 0000000..7502e98
+--- /dev/null
++++ b/launcher/app/src/test/java/com/gathin/tvhome/StockPassTest.java
+@@ -0,0 +1,44 @@
++package com.gathin.tvhome;
++
++import static org.junit.Assert.assertFalse;
++import static org.junit.Assert.assertTrue;
++
++import org.junit.Test;
++
++public class StockPassTest {
++    private static final String GTV = "com.google.android.apps.tv.launcherx";
++
++    @Test
++    public void anAppOpenedFromGoogleTvClosesThePass() {
++        assertTrue(StockPass.closes("com.netflix.ninja", true, GTV, 1000, 5000));
++        assertTrue(StockPass.closes("com.gathin.tvhome", true, GTV, 1000, 5000));   // back on our home
++    }
++
++    @Test
++    public void googleTvsOwnWindowsKeepItOpen() {
++        assertFalse(StockPass.closes(GTV, true, GTV, 1000, 5000));
++    }
++
++    @Test
++    public void keyboardsAndOverlaysKeepItOpen() {
++        assertFalse(StockPass.closes("com.google.android.inputmethod.latin", false, GTV, 1000, 5000));
++    }
++
++    @Test
++    public void theTilesOwnHandOverDoesNotCloseIt() {
++        assertFalse(StockPass.closes("com.gathin.tvhome", true, GTV, 1000, 1000 + StockPass.GRACE_MS - 1));
++    }
++
++    @Test
++    public void keyboardsDialogsAndSystemUiAreNeverAnAppsScreen() {
++        assertTrue(StockPass.notAnApp("com.google.android.leanback.ime", "android.inputmethodservice.SoftInputWindow"));
++        assertTrue(StockPass.notAnApp("com.example", "android.app.AlertDialog"));
++        assertTrue(StockPass.notAnApp("com.android.systemui", "com.android.systemui.volume.VolumeDialogImpl"));
++        assertFalse(StockPass.notAnApp("com.netflix.ninja", "com.netflix.ninja.MainActivity"));
++    }
++
++    @Test
++    public void nothingToCloseWithoutAPass() {
++        assertFalse(StockPass.closes("com.netflix.ninja", true, GTV, 0, 5000));
++    }
++}
