@@ -1,0 +1,3 @@
+# 3c window: >= 09:55:27. Expected: 'Google TV pass closed by <app>' then 'redirecting from launcherx'.
+12-03 09:55:53.819 I/HomeKeyService( 2631): Google TV pass closed by com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.MainActivity
+12-03 09:56:10.632 I/HomeKeyService( 2631): redirecting from com.google.android.apps.tv.launcherx.home.HomeActivity

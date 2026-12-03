@@ -1,0 +1,19 @@
+Owner checks - google-tv, white-background banner (2026-12-03)
+
+a. Owner found the Google TV tile among the apps and put focus on it.
+   Owner: "done."
+   The tile now shows the Google TV logo on a WHITE background, i.e. the owner's earlier request
+   ("I prefer if the background inside the app logo is white") is now satisfied.
+
+b. Owner pressed OK on the Google TV tile and waited ~10 s without touching the remote.
+   Owner: "done."
+   Result: Google TV (launcherx) stayed up; no bounce back to CleanYourTV.
+
+c. Owner opened YouTube from Google TV, waited ~5 s, then pressed Home.
+   Owner: "done."
+   Result: returned to CleanYourTV.
+
+d. Owner: Home -> last row -> Bluetooth -> OK.
+   Owner: "done."
+   Result: accessories screen ("Searching for accessories...") as before.
+   Owner pressed Back; returned to CleanYourTV.

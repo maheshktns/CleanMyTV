@@ -1,0 +1,1 @@
+a42afd46b9c71d2645ce410450b850ce2f6c11904d41abf3a4c15e1a182059ff  /Users/maheshkotnis/Documents/Projects/CleanMyTV/13-google-tv/google-tv.patch

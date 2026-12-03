@@ -1,0 +1,2 @@
+# 3b window: [09:53:42, 09:55:27) = tile press until step c began. Expected: NO 'redirecting from'.
+# (empty above = no HomeKeyService redirect during 3b)
