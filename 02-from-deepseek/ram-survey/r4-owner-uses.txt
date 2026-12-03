@@ -15,6 +15,6 @@ Mapping to the list offered:
   (com.lionsgateplay.videoapp); Tata Play (com.tataskymore.open.uat); HDMI inputs;
   Voice Assistant (Google Assistant); Play Store; Google TV home via the new tile;
   Casting / Chromecast (wants to use, but has not been able to so far).
-
-Not mentioned: VLC (org.videolan.vlc), ProtonVPN (ch.protonvpn.android), the stock
-Live TV app (com.smartdevice.livetv).
+- Follow-up from owner: Proton ("Proton occasionally") — ProtonVPN
+  (ch.protonvpn.android) is used occasionally. VLC ("VLC: rarely") is used rarely;
+  the stock Live TV app ("LiveTV: NEVER") is never used.

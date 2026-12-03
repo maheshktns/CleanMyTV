@@ -61,7 +61,8 @@ Daily: Wholphin (Jellyfin only rarely), YouTube, JioHotstar, Prime Video, Apple 
 Occasionally: SonyLIV, Zee (Z5), Lionsgate, Tata Play, HDMI inputs, Google Assistant voice search, Play Store,
 Google TV home via the new tile, Casting/Chromecast (wants to use it, but has not been able to so far).
 
-Not mentioned: VLC, ProtonVPN, the stock Live TV app. Full text in `r4-owner-uses.txt`.
+Follow-ups from the owner: ProtonVPN is used occasionally; VLC is used rarely; the stock Live TV app is
+**never** used. Full text in `r4-owner-uses.txt`.
 
 ## Notes
 
