@@ -1,0 +1,28 @@
+diff --git a/launcher/app/src/main/AndroidManifest.xml b/launcher/app/src/main/AndroidManifest.xml
+index 410212a..a8ffe03 100644
+--- a/launcher/app/src/main/AndroidManifest.xml
++++ b/launcher/app/src/main/AndroidManifest.xml
+@@ -32,6 +32,10 @@
+          this permission (protection level normal, so it is granted at install). Ignored on other TVs. -->
+     <uses-permission android:name="yandex.tv.permission.ACCESS_TV_SOURCE" />
+ 
++    <!-- The Bluetooth tile: TV Settings' AddAccessoryActivity (CONNECT_INPUT) refuses callers without it. Normal
++         protection level, so it is granted at install; the launcher never touches Bluetooth itself. -->
++    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
++
+     <!-- Android 11+ package visibility: lets the launcher list the TV apps it shows as tiles, and the
+          apps that declare a module card (docs/specs/card.md). -->
+     <queries>
+diff --git a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
+index c0517be..990782b 100644
+--- a/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
++++ b/launcher/app/src/main/java/com/gathin/tvhome/MainActivity.java
+@@ -3168,7 +3168,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
+                 startActivity(bluetooth);
+                 return;
+             } catch (ActivityNotFoundException | SecurityException missing) {
+-                // the next one
++                android.util.Log.w("TvHome", "Bluetooth tile: " + bluetooth + " refused, trying the next one", missing);
+             }
+         }
+         open(systemIntent(Settings.ACTION_SETTINGS));

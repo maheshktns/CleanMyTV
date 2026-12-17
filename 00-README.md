@@ -1,4 +1,6 @@
-# CleanMyTV — exchange between the reviewer (Copilot) and the implementer (DeepSeek)
+# Developer notes: exchange between the reviewer (Copilot) and the implementer (DeepSeek)
+
+For the feature overview and screenshots, see [README.md](README.md).
 
 Goal: make the CleanYourTV launcher (`com.gathin.tvhome`) the Home/startup screen on the Skyworth SW-22AE NF
 Google TV, without disabling Google TV packages.
